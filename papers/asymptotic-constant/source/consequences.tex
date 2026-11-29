@@ -1,0 +1,43 @@
+\section{Bipartite graphs and the additive error}\label{sec:consequences}
+A restriction to even cycle lengths has an exact effect on the coefficient. Write \(f_{\mathrm{bip}}(n)\) for the maximum number of edges in a bipartite simple graph on \(n\) vertices with distinct cycle lengths.
+Lai's earlier construction restricts all cycle lengths to multiples of a fixed even integer \(m\) \cite[Theorem~5]{Lai}. At \(m=2\) it gives \(\liminf_{n\to\infty}(f_{\mathrm{bip}}(n)-n)/\sqrt{n/2}\ge\sqrt{22}/3\). To obtain this value, take \((k,s_1,s_2)=(3u,6u,u)\), first let \(n\to\infty\), and then let \(u\to\infty\). Allowing a cycle of length two changes the edge count by at most one. The upper estimate below uses the fact that even original lengths occupy at most half the geometric sampling capacity at each target length.
+
+\begin{corollary}\label{cor:bipartite}
+\(\displaystyle \lim_{n\to\infty}\frac{f_{\mathrm{bip}}(n)-n}{\sqrt n}=\frac C{\sqrt2}.\)
+\end{corollary}
+\begin{proof}
+Let \(H\) be a connected bipartite graph of positive rank with distinct cycle lengths. Apply Lemma~\ref{lem:packing} with this single graph and weight two. For \(\theta=1/Q\le1/2\),
+\[
+ \sum_{\substack{1\le j\le t\\j\ \text{even}}}K_Q(j,t)
+ =\theta\,\Prob\{\operatorname{Bin}(t-1,\theta)\text{ is odd}\}
+ =\frac{\theta}{2}\bigl(1-(1-2\theta)^{t-1}\bigr)\le\theta/2 .
+\]
+This verifies \eqref{eq:smoothed}, since \(H\) has at most one cycle at each even length and none at odd lengths. The lemma gives \(C\ge\sqrt2\,r(H)/\sqrt{m(H)}\) for every such \(H\). A bipartite extremal graph is connected, because a bridge between two components creates no cycle and keeps the graph bipartite. For such a graph \(m=f_{\mathrm{bip}}(n)=n+O(\sqrt n)\), by the tree lower bound and \(f_{\mathrm{bip}}(n)\le f_s(n)\). Its rank bound \(m-n+1\le C\sqrt{m/2}\) gives \(\limsup (f_{\mathrm{bip}}(n)-n)/\sqrt n\le C/\sqrt2\).
+
+For the lower limit fix a large target order \(N\), set \(s=\lfloor N/2-N^{2/3}\rfloor\), and take a graph with \(s\) vertices and \(f_s(s)\) edges. Inserting a new vertex in every edge makes the graph bipartite and doubles each cycle length. Its order is \(s+f_s(s)=2s+O(\sqrt s)\le N\) and its rank is \((C+o(1))\sqrt s\). Appending leaves to reach \(N\) proves the lower limit, since \(s/N\to1/2\).
+\end{proof}
+
+Recall that \(m_{\min}(r)\) is the least edge count at rank \(r\) and that \(m_{\min}(r)\ge r^2/P\).
+\begin{corollary}\label{cor:additive}
+As \(r\to\infty\), we have \(0\le m_{\min}(r)-r^2/P=o(r^2/\Lambda(r))\). Moreover,
+\[
+ f_s(n)=n+C\sqrt n+O(1)\ \ (n\to\infty)
+ \quad\Longleftrightarrow\quad
+ m_{\min}(r)=r^2/C^2+O(r)\ \ (r\to\infty).
+\]
+\end{corollary}
+\begin{proof}
+Put \(A(n)=f_s(n)-n+1\) and \(N(r)=m_{\min}(r)-r+1\), the maximum rank at order \(n\) and the least order at rank \(r\). Every rank occurs by joining cycles of distinct lengths at a vertex. Deleting edges outside a spanning tree lowers the rank one at a time, while adding leaves increases order at fixed rank. Hence
+\[
+                      A(n)\ge r\quad\Longleftrightarrow\quad N(r)\le n.
+\]
+Fix \(\delta>0\) and take \(n=\lceil r^2/P+\delta r^2/\Lambda(r)\rceil\).
+Then \(C\sqrt n-r\sim(\delta P/2)r/\Lambda(r)\) and
+\(\Lambda(n)\sim\sqrt2\,\Lambda(r)\). Theorem~\ref{thm:rate} gives \(A(n)\ge r\) for large \(r\). Thus \(m_{\min}(r)\le n+r-1\). Together with \(m_{\min}(r)\ge r^2/P\), letting \(\delta\downarrow0\) proves the first assertion.
+
+If \(A(n)\ge C\sqrt n-K\) for all large \(n\), take \(n=\lceil(r+K)^2/P\rceil\). Then \(N(r)\le n\) and \(m_{\min}(r)\le r^2/P+O(r)\).
+Conversely, if \(m_{\min}(r)\le r^2/P+Kr\), take \(r=\lfloor C\sqrt n-B\rfloor\) with fixed \(B>P(K+1)/2\). Substitution gives \(N(r)\le n\) for large \(n\), hence \(A(n)\ge C\sqrt n-O(1)\). The other side follows from Theorem~\ref{thm:rate}.
+\end{proof}
+
+\paragraph{Open problem.}
+Is there an absolute \(K\) such that, for every sufficiently large \(n\), some simple graph with distinct cycle lengths has at least \(n+C\sqrt n-K\) edges?

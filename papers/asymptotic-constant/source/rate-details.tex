@@ -1,0 +1,120 @@
+\input{structure-proof}
+\input{cutoff-proof}
+\input{matching-proof}
+\subsection{Packing the blocks obtained from two-vertex separations}
+\input{tree-packing-proof}
+
+\subsection{Exhausting the remaining rank}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:rate}]
+For a subfamily of cost at most \(M_0\), Lemma~\ref{lem:cost-cutoff} at threshold \(k^2\) gives loss at most \(A_0/k\), allowing finite termination. At threshold \(\lfloor\sqrt{\delta}\,k\rfloor^2\) the same lemma gives loss at most \(A_1 u^{1/4}/(\sqrt{\delta}\,k)+1/k\) on cost \(u\), for each fixed \(\delta>0\) and large \(k\). Here \(A_0,A_1\) are independent of \(\delta\). Use \(A_2\) from Lemma~\ref{lem:tree-packets}. Call a block admissible if \(q\le k^2\), \(W\le2b\), and \eqref{eq:rate-test} holds.
+
+Suppose, for a contradiction, that there are \(\theta_0>0\) and integers
+\(n_i\to\infty\) with \(d(n_i)\ge\theta_0\sqrt{n_i}/\Lambda(n_i)\). Fix the
+matching loss budget \(A=A_0+A_2+6\). Then choose \(L\ge2\) so large that
+\(B(A)/L<\theta_0/2\), and put \(k_i=\lfloor L\Lambda(n_i)\rfloor\),
+\(\delta=\delta_L\). This order of choices is possible only because
+\(B(A)\) in Lemma~\ref{lem:rate-match} does not depend on \(L\).
+Of the allowance \(6/k_i\), the initial approximation and the packing
+tolerance use \(1/k_i\) each. The second cutoff and rounding each
+use at most \(2/k_i\). Choose \(\gamma,a>0\) sufficiently small that
+\begin{equation}\label{eq:rate-small-cost}
+       A_1(2\gamma+4a^2/\delta)^{1/4}/\sqrt{\delta}\le1 .
+\end{equation}
+All these choices remain fixed throughout the proof.
+
+The families of Section~\ref{sec:metric-families} form a sequence
+indexed by a source index \(t\). For \(m\ge0\) we say that the
+\emph{invariant \((\mathrm{I}_m)\)} holds if there are an infinite set
+\(I_m\) of indices of bad orders \(n_i\) and an infinite set
+\(S_m\) of source indices, together with feasible families
+\(\mathcal F_t^{(m)}=\mathcal T_t^{(m)}\sqcup\mathcal R_t^{(m)}\)
+for \(t\in S_m\), such that, as \(t\to\infty\) in \(S_m\),
+\begin{enumerate}
+\item[(a)] the profit of \(\mathcal F_t^{(m)}\) is at least \(P-o(1)\),
+and its integrated rank and length are at most \(R_0,M_0\), respectively;
+\item[(b)] the \emph{tight part} \(\mathcal T_t^{(m)}\) consists of trees
+with stations and background blocks satisfying both tails in
+\eqref{eq:station-tightness}. For every sufficiently large \(k\), all
+sufficiently late \(t\in S_m\) admit the packing of
+Lemma~\ref{lem:tree-packets} at profit loss at most \((A_2+1)/k\);
+\item[(c)] the \emph{remainder} \(\mathcal R_t^{(m)}\) satisfies
+\(\limsup_{t\in S_m}\int_{\mathcal R_t^{(m)}}b\le R_0-m\gamma\).
+\end{enumerate}
+The starting families give \((\mathrm{I}_0)\) with
+\(\mathcal T_t^{(0)}=\varnothing\), all indices of bad orders in \(I_0\),
+and all source indices in \(S_0\).
+
+\begin{lemma}[Inductive exhaustion step]\label{lem:exhaustion-step}
+If \((\mathrm{I}_m)\) holds, then \((\mathrm{I}_{m+1})\) holds with
+\(I_{m+1}\subseteq I_m\).
+\end{lemma}
+\begin{proof}
+Discard finitely many \(i\in I_m\) so that \(k_i\) is large enough for (b). For each remaining \(i\) choose \(t_i\in S_m\), strictly increasing in
+\(i\), so far along that \(\mathcal F_{t_i}^{(m)}\) has profit at least
+\(P-1/k_i\) and its tight part can be packed at loss \((A_2+1)/k_i\).
+Save \(\mathcal T_{t_i}^{(m)}\) unchanged; the packing just described
+serves only to test the order \(n_i\).
+
+Cut \(\mathcal R_{t_i}^{(m)}\) to \(q\le k_i^2\) at loss at most
+\(A_0/k_i\), and discard blocks with \(W>2b\). Among the resulting
+blocks let \(X_i\) consist of those with \(b\ge a k_i\). We claim
+that, for all large \(i\in I_m\),
+\begin{equation}\label{eq:rate-mass}
+                           \int_{X_i}b>\gamma .
+\end{equation}
+Otherwise, along an infinite subsequence \(X_i\) has cost at most
+\(2\gamma\). Consider the remaining blocks with \(q>\delta k_i^2\).
+Each has \(b<a k_i\), so all its cycles have length at most
+\(W\le2a k_i\). The cycle capacity of this interval is \(2a k_i\).
+Consequently these blocks have total weight at most
+\(2a/(\delta k_i)\), and their cost is at most \(4a^2/\delta\).
+Cut them and \(X_i\) together to \(q\le\delta k_i^2\). By
+\eqref{eq:rate-small-cost} the extra loss is at most \(2/k_i\).
+All other blocks of the remainder already satisfy this cutoff.
+Together with the temporary packing, these blocks form one
+admissible family. Round it once by Lemma~\ref{lem:mesh}. The cycles of
+each output block lift to distinct input cycles of the same rounded
+lengths, preserving the binary rank of every cycle family. Thus the
+cycle bound and \eqref{eq:rate-test} pass to the output, while discarding
+negative-profit blocks ensures \(W\le2b\). The mesh profit is at least
+\(P-(A_0+A_2+6)/k_i=P-A/k_i\).
+Equation~\eqref{eq:rate-match} gives
+\(d(n_i)\le B(A)\sqrt{n_i}/k_i<\theta_0\sqrt{n_i}/\Lambda(n_i)\) for
+large \(i\), a contradiction. This proves \eqref{eq:rate-mass}.
+
+Keep the first cutoff of the remainder at \(k_i^2\).
+On \(X_i\) we have \(q/b^2\le a^{-2}\), so
+Lemma~\ref{lem:rate-structure} applies along an infinite subsequence of
+\(i\in I_m\), losing \(o(1)\) integrated rank. Adjoin its output to
+the saved \(\mathcal T_{t_i}^{(m)}\) to form \(\mathcal T_{t_i}^{(m+1)}\).
+Let \(\mathcal R_{t_i}^{(m+1)}\) consist of the cut remainder outside \(X_i\).
+All cuts preserve the bounds \(R_0,M_0\) and the cycle capacity. The first cutoff costs
+\(O(1/k_i)\) in profit, and the structural cuts cost \(o(1)\), since
+they do not increase length. Thus (a) holds.
+
+The enlarged tight part satisfies \eqref{eq:station-tightness}
+because the tail integrals add and each summand has vanishing tails by
+(b) or Lemma~\ref{lem:rate-structure}. Apply
+Lemma~\ref{lem:tree-packets} to this union and take its packing
+subsequence \(I_{m+1}\). Set \(S_{m+1}=\{t_i:i\in I_{m+1}\}\)
+and restrict both new families to these paired indices. This gives
+(b) with the same \(A_2=A_2(R_0,M_0)\), since \(L\) is fixed and
+the packing error \(o_L(1/k)\) is at most \(1/k\) for large \(k\).
+Finally the first cutoff did not increase rank, and all of \(X_i\)
+left the remainder. Hence \eqref{eq:rate-mass} and (c) at step \(m\)
+give
+\[
+ \limsup_{t\in S_{m+1}}\int_{\mathcal R_t^{(m+1)}} b
+ \le R_0-(m+1)\gamma .
+\]
+\end{proof}
+
+By induction on \(m\), Lemma~\ref{lem:exhaustion-step} gives
+\((\mathrm{I}_m)\) for every \(m\ge0\). Since rank is nonnegative,
+(c) fails for \(m=\lfloor R_0/\gamma\rfloor+1\). Hence at most
+\(\lfloor R_0/\gamma\rfloor\) steps can be carried out, and the
+assumption on \((n_i)\) is false. Only finitely many subsequences are
+used, and the constants \(A\), \(L\), \(\delta\), \(\gamma\), \(a\)
+in the matching test are the same at every step. This proves
+\(d(n)=o(\sqrt n/\Lambda(n))\).
+\end{proof}

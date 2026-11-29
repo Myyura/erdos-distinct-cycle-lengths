@@ -1,0 +1,39 @@
+\section{Numerical bounds on the limit}\label{sec:numeric}
+
+A packing of metric graphs uses at most unit density on the length axis.
+A cycle price bounds the rank that this density can support. For Theorem~\ref{thm:numeric} we use
+five graph types for the packing and the fundamental cycles of a weighted
+random spanning tree for the price. They give
+\begin{equation}\label{eq:short-interval}
+  2.45<P\le \mathcal I=2+2e^2\int_2^\infty\frac{e^{-t}}{t}\,dt<3 .
+\end{equation}
+\subsection{Packing graphs on the length axis}\label{sec:packing-axis}
+
+\begin{lemma}\label{lem:metric-packing}
+Let a finite measure \(\mu\) on positive edge lengths on finitely many connected
+multigraphs have integrated rank \(R\), finite integrated total length
+\(M>0\), and cycle-length measure \(\sigma\), counting every cycle with
+its multiplicity. If \(\sigma(dt)\le dt\), then \(P\ge R^2/M\).
+\end{lemma}
+\begin{proof}
+The case \(R=0\) is immediate. For \(s>0\), multiply all edge
+lengths and the family measure by \(s\). The mass of cycles in an
+interval \(I\) becomes \(s\sigma(I/s)\le |I|\). The new rank and
+length integrals are \(sR\) and \(s^2M\). The packing inequality for
+finitely many graph types, \eqref{eq:metric-profit}, gives
+\(2sR-s^2M\le P\). Taking \(s=R/M\) gives the claim.
+\end{proof}
+
+Consider a triangle, a three-edge dipole, a tetrahedron, a cube
+and a Petersen graph. Scaling a graph by a uniform parameter spreads
+each of its cycle lengths over an interval. Appendix~\ref{app:certificate}
+gives 18 choices of graph, interval and weight with combined density
+at most one. Doubling both lengths and mass gives integrated rank
+\(2R\) and integrated length \(4M\). Summing the rescaled profit
+over the 18 intervals gives
+\[
+       P\ge 4(R-M)>2.45=\frac{22}{9}+\frac{1}{180}.
+\]
+This proves the lower bound of Theorem~\ref{thm:numeric}.
+
+\input{tree-bound}

@@ -1,0 +1,131 @@
+\subsection{Cycle prices and the weighted spanning tree}\label{sec:tree-bound}
+
+Call a nonnegative integrable Borel function \(p\) a \emph{cycle price}
+if, for every finite multigraph of rank \(b\) and positive edge lengths
+of sum \(W\),
+\begin{equation}\label{eq:price-condition}
+                2b-W\le\sum_\gamma p(\ell_\gamma),
+\end{equation}
+where \(\gamma\) runs over the cycles and \(\ell_\gamma\) is the length of
+\(\gamma\). The sum includes loops and pairs of parallel edges and counts
+distinct cycles separately. Every cycle price satisfies
+\(P\le\int_0^\infty p(t)\,dt\).
+Indeed, given a graph in Theorem~\ref{thm:limit} with rank \(r>0\) and
+\(m\) edges, assign its edges independent exponential lengths of mean
+\(r/m\), and multiply the resulting law by \(r/m\).
+The integral of \(2b-W\) is then \(r^2/m\), while the gamma densities
+of its cycles sum to at most one, by \eqref{eq:gamma-density}.
+Integrate \eqref{eq:price-condition} and take the supremum over the graph.
+
+Tian's entropy inequality \cite[Proposition~A.3]{Tian} gives an example.
+Write \(b_{\mathrm T}=7/16\) for his normalization and let \(h_*>0\) be
+the constant in \cite[(4)]{Tian}. Rescaling lengths by
+\(h_*/(2b_{\mathrm T})\) gives the price
+\((2/h_*)\log(1+e^{-h_*t/(2b_{\mathrm T})})\), of integral \(U^2\),
+where \(U<1.79\) is Tian's coefficient. A random spanning tree gives a
+smaller integral.
+
+\begin{lemma}\label{lem:weighted-tree}
+Let \(G\) be a finite connected multigraph of rank \(r\) with positive
+edge lengths \(x_e\) of sum \(W\). Choose a spanning tree \(T\) with
+probability proportional to \(\prod_{e\in T}1/x_e\). Put
+\(\rho_e=\Prob(e\notin T)\), and for a cycle \(\gamma\) with \(k\) edges
+put \(s_\gamma=\sum_{e\in\gamma}\rho_e\) and
+\(p_\gamma=\Prob(|E(\gamma)\setminus T|=1)\). Then
+\begin{enumerate}
+\item \(\sum_\gamma p_\gamma=r\) and
+  \(\rho_e=\sum_{\gamma\ni e}p_\gamma x_e/\ell_\gamma\) for every edge \(e\);
+\item \(W\ge\sum_\gamma p_\gamma\,\ell_\gamma/s_\gamma\);
+\item \(s_\gamma\ge1\), and if \(k\ge2\), then
+  \[
+     p_\gamma\le\left(\frac{k-s_\gamma}{k-1}\right)^{k-1}\le e^{1-s_\gamma};
+  \]
+  for a loop, \(p_\gamma=s_\gamma=1\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every spanning tree has exactly \(r\) fundamental cycles, so
+\(\sum_\gamma p_\gamma=r\). Fix \(e\in\gamma\). Contracting the path
+\(\gamma-e\) and deleting the loops that arise leaves a quotient that
+does not depend on \(e\), and the trees containing \(\gamma-e\) but not
+\(e\) correspond bijectively to its spanning trees. Their weights equal
+the weight of the quotient tree times
+\(\prod_{f\in\gamma-e}x_f^{-1}=x_e\prod_{f\in\gamma}x_f^{-1}\).
+Hence, conditional on \(\gamma\) being fundamental, its missing edge is
+\(e\) with probability \(x_e/\ell_\gamma\). Every absent edge has a
+unique fundamental cycle, which gives the identity for \(\rho_e\).
+All edges of cycles have \(\rho_e>0\). Multiply that identity by
+\(x_e/\rho_e\) and sum over nonbridges. By Cauchy--Schwarz on each
+cycle, \(\bigl(\sum_{e\in\gamma}x_e\bigr)^2\le s_\gamma\sum_{e\in\gamma}x_e^2/\rho_e\), so
+\begin{equation}\label{eq:tree-cost}
+ W\ \ge\ \sum_\gamma\frac{p_\gamma}{\ell_\gamma}\sum_{e\in\gamma}\frac{x_e^2}{\rho_e}
+ \ \ge\ \sum_\gamma p_\gamma\,\frac{\ell_\gamma}{s_\gamma}.
+\end{equation}
+
+For (iii), a loop is always absent, so suppose \(k\ge2\). Let \(L\)
+be the reduced graph Laplacian with conductances \(1/x_e\), and let
+\(L_\gamma\) be the contribution of the edges of \(\gamma\). Multiplying
+those conductances by \(z\) in the matrix-tree theorem gives
+\[
+ \mathbb E z^{|T\cap\gamma|}
+  =\frac{\det(L+(z-1)L_\gamma)}{\det L}
+  =\prod_{i=1}^{k-1}(1-\lambda_i+z\lambda_i).
+\]
+Here the \(\lambda_i\) are the nonzero eigenvalues of
+\(L^{-1/2}L_\gamma L^{-1/2}\), padded with zeros. They lie in \([0,1]\)
+since \(0\le L_\gamma\le L\), and the incidence columns of the cycle
+have rank at most \(k-1\). This is the cycle restriction of the
+transfer-impedance formula \cite{BP}. The derivative at one gives
+\(\sum_i\lambda_i=\mathbb E|T\cap\gamma|=k-s_\gamma\), and the
+coefficient of \(z^{k-1}\) gives \(p_\gamma=\prod_i\lambda_i\).
+Every tree misses at least one edge of \(\gamma\), hence
+\(s_\gamma\ge1\). The arithmetic--geometric mean inequality gives
+\(p_\gamma\le((k-s_\gamma)/(k-1))^{k-1}\le e^{1-s_\gamma}\).
+\end{proof}
+
+\begin{corollary}\label{cor:tree-price}
+The function
+\(p_{\mathrm{tree}}(t)=\sup_{s\ge1}e^{1-s}\,(2-t/s)_+\) is a cycle price
+on all metric multigraphs. Consequently
+\begin{equation}\label{eq:tree-integral}
+ C^2\le\mathcal I=\int_0^\infty p_{\mathrm{tree}}(t)\,dt
+   =2+2e^2\int_2^\infty \frac{e^{-u}}{u}\,du<3 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Rank, length and the cycle sum are additive over components. On a
+connected graph, Lemma~\ref{lem:weighted-tree} gives
+\[
+ 2r-W\le\sum_\gamma p_\gamma\Bigl(2-\frac{\ell_\gamma}{s_\gamma}\Bigr)
+     \le\sum_\gamma e^{1-s_\gamma}\Bigl(2-\frac{\ell_\gamma}{s_\gamma}\Bigr)_+
+     \le\sum_\gamma p_{\mathrm{tree}}(\ell_\gamma),
+\]
+since \(s_\gamma\ge1\). For \(0\le t\le1\) the supremum is \(2-t\),
+attained at \(s=1\). For \(t>1\) differentiation gives
+\(t=2s^2/(s+1)\) and \(p_{\mathrm{tree}}(t)=2e^{1-s}/(s+1)\).
+Using this substitution and then \(u=s+1\), we find
+\[
+ \int_0^\infty p_{\mathrm{tree}}(t)\,dt
+ =\frac32+4e^2\int_2^\infty e^{-u}(u^{-1}-u^{-3})\,du
+ =2+2e^2\int_2^\infty e^{-u}u^{-1}\,du ,
+\]
+where the last equality follows by integration by parts. Since \(u>2\)
+on the interior of the interval, \(2e^2\int_2^\infty e^{-u}/u\,du
+<e^2\int_2^\infty e^{-u}\,du=1\).
+\end{proof}
+
+For the stated decimal bound one can enclose the same integral using five rational steps. Write \(z=x/(x+2)\) and let
+\[
+ U_j=\int_0^\infty e^{-x}z^j\,dx,\qquad
+ V_j=\int_0^\infty e^{-x}\frac{z^j}{x+2}\,dx,\qquad u_j=V_j/U_j.
+\]
+Here \(U_0=1\) and \(\mathcal I=2+2u_0\). For \(j\ge1\),
+the identity \(1-z=2/(x+2)\) gives \(U_{j-1}=U_j+2V_{j-1}\).
+Integrating \(e^{-x}z^j\) by parts gives \(U_j=j(V_{j-1}-V_j)\).
+Hence
+\[
+ u_{j-1}=\frac{1+j u_j}{2+j+2j u_j}.
+\]
+The right side is increasing in \(u_j\). Substituting \(1/2\) for
+\(u_5<1/2\) and iterating to \(j=1\) yields \(u_0<1087/3008\), so
+\(\mathcal I<4095/1504<(1.6501)^2\).

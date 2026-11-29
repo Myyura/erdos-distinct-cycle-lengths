@@ -1,0 +1,68 @@
+\section{The error at a prescribed order}\label{sec:rate}
+
+There are already bounded-error estimates at explicit coefficients.
+In Lai's construction \cite[Theorem~6]{Lai}, the permitted values of \(t\)
+have spacing \(1260\), the order threshold is \((1309/2)t^2+O(t)\), and
+the edge surplus is at least \((119/3)t-O(1)\). Taking the largest
+permitted \(t\) whose threshold is at most \(n\) gives
+\(t=\sqrt{2n/1309}+O(1)\), hence \(f_s(n)\ge n+c_0\sqrt n-O(1)\)
+at every large order. Tian similarly derived \(f_s(n)\le n+U\sqrt n+O(1)\)
+from his rank inequality \cite[Theorem~1.2, (7)--(8)]{Tian}.
+We need estimates at \(C\) in both directions.
+
+\paragraph{The upper bound in Theorem~\ref{thm:rate}.}
+Take a connected extremal simple graph with \(m=f_s(n)\) and rank
+\(r=m-n+1\). At one vertex attach a loop and a pair of parallel
+edges to a new vertex. The only new cycles have lengths one and two,
+both unused in a simple graph. Lemma~\ref{lem:packing} with weight
+one on this multigraph gives \((r+2)^2\le P(m+3)=P(n+r+2)\). Hence
+\[
+ f_s(n)\le n-3+\frac P2+\sqrt{Pn+P^2/4}< n+C\sqrt n .
+\]
+Indeed, \(C\le2\) by Theorem~\ref{thm:limit} and its proof, so
+\(P^2/4=C^4/4\le2C\sqrt n\) and the square root is strictly less
+than \(C\sqrt n+1\) for every \(n\ge1\). Since \(-3+P/2+1=P/2-2\le0\), the stated strict upper bound follows.
+The same optimal \(P\) bounds \(r^2/m_{\mathrm{cyc}}\) for graphs
+with cycles. Deleting bridges, dropping isolated vertices and identifying
+one vertex from each remaining component preserves the rank and every
+cycle length.
+
+\subsection{Starting the proof of the lower bound}
+Write \(d(n)=n+C\sqrt n-f_s(n)\). Suppose there are infinitely many
+bad orders, with \(d(n)\ge\theta_0\sqrt n/\Lambda(n)\) for a fixed
+\(\theta_0>0\). The families of Section~\ref{sec:metric-families} have
+profit \(J\ge P-o(1)\), integrated rank and length at most \(R_0=M_0=P\),
+and \(W\le2b\) on each block. At each bad order \(n\) we may choose a
+new source family far enough along this sequence or a retained subsequence.
+For a mesh family satisfying the size and sparsity hypotheses of
+Lemma~\ref{lem:rate-match}, profit at least \(P-A/k\) gives
+\(d(n)\le B(A)\sqrt n/k\). Thus we fix
+\(A\) first, choose \(L\) with \(B(A)/L<\theta_0/2\), and set
+\(k=\lfloor L\Lambda(n)\rfloor\). Figure~\ref{fig:pipeline} shows one
+step of the induction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[stage,text width=8.0cm] (cut) at (0,0)
+  {Choose a late source for \(n\), with its previously saved part.\\
+   Cut the remainder to \(q\le k^2\). Let \(X\) be its blocks of rank \(\ge ak\).};
+\node[stage,text width=6.3cm,anchor=north] (small) at ([xshift=-3.5cm,yshift=-7mm]cut.south)
+  {\(\displaystyle\int_X b\le\gamma\)\\
+   Cut again and pack the saved part. Round to the mesh
+   and match at \(n\), contradicting the shortfall.};
+\node[stage,text width=6.3cm,anchor=north] (large) at ([xshift=3.5cm,yshift=-7mm]cut.south)
+  {\(\displaystyle\int_X b>\gamma\) along the bad orders\\
+   Decompose \(X\) at \(o(1)\) rank loss along a subsequence.
+   Save the pieces for the next round.};
+\draw[arr] (cut.south) -- ++(0,-3mm) -| (small.north);
+\draw[arr] (cut.south) -- ++(0,-3mm) -| (large.north);
+\end{tikzpicture}
+\caption{The left branch uses a profit budget \(A/k\) at the current order.
+The right branch removes more than \(\gamma\) from the remaining rank,
+whose initial bound is \(R_0\).}\label{fig:pipeline}
+\end{figure}
+
+\input{rate-details}

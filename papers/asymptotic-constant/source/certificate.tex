@@ -1,0 +1,77 @@
+\section{A five-graph certificate for the lower bound}
+\label{app:certificate}
+
+The table below specifies the five-graph instance of
+Lemma~\ref{lem:metric-packing} used in Section~\ref{sec:numeric}.
+Its row codes \texttt{T}, \texttt{B}, \texttt{K}, \texttt{Q} and
+\texttt{Pet} denote the triangle, three-edge dipole, tetrahedron, cube
+and Petersen graph, respectively.
+
+For a graph \(H\) with \(e_H\) edges and rank \(r_H\), give each edge
+length \(r_H/e_H\). A cycle using \(s\) edges now has length
+\(\lambda_{H,s}=s r_H/e_H\). Let \(m_{H,s}\) be its multiplicity.
+The entries \(s:m_{H,s}\) in the last column give the full list.
+\[
+\begin{array}{c|rr|l}
+\text{code for } H&e_H&r_H& s:m_{H,s}\\ \hline
+\mathtt{T}&3&1&3:1\\
+\mathtt{B}&3&2&2:3\\
+\mathtt{K}&6&3&3:4,\ 4:3\\
+\mathtt{Q}&12&5&4:6,\ 6:16,\ 8:6\\
+\mathtt{Pet}&15&6&5:12,\ 6:10,\ 8:15,\ 9:20
+\end{array}
+\]
+For example, these counts can be obtained by enumerating the nonempty
+edge subsets that induce a connected 2-regular graph on their incident
+vertices. The cube joins the binary triples at Hamming distance one.
+For the Petersen graph one may take the two-element subsets of a
+five-element set, joining disjoint subsets.
+
+In an entry \((H,A,B',N)\) of Table~\ref{tab:packingcertificate}, put
+\(u=A/80,\ v=B'/80,\ w=N/10000\). At each \(z\in(u,v)\), scale all the
+edges of \(H\) by \(z\) and use measure \(w\,dz\). Thus this entry
+contributes \(r_H w(v-u)\) to \(R\) and \(r_H w(v^2-u^2)/2\) to \(M\).
+A cycle of unscaled length \(\lambda\) contributes constant density
+\(w/\lambda\) on \((\lambda u,\lambda v)\).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{crrr@{\qquad\qquad}crrr}
+\hline
+\(H\)&\(A\)&\(B'\)&\(N\)&\(H\)&\(A\)&\(B'\)&\(N\)\\
+\hline
+% BEGIN FIVE-GRAPH CERTIFICATE
+T & 0 & 52 & 10000 & Q & 72 & 73 & 321 \\
+B & 39 & 54 & 4444 & Pet & 49 & 51 & 108 \\
+K & 48 & 60 & 3750 & Pet & 51 & 60 & 385 \\
+K & 60 & 62 & 3185 & Pet & 60 & 62 & 602 \\
+K & 62 & 64 & 2353 & Pet & 62 & 64 & 810 \\
+Q & 54 & 56 & 418 & Pet & 64 & 67 & 1398 \\
+Q & 56 & 61 & 1034 & Pet & 67 & 70 & 952 \\
+Q & 61 & 70 & 572 & Pet & 70 & 72 & 295 \\
+Q & 70 & 72 & 447 & Pet & 72 & 74 & 144 \\
+% END FIVE-GRAPH CERTIFICATE
+\hline
+\end{tabular}
+\caption{The 18 scaling intervals and their densities.}
+\label{tab:packingcertificate}
+\end{table}
+
+\paragraph{Checking the capacity.}
+For each row and each cycle size \(s\), record a jump of
+\(w m_{H,s}/\lambda_{H,s}\) at \(\lambda_{H,s}u\) and the opposite
+jump at \(\lambda_{H,s}v\). Starting at zero, accumulate the jumps
+in order of length. The running sum is the density on the interval
+up to the next jump, and the endpoints carry no atoms.
+
+Table~\ref{tab:packingcertificate} gives 53 successive bounded intervals.
+The maximum density is one and the final running sum is zero.
+For the comparison with \(22/9\) in Section~\ref{sec:numeric}, each
+row contributes \(r_H w(v-u)(1-(u+v)/2)\) to \(R-M\).
+Summing the 18 contributions gives
+\[
+ 4(R-M)=\frac{49}{20}+\frac{687}{6\,400\,000}>2.45.
+\]
+The \hyperref[sec:data-ack]{Python verifier} reads the printed
+table, enumerates the cycles and checks all these quantities using rational
+arithmetic.

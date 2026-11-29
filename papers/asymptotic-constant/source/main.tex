@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The asymptotic constant for graphs with distinct cycle lengths},
+  pdfauthor={Zhe Zhang, Zekun Wang, Renwen Tian}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+
+\title{\bfseries The asymptotic constant for graphs\\with distinct cycle lengths}
+\author{Zhe Zhang\thanks{These authors contributed equally to this work.}\\
+  {\small Suki-Edu}\\
+  {\small Wuhan, China}\\
+  {\footnotesize\href{mailto:zz940521@gmail.com}{\nolinkurl{zz940521@gmail.com}}}
+  \and
+  Zekun Wang\footnotemark[1]\\
+  {\small Independent Researcher}\\
+  {\small Shanxi, China}\\
+  {\footnotesize\href{mailto:030806qwq@gmail.com}{\nolinkurl{030806qwq@gmail.com}}}
+  \and
+  Renwen Tian\footnotemark[1]\\
+  {\small School of Mathematical Sciences}\\
+  {\small Beijing Normal University, Beijing, China}\\
+  {\footnotesize\href{mailto:renwen.tian@mail.bnu.edu.cn}{\nolinkurl{renwen.tian@mail.bnu.edu.cn}}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f_s(n)\) be the maximum number of edges in an \(n\)-vertex simple graph whose cycles have pairwise distinct lengths. We prove that \((f_s(n)-n)/\sqrt n\) converges to the supremum \(C\) of \(r/\sqrt m\) over finite connected simple graphs with this property and at least one edge, where \(r\) is the cycle rank and \(m\) the number of edges. For every \(n\ge1\) we have \(f_s(n)<n+C\sqrt n\), and the shortfall is \(o\bigl(\sqrt{n/(\log n\,\log\log n)}\bigr)\) as \(n\) tends to infinity through all integers.
+Finite rational linear programs with mesh \(1/k\) approximate \(C^2\) from below with error \(\Theta(1/k)\). Five graph types give \(C>\sqrt{2.45}\), disproving the value \(\sqrt{22}/3\) conjectured by Lai and Liu. A weighted random spanning tree gives \(C<1.6501<\sqrt3\). For bipartite graphs the corresponding limit is \(C/\sqrt2\).
+\end{abstract}
+\noindent\textbf{Mathematics Subject Classification (2020).} 05C35, 05C38, 05C65, 05C80.
+
+\noindent\textbf{Keywords.} distinct cycle lengths; cycle rank; extremal graph theory; random subdivision; hypergraph matching; linear programming; SPQR trees.
+
+\section{Introduction}
+Erd\H{o}s asked how many edges an \(n\)-vertex graph can have if its cycles have pairwise distinct lengths \cite[Problem 11, p.~247]{BM}. Let \(f_s(n)\) denote this maximum for finite undirected simple graphs, where two cycles are distinct if their edge sets differ. An extremal graph is connected, since a bridge can join two components without creating a cycle. Thus maximizing the number of edges amounts to maximizing the cycle rank \(r=m-n+1\), where \(m\) is the number of edges.
+
+At a cut vertex the ranks of the blocks add, and every cycle lies in a single block. The obstruction to combining two good constructions is therefore an arithmetic one. For example, three internally disjoint paths of lengths \(1,2,3\) between the same two vertices form a theta graph with cycle lengths \(3,4,5\). A second copy at a common vertex repeats all three lengths. If its paths instead have lengths \(3,4,5\), it contributes two more units of rank using lengths \(7,8,9\). The alternative lengths \(1,3,8\) have the same total cost but produce a second cycle of length \(4\). To assemble many blocks one must control their sets of cycle lengths and their total number of edges at the same time.
+
+Write \(a_n=(f_s(n)-n)/\sqrt n\). Some formulations allow loops and parallel edges, counted as cycles of lengths one and two. For that extremal function \(f\), Shi proved \(f(n)=f_s(n-1)+3\) for \(n\ge3\) \cite{Shi}, so the normalized limits agree in the two conventions. Shi's construction \cite{Shi} gave a surplus of order \(\sqrt n\), and Lai's block constructions raised the lower coefficient to \(c_0=\sqrt{238/99}\) \cite[Theorem~6]{Lai}. Boros, Caro, F\"uredi and Yuster proved an upper coefficient of \(1.98\) by covering the cycles with edges \cite[Theorem~1.4]{BCFY}. In Section~5 they also report \(1.945\) and omit the details of that refinement. In a public preprint, Tian compared two estimates for the generating function of the binary cycle space \cite[Theorem~1.2]{Tian}. His bound \(r^2\le U^2 m_{\mathrm{cyc}}\), where \(U<1.79\) is his explicit coefficient and \(m_{\mathrm{cyc}}\) counts the nonbridge edges, gives
+\[
+  c_0\le\liminf_{n\to\infty}a_n\le\limsup_{n\to\infty}a_n\le U.
+\]
+Whether the two limits agree is left open in \cite[Section~4]{Tian}. For 2-connected graphs, the situation is different. Sidon sets give the lower bound \(n+\sqrt n-O(n^{9/20})\) \cite[Proposition~5.1]{BCFY}, and Ma and Yang proved the matching upper bound \(n+\sqrt n+o(\sqrt n)\) \cite[Theorem~1.2]{MY}. For general graphs there can be many blocks, all competing for the same lengths.
+
+\subsection{Main results}
+For a connected graph \(H\) put \(m(H)=|E(H)|\) and \(r(H)=|E(H)|-|V(H)|+1\).
+\begin{theorem}\label{thm:limit}
+Let \(H\) range over finite connected simple graphs with at least one edge and with pairwise distinct cycle lengths. Then
+\[
+ \lim_{n\to\infty}a_n=C,\qquad C=\sup_H\frac{r(H)}{\sqrt{m(H)}}.
+\]
+\end{theorem}
+In particular \(f_s(n)=n+C\sqrt n+o(\sqrt n)\). The graph on the right may have any finite order. For each fixed example \(H\) with ratio \(r/\sqrt m\), the construction gives \(f_s(n)\ge n+(r/\sqrt m-o_H(1))\sqrt n\) as \(n\) tends to infinity through all orders. Conversely, the supremum gives the sharp inequality \(r(H)^2\le C^2m(H)\) for each such graph.
+
+We next bound the error at this same coefficient. Put \(P=C^2\) and \(\Lambda(x)=\sqrt{\log x\,\log\log x}\) for \(x>e\), with natural logarithms.
+\begin{theorem}[The error at the sharp coefficient]\label{thm:rate}
+For every \(\varepsilon>0\) there is an integer \(n_0(\varepsilon)\ge3\) such that for every integer \(n\ge n_0(\varepsilon)\),
+\begin{equation}\label{eq:two-sided}
+ 0<n+C\sqrt n-f_s(n)\le\varepsilon\frac{\sqrt n}{\Lambda(n)} .
+\end{equation}
+The strict inequality holds for every integer \(n\ge1\).
+\end{theorem}
+Is the shortfall bounded at every order? Let \(m_{\min}(r)\) be the least number of edges in a connected simple graph of rank \(r\) with distinct cycle lengths. Theorem~\ref{thm:limit} gives \(m_{\min}(r)\ge r^2/P\). Increasing \(r\) by one changes this benchmark by \((2r+1)/P\). Section~\ref{sec:consequences} shows that bounded shortfall is equivalent to \(m_{\min}(r)\le r^2/P+O(r)\) at every large integer rank. This remains open. For the multigraph convention, Shi's identity gives \(f(n)<n+2+C\sqrt{n-1}\) for \(n\ge3\) and the same asymptotic bound on the shortfall from \(n+C\sqrt n\).
+
+How accurately can a finite computation determine \(C\)? We put cycle lengths on a mesh of step \(1/k\) and assign a capacity to each length.
+\begin{theorem}\label{thm:effective}
+The values \(D_k\) of the finite rational linear programs in \eqref{eq:lp} satisfy \(P-D_k=\Theta(1/k)\) as \(k\to\infty\). For every integer \(k\ge4\),
+\[
+ \frac{1}{2k}-\frac{1}{16k^2}\ \le\ P-D_k\ \le\ \frac{14+8\log k}{k}.
+\]
+In particular \(C\) can be computed to any prescribed accuracy.
+\end{theorem}
+The variables count weighted copies of blocks with at most \(4k^2\) edges. A constraint for each integer length counts every cycle of that length, including multiple occurrences in one block. The lower estimate quantifies the loss inherent in this mesh. The explicit upper estimate lets one choose \(k\) for a prescribed accuracy before solving the program.
+
+What can we say about the size of \(C\) without solving a large linear program?
+Lai and Liu conjectured the value \(\sqrt{22}/3\) in a publicly archived lecture
+\cite[Conjecture~1.9]{Qingdao} and a subsequent public manuscript
+\cite[Conjecture~1.22]{LaiLiu25}.
+\begin{theorem}[Bounds on the limit]\label{thm:numeric}
+Set \(\mathcal I=2+2e^2\int_2^\infty (e^{-t}/t)\,dt\). Then
+\[
+             \sqrt{2.45}<C\le\sqrt{\mathcal I}<\sqrt3 .
+\]
+\end{theorem}
+The lower bound rules out the conjectured value, since \(2.45=22/9+1/180\).
+It also proves Lai's conjecture \(\liminf a_n>\sqrt{2.444}\)
+\cite[Conjecture~7]{Lai}. The upper bound strengthens his earlier conjecture
+\(\liminf a_n\le\sqrt3\) \cite{Lai93} (see also \cite[Conjecture~4]{Lai}).
+Numerically these bounds give \(1.565<C<1.6501\).
+
+\subsection{Proof overview}
+In Section~\ref{sec:propagation} we subdivide the edges of a fixed graph independently, giving each new path a geometric length of mean \(Q\). For any target integer \(t\), the probabilities that cycles of original lengths \(1,\ldots,t\) acquire length \(t\) sum to exactly \(1/Q\). Distinct original lengths therefore bound the occupation of each integer. Prescribing two lengths costs a further factor \(1/Q\), since each of two distinct cycles has an edge outside the other. After rounding subdivision weights to integer multiplicities, these estimates allow us to use Kahn's hypergraph edge-colouring theorem \cite{Kahn}. One colour class supplies enough copies at small total cost to give the lower bound at every large order.
+
+Section~\ref{sec:approximation} proves the explicit stopping bound in Theorem~\ref{thm:effective}. Giving the original edges exponential lengths spreads the distinct cycle lengths into a measure of density at most one. At time \(u\) in an edge-failure process, a cycle of length \(t\) can still be active only if all its edges survive, an event of probability \(e^{-ut}\). This bounds the rank lost before each block has few enough cycles for Poisson rounding to the mesh. Smoothing the lengths of an optimal mesh packing also reveals unused capacity near zero, enough to add single cycles of total profit of order \(1/k\). The refined cutoff in Section~\ref{sec:rate} gives the matching \(O(1/k)\) upper bound on mesh loss.
+
+The upper bound on \(f_s(n)\) in Theorem~\ref{thm:rate} uses the two lengths missing from every simple graph. Attaching a loop and a two-edge cycle raises the rank by two at a cost of three edges. Applying the packing lemma to the enlarged graph gives \((r+2)^2\le P(m+3)\). For the lower bound, a fixed graph with \(r/\sqrt m<C\) leaves an error of order \(\sqrt n\). As the starting graphs approach the supremum, the number of cycles in a block can grow. Each cycle uses one vertex of the subdivision hypergraph, so Kahn's fixed-rank theorem no longer supplies a uniform matching estimate. The issue is most acute when many cycles impose only a few independent length constraints. Section~\ref{sec:rate} uses the binary rank of their incidence vectors to bound such overlaps and matches subdivisions in stages, within a common edge budget. Along any hypothetical sequence of bad orders, the structural decomposition extracts blocks on which this matching works. Repetition would remove more rank than the original family contains.
+
+Section~\ref{sec:numeric} uses the same capacity inequality in both directions. In a metric graph family of integrated rank \(R\) and length \(M\), a unit upper bound on the cycle density gives \(R^2/M\le P\) by scaling. A packing on five graph types satisfies the density bound and gives the lower estimate in Theorem~\ref{thm:numeric}. In the other direction, suppose a price \(p(t)\ge0\) makes the total edge length and the sum of cycle prices cover twice the rank in every metric graph. Integrating gives \(P\le\int_0^\infty p(t)\,dt\). To find such a price we choose a random spanning tree with conductances reciprocal to the edge lengths. Its fundamental cycles distribute the edge cost, and the matrix-tree theorem bounds the probability that a given cycle is fundamental. Section~\ref{sec:consequences} determines the bipartite coefficient and relates the additive error to the least cost at each rank.
+Table~\ref{tab:notation} collects the notation used in more than one section.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Global notation.}\label{tab:notation}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{9.2cm}l@{}}
+\toprule
+Symbol & Meaning & Introduced in\\
+\midrule
+\(f_s(n)\), \(f_{\mathrm{bip}}(n)\) & maximum edges of an \(n\)-vertex simple (bipartite) graph with distinct cycle lengths & \S1, \S\ref{sec:consequences}\\
+\(a_n\) & normalized surplus \((f_s(n)-n)/\sqrt n\) & \S1\\
+\(r(H)\), \(m(H)\) & cycle rank and number of edges of a connected graph \(H\) & \S1.1\\
+\(C\), \(P\) & \(C=\sup_H r(H)/\sqrt{m(H)}\) and \(P=C^2\) & Thm.~\ref{thm:limit}\\
+\(\gamma_H\) & \(r(H)^2/m(H)\), so that \(\sup_H\gamma_H=P\) & \S\ref{sec:metric-families}\\
+\(\Lambda(n)\) & \(\sqrt{\log n\,\log\log n}\), denominator in the shortfall bound & Thm.~\ref{thm:rate}\\
+\(D_k\) & value of the finite linear program \eqref{eq:lp} & \S\ref{sec:approximation}\\
+\(Q\) & mean of the geometric subdivision lengths & \S\ref{sec:propagation}\\
+\(\sigma\) & cycle measure of a weighted metric family, \(\sigma(dt)\le dt\) & \S\ref{sec:metric-families}\\
+\(R\), \(M\), \(J\) & integrated rank, integrated length, profit \(J=2R-M\) & \S\ref{sec:metric-families}, \S\ref{sec:numeric}\\
+\(b\), \(W\), \(q\) & rank, total edge length, number of cycles of a block & \S\ref{sec:metric-families}\\
+\(p(t)\) & cycle price in the upper bound \(P\le\int_0^\infty p\) & \S\ref{sec:numeric}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{packing}
+\input{approximation}
+\input{order-error}
+\input{bounds}
+\input{consequences}
+
+\appendix
+\input{certificate}
+
+\paragraph{Data and acknowledgements.}\label{sec:data-ack}
+The \href{https://github.com/Myyura/erdos-distinct-cycle-lengths/tree/cdfc1a7014b9afa5c19ddd8692bdb77b4e574985/papers/asymptotic-constant/certificates}{five-graph certificate and Python verifier}
+are available in \href{https://github.com/Myyura/erdos-distinct-cycle-lengths}{\nolinkurl{Myyura/erdos-distinct-cycle-lengths}}
+at revision \texttt{cdfc1a7014b9}.
+We thank the members of The Kai Project for discussions on AI-assisted verification.
+
+\paragraph{Declaration of generative AI use.}
+We used OpenAI Codex (including GPT-6.2 Astra for the sparse classification)
+to develop and check proofs, search the literature, draft and edit the
+manuscript, and write Lean, Python and TikZ code. We take responsibility
+for the contents of this paper.
+
+\input{references}
+\end{document}

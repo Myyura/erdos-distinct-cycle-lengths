@@ -1,0 +1,87 @@
+\subsection{A cycle cutoff for a family of small total length}\label{sec:cost-cutoff}
+We shall cut different subfamilies to different bounds on their number of
+cycles. It matters that the loss on a subfamily of small cost tends to zero
+even after multiplication by the cutoff parameter.
+
+\begin{lemma}\label{lem:cost-cutoff}
+Let a weighted family of metric blocks of finite integrated length \(u\) have
+cycle measure at most Lebesgue measure. Given an integer \(K\ge2\) and
+\(\eta>0\), one can keep blocks having at most \(K^2\) cycles, with
+loss in \(2R-M\) at most \(c u^{1/4}/K+\eta\) for an absolute \(c\).
+The operation does not increase total rank or length. In every sample the
+retained cycles inject into original cycles with the same lengths.
+\end{lemma}
+\begin{proof}
+Applying \eqref{eq:metric-profit} first to finite sets of block types
+gives \(2R\le P+u\) by monotone convergence.
+Remove bridges, split at cut vertices, and discard blocks of negative
+profit, initially and after every operation. A block waiting to be cut thus
+has length \(W\le2b\). By Lemma~\ref{lem:ear-count},
+a cyclic block of rank \(b\) has at least \(b(b+1)/2\) cycles.
+Consequently the rank loss at a cut
+of Lemma~\ref{lem:balanced-cut} is at most \(c' q/b^2\) where the cut is needed;
+blocks of rank at most two have at most three cycles.
+
+Keep a block as soon as its cycle count is at most \(K^2\). In the
+other blocks give each original edge an independent exponential failure
+time of rate its length, deleting the edge at that time if it is still
+active. No cut duplicates an edge. The cuts depend only on the observed history. By memorylessness the
+conditional failure rate over active edges is their current total length. One deletion lowers profit by at most two; the edges and
+blocks removed along with it have nonpositive profit or consist of
+bridges. A cycle still active at time \(t\) is an original cycle all of
+whose edges have survived. Consequently at time \(y/K\) the expected
+integrated count still active is at most
+\[
+ Q_y=\int_0^\infty e^{-y x/K}\,d\sigma(x)\le K/y ,
+\]
+where \(\sigma\) counts all original cycles. These bounds integrate over
+the independent clocks and the source family by Tonelli's theorem.
+
+If \(u=0\) there is nothing to cut. Otherwise fix \(z>0\).
+In the initial time interval of length \(z/K\) use only the clocks, at
+expected profit loss at most \(2zu/K\). Next consider consecutive
+intervals \([y/K,2y/K]\) with \(y=2^{j}\,z\), \(j=0,1,\ldots\).
+In each interval let \(T\) be a rank threshold to be chosen. At the start of the interval apply Lemma~\ref{lem:balanced-cut} immediately to each active
+block having \(b\ge T\), repeating until every active
+block has smaller rank, splitting each side into its blocks after every cut.
+Subsequent edge failures and block decompositions cannot increase any block rank.
+Charge the profit loss at one cut equally to its \(q\) cycles, at most
+\(2c'/b^2\) per cycle. Each such cycle was active at the start of the
+interval. Along its successive cuts the parent ranks decrease by a
+factor at most \(2/3\); read in reverse order, the sum of its charges
+is \(O(T^{-2})\). Thus the cuts cost \(O(Q_y/T^2)\) in expected
+profit. After these initial cuts any still active block satisfies
+\(W\le2b<2T\) and \(q>K^2\), so \(W\le 2Tq/K^2\). The interval
+has length \(y/K\), and the expected active cycle count stays at most
+\(Q_y\). Clock failures therefore cost \(O(yTQ_y/K^3)\).
+Balancing these two bounds gives \(T=Ky^{-1/3}\) and a total
+loss of \(O(y^{2/3}Q_y/K^2)\) in this interval. The rule is well
+defined also when \(T\le3\): an active block has \(q>K^2\ge4\) cycles,
+whereas a block of rank at most two has at most three, so every active
+block has \(b\ge3\) as Lemma~\ref{lem:balanced-cut} requires.
+
+Use only the intervals with \(j<m\) for an integer \(m\) chosen
+below, so that the last one ends at time \(Y/K\), where \(Y=2^mz\).
+Discard any active remainder. There \(b\le\sqrt{2q}\le\sqrt{2}\,q/K\);
+the expected profit discarded is at most \(2\sqrt{2}\,Q_Y/K\le2\sqrt{2}/Y\).
+Taking \(m\), and hence \(Y\), large makes this less than \(\eta\). Summing the interval
+bounds with \(Q_y\le K/y\) gives total loss at most
+\((2zu+O(z^{-1/3}))/K+\eta\). Taking \(z=u^{-3/4}\) makes both
+terms in the numerator of order \(u^{1/4}\). Keep the law
+of the resulting blocks with its original family weights. All
+operations were edge deletions, partitions or separations at cut
+vertices, so each retained cycle uses a distinct original edge set.
+\end{proof}
+
+This cutoff gives the remaining estimate in Theorem~\ref{thm:effective}.
+Fix \(k\ge4\). The families of Section~\ref{sec:metric-families} have
+cost at most \(P\) and profit at least \(P-\varepsilon\) for arbitrarily
+small \(\varepsilon>0\). Apply Lemma~\ref{lem:cost-cutoff} with \(K=k\),
+then round by Lemma~\ref{lem:mesh}. The combined loss is at most
+\((cP^{1/4}+2)/k+\eta\). Letting \(\varepsilon,\eta\downarrow0\) yields
+\begin{equation}\label{eq:mesh-loss-upper}
+                  P-D_k\le\frac{cP^{1/4}+2}{k}.
+\end{equation}
+Together with \eqref{eq:mesh-loss-lower} this gives \(P-D_k=\Theta(1/k)\)
+and completes the proof of Theorem~\ref{thm:effective}. We now turn to
+realizing a mesh packing by a graph on a prescribed number of vertices.

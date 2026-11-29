@@ -1,0 +1,526 @@
+\subsection{Cutting a block at two-vertex separations}\label{sec:rate-structure}
+
+We need two ways of cutting a block. The first balances the ranks on the
+two sides of a cut. The second retains the connections among the pieces
+of a block that has only quadratically many cycles. Both cuts use the
+same estimate on a 3-connected graph. All ranks in the argument are
+cycle ranks. Suppressing a vertex of degree two adds the lengths of its
+two edges. All counts refer to cycles with distinct edge sets.
+
+\begin{lemma}\label{lem:rigid-count}
+Let \(F\) be a simple 3-connected graph of rank \(s\) and maximum
+degree \(\Delta\), and put \(a=s-\Delta+1\). Write \(t(e)\) for the number of
+cycles through an edge \(e\) and \(t(e,f)\) for the number through two
+distinct edges. For an absolute \(c>0\),
+\[
+ t(e,f)\ge a,\qquad t(e)\ge c a s,\qquad q(F)\ge c a s^2.
+\]
+\end{lemma}
+\begin{proof}
+Deleting any vertex \(u\) leaves a 2-connected graph of rank
+\(s-\deg(u)+1\ge a\ge1\). Lemma~\ref{lem:ear-count} gives at least
+\(b+1\) paths between distinct vertices of a 2-connected graph of rank
+\(b\). We shall also use this bound for a two-terminal network that
+becomes 2-connected upon adding a marked terminal edge. The augmented
+network has rank \(b+1\), so there are at least \(b+2\) terminal paths
+in it. Only the single-edge path uses the mark, leaving at least \(b+1\)
+in the original network.
+For a two-vertex parallel bundle it holds by direct counting.
+Thus edges meeting at \(u\) lie together on at least
+\(s-\deg(u)+2\) cycles. Vertex-disjoint edges lie together on at least
+\(s-1\) cycles by \cite[Corollary~6]{Code}.
+
+Fix a vertex of degree \(\Delta\). Each pair of its edges gives at least
+\(a+1\) cycles, and each of these cycles determines the pair. If \(e\)
+meets this vertex it lies in at least \((\Delta-1)(a+1)\) cycles. Otherwise
+at least \(\Delta-2\) of the edges there are vertex-disjoint from \(e\), and
+a cycle uses at most two of them. Hence
+\(q(F)\ge(a+1)\binom\Delta2\) and \(t(e)\ge c_1a\Delta\).
+
+We prove the additional bounds \(t(e)\ge c_2a^2\) and
+\(q(F)\ge c_2a^3\) for \(a\ge48\), using removable edges.
+In the convention of \cite[Theorem~5]{Code}, delete the edge, suppress
+its endpoints of degree two and merge parallel edges. Removability means
+that the resulting simple graph is 3-connected. It therefore has minimum
+degree at least three, and the reduction ends there.
+The rank drops by at most three since at most two vertices are suppressed,
+each creating at most one duplicate. The maximum degree does not
+increase. Choose the deleted edge different from the marked edge. If
+a marked endpoint is suppressed, mark the edge replacing the path
+through that endpoint. When parallel edges are merged, retain the
+marked representative. Expanding the recorded paths lifts each cycle
+through the new mark to a distinct cycle through the old one, avoiding
+the deleted edge.
+
+We need two successive runs of \(h\) deletions while retaining at
+least half the original value of \(a\). Each deletion costs at most
+three units of rank and does not increase the maximum degree. Taking
+\(h=\lfloor a/12\rfloor\) therefore gives \(6h\le a/2\), and after
+both runs the rank \(s'\) is still at least \(s-a/2\). The maximum
+degree has not increased, so every intermediate graph has
+\(a'=s'-\Delta'+1\ge a/2\).
+Every pair of distinct edges therefore lies on at least \(a/2-1\)
+common cycles by the first paragraph. The rank stays above ten, since \(s'\ge a/2\ge24\).
+Since \(K_4\) has rank \(3\) and every small wheel exception has rank
+at most \(6<s'\), \cite[Theorem~5]{Code} gives at least two removable
+edges (compare \cite{HJSW}). Starting at any of the first
+\(h\) steps and marking any edge, perform another \(h\) operations
+avoiding the mark. At each step count the common cycles through the
+mark and the edge to be deleted. Their lifts at later steps avoid that
+edge, so the \(h\) counts are disjoint after lifting. This gives
+\(c_2a^2\) cycles through any edge of every graph in the first \(h\)
+steps. Now perform those first \(h\) deletions, counting all cycles
+through each deleted edge. Their lifts are again distinct, giving
+\(c_2' a^3\) in the original graph. Combining the estimates with
+\(s=a+\Delta-1\) proves the assertion. When \(a<48\) the degree
+estimates alone suffice: then \(s=a+\Delta-1\le48\Delta\), so
+\(t(e)\ge c_1a\Delta\ge c_1as/48\) and
+\(q(F)\ge(a+1)\binom\Delta2\ge as^2/(3\cdot48^2)\).
+\end{proof}
+
+A block of rank one is a single cycle and needs no decomposition.
+For a block of rank \(b\ge2\) use the standard SPQR decomposition of a
+2-connected multigraph \cite{HT73,SPQR}. A node consists of a polygon (S), a parallel bundle (P)
+or a simple 3-connected skeleton (R). Real edges are recorded in
+the corresponding node. Adjacent skeletons are joined by deleting
+their paired virtual edges and identifying the two ends. This two-sum
+has rank one less than the sum of the two ranks. Thus node weights
+\(s_i-1\), where \(s_i\) is the skeleton rank, sum to \(b-1\) in a
+block of rank \(b\). A cycle and a parallel bundle can also be treated
+as single nodes.
+
+Move towards a branch of weight greater than half the total whenever one exists. This walk terminates at a weighted centroid of the decomposition tree. Let its
+skeleton be \(F\), of rank \(s\). Each edge \(e\) of \(F\) represents
+a network of rank \(n_e\) with \(p_e\) terminal paths. The interior
+vertices of different networks are disjoint, and a real edge has
+\((n_e,p_e)=(0,1)\). The two-sum rank identity and the marked-edge
+path bound give
+\begin{equation}\label{eq:centroid-network}
+ b=s+\sum_e n_e,\qquad n_e\le(b-1)/2,\qquad p_e\ge n_e+1.
+\end{equation}
+Fix one reference path in each network. A skeleton cycle lifts by
+independent choices of its paths. Its projection and every choice are
+recoverable from the edge set of the lift. If \(F\) is rigid (type R),
+put \(a=s-\Delta(F)+1\). Then
+\begin{equation}\label{eq:centroid-apex}
+                    a\le c_3 q/b^2 .
+\end{equation}
+Indeed, for \(s\ge b/4\) lift all skeleton cycles by reference paths
+and apply Lemma~\ref{lem:rigid-count}. Otherwise compare lifts differing
+from the reference paths on precisely two edges. With
+\(S=\sum_e n_e>3b/4\), their number is at least
+\(a\sum_{e<f}n_e n_f\ge a S(S-\max_e n_e)/2\).
+
+Both cutting procedures below reduce a rigid skeleton around a vertex
+of maximum degree; we isolate this step once.
+\begin{lemma}[Rigid apex reduction]\label{lem:rigid-apex}
+Let \(F\) be a simple 3-connected graph of rank \(s\), let \(v\) be a
+vertex of maximum degree \(\Delta\), put \(a=s-\Delta+1\) and
+\(Y=F-v\), and call the edges at \(v\) spokes. Then \(Y\) is
+2-connected of rank \(a\), and every vertex of \(Y\) has degree at most
+\(2a\) in \(Y\). A spanning tree \(T_Y\) of \(Y\) omits exactly \(a\)
+edges of \(Y\). If every edge \(e\) of \(F\) is expanded into a
+two-terminal network of rank \(n_e\), then keeping only one terminal
+path in each network on \(T_Y\), deleting the networks on the omitted
+edges and keeping the spoke networks leaves a tree with stations
+whose separate vertex is \(v\), at a rank loss of exactly
+\(a+\sum_{e\in E(Y)}n_e\).
+\end{lemma}
+\begin{proof}
+Deleting \(v\) from the 3-connected graph \(F\) removes \(\Delta\)
+edges and one vertex, so \(Y\) is 2-connected of rank \(s-\Delta+1=a\).
+Its degrees are at least two and
+\(\sum_{y\in V(Y)}(\deg_Yy-2)=2|E(Y)|-2|V(Y)|=2a-2\), so each degree
+is at most \(2a\). A spanning tree of a connected graph of rank \(a\)
+omits \(a\) edges. After the reduction, the tree \(T_Y\) carries single
+paths and is joined to \(v\) by the \(\Delta\) spoke networks, so the
+rank is \(\Delta-1+\sum_{e\text{ spoke}}n_e\). By the two-sum rank
+identity the original rank is \(s+\sum_en_e\), and the difference is
+\(a+\sum_{e\in E(Y)}n_e\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle,fill=black,inner sep=1.3pt},
+  tree/.style={line width=1.2pt},
+  lens/.style={draw,pattern=north east lines,pattern color=black!45},
+  lab/.style={font=\footnotesize}]
+\begin{scope}
+\coordinate (v) at (2.5,3);
+\foreach \i/\x in {1/0,2/1.25,3/2.5,4/3.75,5/5} \coordinate (y\i) at (\x,0);
+\foreach \i in {1,...,5} \draw[lens] (v) to[bend left=9] (y\i) to[bend left=9] (v);
+\draw[tree] (y1)--(y2)--(y3)--(y4)--(y5);
+\draw[dashed] (y1) .. controls (1,-0.95) and (4,-0.95) .. (y5);
+\foreach \i in {1,...,5} \node[vtx] at (y\i) {};
+\node[vtx,label={[lab]above:apex hub \(v\)}] at (v) {};
+\node[lab,anchor=west,align=left] at (4.0,2.1) {spokes carry\\station networks};
+\node[lab,anchor=north] at (2.5,-0.8) {rim \(Y=F-v\): tree solid, omitted edge dashed};
+\node[font=\small] at (2.5,-1.6) {(a)};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\coordinate (r1) at (0,3.2); \coordinate (a1) at (-0.95,2.3); \coordinate (b1) at (0.95,2.3);
+\coordinate (r2) at (0,-0.2); \coordinate (a2) at (-0.95,0.7); \coordinate (b2) at (0.95,0.7);
+\draw[lens] (a1) to[bend left=24] (a2) to[bend left=24] (a1);
+\draw[lens] (b1) to[bend left=24] (b2) to[bend left=24] (b1);
+\draw[tree] (a1)--node[lab,above left=-1pt]{\(\ell_1\)}(r1)--node[lab,above right=-1pt]{\(\ell_2\)}(b1);
+\draw[tree] (a2)--node[lab,below left=-1pt]{\(\ell_1'\)}(r2)--node[lab,below right=-1pt]{\(\ell_2'\)}(b2);
+\foreach \c in {r1,a1,b1,r2,a2,b2} \node[vtx] at (\c) {};
+\node[lab] at (-1.5,3.0) {\(T^-\)};
+\node[lab] at (-1.5,0.0) {\(T^+\)};
+\node[lab,align=center] at (0,1.5) {private\\stations};
+\draw[-{Stealth[length=2.5mm]},line width=1pt] (1.7,1.5) -- (2.75,1.5)
+  node[midway,above=2pt,lab,align=center] {Lemma\\\ref{lem:two-tree-transfer}};
+\coordinate (r3) at (4.4,3.2); \coordinate (a3) at (3.6,2.3); \coordinate (b3) at (5.2,2.3);
+\coordinate (z) at (4.4,0.3);
+\draw[lens] (a3) to[bend left=18] (z) to[bend left=18] (a3);
+\draw[lens] (b3) to[bend left=18] (z) to[bend left=18] (b3);
+\draw[tree] (a3)--node[lab,above left=-1pt]{\(\ell_1+\ell_1'\)}(r3)--node[lab,above right=-1pt]{\(\ell_2+\ell_2'\)}(b3);
+\foreach \c in {r3,a3,b3} \node[vtx] at (\c) {};
+\node[vtx,label={[lab]below:single hub}] at (z) {};
+\node[font=\small] at (2.1,-1.6) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Lemma~\ref{lem:rigid-apex} applied to a wheel with five
+spokes (\(a=1\)). (b) Lemma~\ref{lem:two-tree-transfer}: two
+copies of a tree joined by private stations become one tree with summed
+lengths and a single hub.}\label{fig:rigid-apex}
+\end{figure}
+
+\begin{lemma}\label{lem:balanced-cut}
+A block of rank \(b\ge3\) with \(q\) cycles admits a partition of its
+edges into two graphs of ranks at most \(2b/3\) each. Their ranks sum
+to at least \(b-c_4(1+q/b^2)\), for an absolute \(c_4\). Every
+surviving cycle keeps its edges and length.
+\end{lemma}
+\begin{proof}
+The centroid skeleton has a tree decomposition of width
+\(w=O(1+q/b^2)\). A polygon has width two, and a bundle has width one.
+For a rigid node choose a vertex \(v\) of maximum degree. By
+Lemma~\ref{lem:rigid-apex}, precisely \(a\) edges \(x_jy_j\) of \(F-v\)
+lie outside a spanning tree \(T_Y\) of \(F-v\). Take the decomposition
+of \(T_Y\) whose bags are its edges, and add \(v,x_1,\ldots,x_a\) to
+every bag. Each bag has at most \(a+3\) vertices, and the bags
+containing a fixed vertex still form a subtree. Edges of \(T_Y\) lie in
+their own bags, a spoke \(vy\) and an omitted edge \(x_jy\) lie in
+any bag containing \(y\). Hence \(w\le a+2\), and
+\eqref{eq:centroid-apex} gives the bound.
+
+Fix a spanning tree of \(F\). Within each tree-edge network choose a
+spanning tree, and in every other network split a spanning tree by deleting
+one edge of the unique path between its terminals in that tree. Together these trees form a spanning tree
+of the block. Network \(e\) thus contains exactly
+\(n_e+\mathbf1_{\{e\notin T\}}\) nontree edges, where \(T\) is the
+skeleton tree. These weights sum to \(b\), and each is at most
+\((b+1)/2\le2b/3\). The rank of any union of whole networks is at most
+its weight.
+
+Attach a leaf for each skeleton edge to a bag containing its ends.
+Splitting bags into identical copies and pruning unused twigs gives
+a tree of maximum degree three. At a cut
+of this tree the skeleton edges on the two sides share at most
+\(\max(w+1,2)\) vertices. Indeed, a vertex used on both sides lies in
+bags or leaves on both sides, hence, by the connectedness of the bags
+containing it, at both ends of the cut tree edge. That edge joins two
+bags, giving at most \(w+1\) such vertices, or a bag and a leaf, giving
+at most the two ends of one skeleton edge. Give each leaf its network weight. If a leaf exceeds
+\(b/2\), cut it off. Otherwise a weighted centroid has at most three
+branches, each of weight at most \(b/2\), and one of weight at least
+\(b/3\) (a centroid leaf of weight \(b/2\) is cut off directly).
+Cutting this branch balances the ranks. Separate the two resulting
+edge sets, duplicating their common skeleton vertices. Identifying the
+two copies of a vertex increases rank by at most one. This bounds
+the loss and leaves each retained cycle in its original edge set.
+\end{proof}
+
+\paragraph{Reducing a centroid skeleton.}
+Call a tree joined to a separate vertex by internally disjoint
+two-terminal networks a tree with stations. The networks meet the tree
+only at their terminals, and several may attach at the same vertex.
+The tree may consist of one vertex. There can also be independent
+two-terminal networks unconnected to a tree. We first prove the
+following pointwise assertion. If \(q\le\kappa_0b^2\) for fixed \(\kappa_0\ge1\),
+a block can be cut to one of these forms at a loss of \(O_{\kappa_0}(1)\) rank.
+The sum of the station path counts is \(O_{\kappa_0}(b)\). Independent networks
+consisting of a single path can be discarded at zero rank loss.
+
+At a parallel centroid the networks already have the required form.
+For a polygon, or a rigid centroid of bounded rank \(s=O_{\kappa_0}(1)\),
+separate all the networks at cost \(s\) in rank. To see the path
+bound in this case write \(w_e=p_e-1\). Every pair of skeleton edges
+lies on a common cycle. Changing both paths and only those paths gives
+\(\sum_{e<f}w_e w_f\le q\). If \(b\) is larger than \(6s\), then
+\(\sum_{f\ne e} w_f\ge b-s-n_e\ge b/3\). Summation bounds
+\(\sum_{w_e>0}p_e\le 2\sum w_e=O(q/b)\). For bounded \(b\), only
+\(b\) networks can have a positive rank, and each has at most
+\(2^{n_e}\) paths, since their incidence vectors are in an affine
+binary cycle space. This proves the bound there also. For a parallel
+centroid of arbitrary size, \(\sum(n_e+1)=b+1\), with each summand
+at most \((b+1)/2\), and
+\(2q\ge\sum_e p_e\sum_{f\ne e}(n_f+1)\), also counting the
+single-path stations retained at this centroid.
+
+It remains to treat a rigid centroid of large rank. By
+\eqref{eq:centroid-apex}, \(a=O_{\kappa_0}(1)\). Choose a maximum-degree vertex \(v\)
+and apply Lemma~\ref{lem:rigid-apex} (Figure~\ref{fig:rigid-apex}(a));
+each vertex of \(Y\) has degree at most \(2a+1\) in \(F\). Put
+\(\nu_Y=\sum_{e\in E(Y)}n_e\). If \(s<b/4\), every base edge
+\(e\in E(Y)\) shares at least \(s-2a\) skeleton cycles with each
+other edge, by the adjacent and disjoint pair bounds in
+Lemma~\ref{lem:rigid-count}. Two changed paths therefore give
+\(2q\ge(s-2a)\nu_Y(b-s-\max_e n_e)\). If \(s\ge b/4\), each base edge
+is disjoint from at least \(\Delta-2\) spokes, so lies on at least
+\((\Delta-2)(s-1)/2\) cycles. Changing just its path bounds
+\(\nu_Y\le 2q/((\Delta-2)(s-1))\). It follows that \(\nu_Y\le b/10\) once the
+threshold for the bounded-rank case is taken sufficiently large in
+terms of \(\kappa_0\).
+
+The sum of \(n_i+1\) over spokes is \(b+1-a-\nu_Y\), with each at most
+\((b+1)/2\). Consequently \(\sum_{i<j}p_i p_j\ge c_5 b^2\) on
+spoke pairs. For each such pair, their distinct outer ends can be joined
+in \(Y\) by a path through any specified base edge \(g\), by adding an edge
+between the two ends and applying the common-cycle property of a block.
+Choose one such path for each \(g\). On this path change just the
+network at \(g\), and allow one further fixed path with no changes. The spoke
+pair, its two network paths and the unique changed base network are
+recoverable from the lifted cycle. Hence
+\[
+ q\ge \Bigl(1+\sum_{g\in E(Y)}(p_g-1)\Bigr)\sum_{i<j}p_i p_j .
+\]
+In particular \(\nu_Y=O_{\kappa_0}(1)\). The reduction of
+Lemma~\ref{lem:rigid-apex} loses exactly \(\nu_Y+a\) rank and leaves
+stations on a tree with centre \(v\) outside the tree. Also
+\(2q\ge\sum_i p_i\sum_{j\ne i}(n_j+1)\ge c_6 b\sum_i p_i\),
+using the spoke pairs only. This finishes the pointwise reduction.
+
+\paragraph{Terminal paths in a rooted network.}
+Consider a two-terminal network that becomes a block on adjoining
+a temporary edge between its terminals. Root the SPQR tree of this
+block at the skeleton containing the temporary edge, then erase that
+edge. At each descendant the parent edge plays the same role. The
+polygons and bundles give series and parallel connections, respectively,
+with real edges at the leaves. At node \(u\) write \(p(u),b(u)\) for
+the number of terminal paths and the rank of its entire subtree. A network is a single path exactly when its rank is zero, so
+Lemma~\ref{lem:ear-count} gives \(p(i)\ge2\iff b(i)\ge1\) for every
+child \(i\). Call a series node branching if at least two children have
+more than one terminal path. At a rigid node with skeleton \(F_u\) and parent edge
+\(f_u\), put \(s_u=r(F_u)\) and \(a_u=s_u-\Delta(F_u)+1\).
+
+\begin{lemma}[Terminal path counts]\label{lem:root-path-budget}
+In a rooted network with \(p\) terminal paths, each of the sums
+\begin{equation}\label{eq:network-budget}
+ \sum_{u\ \text{rigid or branching series}} b(u),\qquad
+ \sum_{u\ \text{rigid}}a_us_u,\qquad
+ \sum_{u\ \text{rigid}}\ \sum_{i\ \text{disjoint from}\ f_u}
+                    (s_u-2)\bigl(p(i)-1\bigr)
+\end{equation}
+is at most a constant times \(p-1\). In the last sum \(i\) ranges
+over children whose skeleton edge is vertex-disjoint from \(f_u\).
+\end{lemma}
+\begin{proof}
+Write \(w_i=p(i)-1\) for each child and let
+\(\iota_u=p(u)-1-\sum_i w_i\). The increments over the tree telescope
+to \(p-1\), with zero at the real-edge leaves. At a parallel node
+\(p(u)=\sum_i p(i)\), so \(\iota_u\ge0\). At a series node
+\(p(u)=\prod_i(1+w_i)\), so \(\iota_u\ge\sum_{i<j}w_iw_j\); at a
+branching series node this is at least \(\tfrac12\sum_i w_i\).
+The path bound in \eqref{eq:centroid-network} gives \(b(i)\le w_i\).
+Hence the latter bound controls \(b(u)=\sum_i b(i)\).
+
+At a rigid node write \(t\) for the number of skeleton cycles
+through \(f_u\) and \(c_i\) for the number using both \(f_u\)
+and the edge of child \(i\). For each such cycle, lifting it with
+reference paths and then varying at most one of those paths shows
+that \(p(u)\ge t+\sum_i c_i w_i\). Thus
+\[
+              \iota_u\ge t-1+\sum_i(c_i-1)w_i .
+\]
+Lemma~\ref{lem:rigid-count} and its two-edge estimates give
+\(t\ge c a_u s_u\), \(c_i\ge2\), and \(c_i\ge s_u-1\) for
+disjoint edges. In particular \(t-1\ge t/2\). The increment thus
+controls \(a_us_u\), the rank \(b(u)=s_u-1+\sum_i b(i)\), and the
+inner sum in \eqref{eq:network-budget}, each up to an absolute
+factor. Summing the nonnegative increments proves the three bounds,
+even when the subtrees counted in the first sum are nested.
+\end{proof}
+
+\begin{lemma}[Combining two copies of a tree]\label{lem:two-tree-transfer}
+Let two disjoint copies of a finite tree have nonnegative edge lengths.
+Join corresponding pairs of vertices by any number of private two-terminal stations, whose
+edges and internal vertices are disjoint from both trees and from one
+another. Replace one tree by a single vertex and give each edge of the
+other tree the sum of its two original lengths. This operation preserves
+total length and rank. Every output cycle lifts injectively to a cycle
+of the same length in the original graph. Zero-length tree edges can
+be contracted on either side of this assertion.
+\end{lemma}
+\begin{proof}
+An output cycle internal to a station lifts unchanged. Any other cycle
+visits the new vertex and uses exactly two stations, a terminal path
+in each, and the unique tree path between their attachment vertices.
+Use both copies of the tree path in the lift. If the attachments coincide,
+both paths are empty and the two station paths alone form a simple cycle.
+Otherwise simplicity follows from disjointness of the two trees and the
+station interiors. The station paths identify the output cycle. The choice of lengths gives equality of
+cycle lengths. A tree path meets each connected subtree of zero-length
+edges in a consecutive segment, so contracting such subtrees preserves
+this lift, using the unique path in the zero tree when expanding a
+contracted vertex. The station edges still identify distinct lifts.
+
+With \(m\ge1\) stations of ranks \(b_i\), each graph has rank
+\(\sum_i b_i+m-1\). The first station connects the two components,
+and every subsequent station contributes one rank in addition to its
+internal rank. If \(m=0\) both graphs are forests. Summing the lengths
+of corresponding edges preserves total length.
+\end{proof}
+
+\begin{lemma}\label{lem:rate-structure}
+Let a sequence of weighted families of metric blocks have bounded
+integrated rank and cost. Suppose \(q\le\kappa_0b^2\) on every block, for
+fixed \(\kappa_0\). Along a subsequence each family can be converted into trees
+with stations and independent background blocks. The rank lost in the
+conversion tends to zero, the cost does not increase, and in each input
+sample the output cycles inject into input cycles of the same length.
+The integrated rank of stations of rank greater than \(h\) tends to
+zero as \(h\to\infty\), uniformly along the subsequence. The same
+holds for the background blocks. After discarding negative-profit
+background blocks their integrated cost on \(q>h\) also tends to zero.
+\end{lemma}
+\begin{proof}
+The aim is to open large rigid nodes and large series nodes with two or more
+positive-rank children. In the remaining recursive pieces, parallel gluing
+identifies corresponding roots, while a series extension lengthens the two
+root paths. This is the pair of isomorphic trees to which
+Lemma~\ref{lem:two-tree-transfer} applies.
+
+We use the following elementary choice of thresholds twice. For a
+sequence of uniformly bounded positive measures on the positive
+integers, select a subsequence along which every point mass converges.
+There are integers \(K_i\to\infty\) so slowly that the sum of the
+absolute errors on \([1,K_i]\) tends to zero (choose at most \(1/j^2\)
+error at each of the first \(j\) points before increasing the threshold
+to \(j\)). The restrictions to these intervals therefore have uniformly
+small tails. The same thresholds work for a finite list of measures.
+
+For the \(i\)-th family with block measure \(\lambda_i\), put
+\(\mu_i(\{j\})=j\,\lambda_i\{b=j\}\). Its total mass is the integrated
+rank, bounded by \(R_0\) uniformly in \(i\). Apply the threshold
+construction to \(\mu_i\) with cutoffs \(h_i\). The blocks with
+\(b\le h_i\) form an independent background with uniformly small rank
+tails. The other blocks have total multiplicity at most \(R_0/h_i\),
+so the centroid reduction on them loses \(o(1)\) integrated rank.
+We are left with independent networks and stations
+on trees for which the integrated sum of all terminal path counts is
+bounded by a constant \(V\). All these networks were obtained by
+expanding a skeleton edge, so adjoining an edge at the terminals
+gives a block. In particular there are no off-path blocks attached
+at a single vertex. We now prove how to make their rank tails small.
+
+Apply Lemma~\ref{lem:root-path-budget} to these networks and integrate
+with the original weights. Each sum in \eqref{eq:network-budget} is
+\(O(V)\). In particular the bound on \(\sum b(u)\) controls all direct
+child ranks of rigid nodes, including children of nested rigid nodes.
+
+\smallskip
+\noindent\emph{Opening the large nodes.}
+Use the threshold construction with \(K=K_i\to\infty\) simultaneously
+for the rank-weighted distributions of the original tree stations,
+the rigid or branching series subtrees, and the direct children of
+rigid nodes. Their total masses are bounded by the original rank bound
+and \eqref{eq:network-budget}. To separate small and large rigid nodes,
+use a second cutoff \(U=\lfloor\sqrt K\rfloor\). This balances the
+two costs below, of orders \(VU/K\) and \(V/U\). Take \(K\) large
+enough that \(U\ge4\).
+First detach each original tree station of rank greater than \(K\) to
+be treated as an independent network. This costs at most one rank per
+station, hence \(O(1/K)\) integrated rank. The remaining stations on
+the original trees already have tight rank mass. In the detached
+networks and original independent networks mark each rigid or
+branching series node whose entire subtree has rank greater than \(K\).
+Separate each marked subtree from its parent, paying at most one
+rank per interface by the following claim: for disjoint edge sets
+\(E_1,E_2\) spanning subgraphs that share at most two vertices,
+\begin{equation}\label{eq:rank-additivity}
+  r(E_1\cup E_2)\le r(E_1)+r(E_2)+1 .
+\end{equation}
+Indeed, start from the disjoint union, of rank \(r(E_1)+r(E_2)\).
+Identifying the first pair of vertex copies joins two components and
+does not change the rank; identifying the second pair increases it by
+at most one. The cost integrated over marked interfaces is \(O(V/K)\)
+by \eqref{eq:network-budget}.
+
+An opened series node is a chain of child networks meeting at cut
+vertices, so detaching them costs no further rank. In an opened
+rigid node with \(s\le U\), separate all children, losing at most \(s\)
+rank, hence \(O(UV/K)\) altogether. This bound continues to hold
+after earlier cuts, as can be seen directly on the cycle space. An
+even edge set restricts in each child to even degrees internally and
+either two odd poles or two even poles. The children with odd poles
+form an even set in the skeleton with its parent edge erased.
+The kernel of this map consists of the children's internal
+cycle spaces.
+
+For each remaining opened rigid node, apply
+Lemma~\ref{lem:rigid-apex} with a maximum-degree vertex \(v\) and a
+spanning tree of \(Y\). Open its
+\(a\) omitted edges, and detach each child \(i\) off the spokes with
+\(p(i)>1\) as an independent network. A child that is a single path
+on an omitted edge can simply be deleted. The parent edge is already
+absent. Among these nontrivial children those vertex-disjoint from the
+parent edge cost \(O(V/U)\) cuts by the last bound in
+\eqref{eq:network-budget}. The others are incident with one of its
+poles different from \(v\). By Lemma~\ref{lem:rigid-apex} the maximum degree in \(Y\) is at
+most \(2a\), so there are at most \(4a\) such
+children. The charge for these interfaces and the \(a\) omitted
+edges sums to \(O(V/U)\) by the middle bound in
+\eqref{eq:network-budget}. Detach every remaining spoke child of
+rank greater than \(K\), at integrated cost \(O(V/K)\) by the
+direct-child rank bound. On the base only a forest of actual paths
+remains. Each tree component, with its surviving spokes and common
+vertex \(v\), is a tree with stations. Different tree components meet
+only at \(v\), so can be separated freely. The ranks of the retained
+stations have tight mass by the direct-child threshold. These cuts
+can all be specified in the original expression tree. Within any
+previously separated edge set, an interface still has at most its
+original two shared vertices. Applying \eqref{eq:rank-additivity} to each interface in turn, nested
+cuts therefore do not increase their charges.
+
+\smallskip
+\noindent\emph{Reconstructing the remaining pieces.}
+In every expression left over, expand all parallel nodes and all
+series nodes with at most one child of positive rank. A surviving
+rigid or branching series node encountered in this expansion is a
+whole station of rank at most \(K\). It cannot have had a marked
+descendant, since rank is nondecreasing on passing to an ancestor.
+Where a marked child has been detached, keep an empty slot, or
+temporarily represent it by a single path and delete that path at
+the end. Original single paths in a series prefix or suffix are
+unchanged since they contain no marked node.
+
+Each remaining expression has two disjoint isomorphic rooted trees,
+rooted at its terminals. At each corresponding pair of vertices there
+may be any number of private stations; corresponding tree edges may
+have different lengths. To see this, start a single station on two
+one-vertex trees. At a parallel node glue the left roots together and
+the right roots together. The rooted isomorphisms agree at the glued
+roots, which inherit all their stations. At a series node with one
+active child, suppress the degree-two vertices of its prefix and
+suffix and extend the two roots by the resulting segments, inserting
+a zero-length edge on a side with empty segment. A series node of
+paths is itself a path station. Deleting the temporary stations for
+empty slots completes the induction.
+
+Lemma~\ref{lem:two-tree-transfer} now gives a tree with stations
+for each such piece. A piece consisting of a lone station can instead
+enter the independent background.
+
+The ranks of the final whole stations have tight mass by the selected
+thresholds, together with the original small background. On splitting
+a background piece into blocks, the total rank of its blocks is its
+own rank, so this tightness persists. The same observation applies to
+blocks detached from a single station at cut vertices. Summing the
+charges gives \(O(1/K+V(U/K+1/U))=o(1)\) in addition to the first
+centroid losses. For the last assertion discard background blocks with
+\(W>2b\). Every remaining one has \(q\le 2^b-1\) and \(W\le2b\).
+Its cost on \(q>h\) is thus controlled by the rank tail just proved.
+\end{proof}
