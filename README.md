@@ -4,7 +4,7 @@ How many edges can a simple graph on $n$ vertices have if no two cycles have the
 
 ## The asymptotic constant for graphs with distinct cycle lengths
 
-Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the surplus $f_s(n)-n$ in terms of finite graphs. [Paper (PDF)](papers/asymptotic-constant/paper.pdf) · [Sources and certificate](papers/asymptotic-constant/)
+Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the surplus $f_s(n)-n$ in terms of finite graphs. [Paper (PDF)](asymptotic-constant/paper.pdf) · [Sources and certificate](asymptotic-constant/)
 
 1. The ratio $(f_s(n)-n)/\sqrt n$ converges to $C$. This constant is the supremum of $r/\sqrt m$ over connected simple graphs with distinct cycle lengths and at least one edge, where $r$ is the cycle rank and $m$ the number of edges.
 2. The shortfall $n+C\sqrt n-f_s(n)$ is positive for every $n\ge1$ and is $o\bigl(\sqrt{n/(\log n\,\log\log n)}\bigr)$ as $n$ tends to infinity through all integers.
