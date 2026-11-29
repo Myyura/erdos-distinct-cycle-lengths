@@ -1,4 +1,4 @@
-# The asymptotic constant for graphs with distinct cycle lengths
+# The asymptotic constant in Erdős’s problem on distinct cycle lengths
 
 Zhe Zhang, Zekun Wang and Renwen Tian. These authors contributed equally to this work.
 
@@ -19,7 +19,7 @@ The script reads the 18 scaling intervals printed in Appendix A, enumerates the 
 R = 969991/800000, M = 614361/1024000, 4(R-M) = 15680687/6400000
 ```
 
-[Certificate revision cited in the paper](https://github.com/Myyura/erdos-distinct-cycle-lengths/tree/cdfc1a7014b9afa5c19ddd8692bdb77b4e574985/papers/asymptotic-constant/certificates) · [Verification script](certificates/verify_certificate.py) · [Certificate input](certificates/certificate.tex) · [Appendix in the manuscript source](source/certificate.tex)
+[Certificate revision cited in the paper](https://github.com/Myyura/erdos-distinct-cycle-lengths/tree/790455864d6f45f3519a76b19f5bf55d97c7b2f1/asymptotic-constant/certificates) · [Verification script](certificates/verify_certificate.py) · [Certificate input](certificates/certificate.tex) · [Appendix in the manuscript source](source/certificate.tex)
 
 ## Build the paper
 
