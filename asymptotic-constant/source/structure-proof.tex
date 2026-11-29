@@ -431,22 +431,21 @@ and \eqref{eq:network-budget}. To separate small and large rigid nodes,
 use a second cutoff \(U=\lfloor\sqrt K\rfloor\). This balances the
 two costs below, of orders \(VU/K\) and \(V/U\). Take \(K\) large
 enough that \(U\ge4\).
-First detach each original tree station of rank greater than \(K\) to
-be treated as an independent network. This costs at most one rank per
-station, hence \(O(1/K)\) integrated rank. The remaining stations on
-the original trees already have tight rank mass. In the detached
-networks and original independent networks mark each rigid or
+We detach the original tree stations of rank greater than \(K\) as
+independent networks. This costs at most one rank per station, hence
+\(O(1/K)\) integrated rank, and the stations left on the trees have
+tight rank mass. In each independent network we mark every rigid or
 branching series node whose entire subtree has rank greater than \(K\).
-Separate each marked subtree from its parent, paying at most one
-rank per interface by the following claim: for disjoint edge sets
-\(E_1,E_2\) spanning subgraphs that share at most two vertices,
+We separate each marked subtree from its parent at a cost of at most one rank.
+Indeed, if \(E_1,E_2\) are disjoint edge sets whose subgraphs share at
+most two vertices, then
 \begin{equation}\label{eq:rank-additivity}
   r(E_1\cup E_2)\le r(E_1)+r(E_2)+1 .
 \end{equation}
-Indeed, start from the disjoint union, of rank \(r(E_1)+r(E_2)\).
-Identifying the first pair of vertex copies joins two components and
-does not change the rank; identifying the second pair increases it by
-at most one. The cost integrated over marked interfaces is \(O(V/K)\)
+In the disjoint union, of rank \(r(E_1)+r(E_2)\), identifying the
+first pair of vertex copies joins two components and leaves the rank
+unchanged. A second identification increases it by at most one.
+The cost integrated over marked interfaces is \(O(V/K)\)
 by \eqref{eq:network-budget}.
 
 An opened series node is a chain of child networks meeting at cut
@@ -460,26 +459,25 @@ form an even set in the skeleton with its parent edge erased.
 The kernel of this map consists of the children's internal
 cycle spaces.
 
-For each remaining opened rigid node, apply
-Lemma~\ref{lem:rigid-apex} with a maximum-degree vertex \(v\) and a
-spanning tree of \(Y\). Open its
-\(a\) omitted edges, and detach each child \(i\) off the spokes with
-\(p(i)>1\) as an independent network. A child that is a single path
-on an omitted edge can simply be deleted. The parent edge is already
-absent. Among these nontrivial children those vertex-disjoint from the
-parent edge cost \(O(V/U)\) cuts by the last bound in
+For each remaining opened rigid node with skeleton \(F\), choose a
+maximum-degree vertex \(v\) and a spanning tree of \(Y=F-v\) as in
+Lemma~\ref{lem:rigid-apex}. With the parent edge already absent, we
+open the \(a\) omitted edges and detach as an independent network
+each child \(i\) off the spokes with \(p(i)>1\). A single path on an
+omitted edge can simply be deleted. Among the detached children those
+vertex-disjoint from the parent edge cost \(O(V/U)\) cuts by the last bound in
 \eqref{eq:network-budget}. The others are incident with one of its
 poles different from \(v\). By Lemma~\ref{lem:rigid-apex} the maximum degree in \(Y\) is at
 most \(2a\), so there are at most \(4a\) such
 children. The charge for these interfaces and the \(a\) omitted
 edges sums to \(O(V/U)\) by the middle bound in
-\eqref{eq:network-budget}. Detach every remaining spoke child of
-rank greater than \(K\), at integrated cost \(O(V/K)\) by the
-direct-child rank bound. On the base only a forest of actual paths
-remains. Each tree component, with its surviving spokes and common
-vertex \(v\), is a tree with stations. Different tree components meet
-only at \(v\), so can be separated freely. The ranks of the retained
-stations have tight mass by the direct-child threshold. These cuts
+\eqref{eq:network-budget}. Detaching the remaining spoke children of
+rank greater than \(K\) costs \(O(V/K)\) in integrated rank by the
+direct-child rank bound. The base is now a forest of actual paths.
+Each tree component, together with its surviving spokes and their
+common vertex \(v\), forms a tree with stations. These components meet
+only at \(v\), so separating them costs no rank, and the direct-child
+threshold gives tight rank mass for the retained stations. These cuts
 can all be specified in the original expression tree. Within any
 previously separated edge set, an interface still has at most its
 original two shared vertices. Applying \eqref{eq:rank-additivity} to each interface in turn, nested

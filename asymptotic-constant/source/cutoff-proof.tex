@@ -22,13 +22,15 @@ Consequently the rank loss at a cut
 of Lemma~\ref{lem:balanced-cut} is at most \(c' q/b^2\) where the cut is needed;
 blocks of rank at most two have at most three cycles.
 
-Keep a block as soon as its cycle count is at most \(K^2\). In the
-other blocks give each original edge an independent exponential failure
-time of rate its length, deleting the edge at that time if it is still
-active. No cut duplicates an edge. The cuts depend only on the observed history. By memorylessness the
-conditional failure rate over active edges is their current total length. One deletion lowers profit by at most two; the edges and
-blocks removed along with it have nonpositive profit or consist of
-bridges. A cycle still active at time \(t\) is an original cycle all of
+We set aside a block as soon as its cycle count is at most \(K^2\).
+In the other blocks each original edge has an independent exponential
+clock of rate equal to its length and is deleted if still active when
+its clock rings. Since cuts depend only on the observed history and never
+duplicate an edge, memorylessness gives each active edge its original
+conditional failure rate. The total rate is therefore the current active
+length. One deletion lowers profit by at most two, since any additional
+pieces removed are bridges or blocks of nonpositive profit.
+A cycle still active at time \(t\) is an original cycle all of
 whose edges have survived. Consequently at time \(y/K\) the expected
 integrated count still active is at most
 \[

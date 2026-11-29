@@ -127,20 +127,21 @@ at most \(2\xi\{v<\infty,q>\delta k^2\}=o_L(1)\), by
 with the background blocks having \(q>\delta k^2\), whose cost obeys
 the same estimate by \eqref{eq:station-tightness}.
 
-In a component with \(v>V(k)\), separate out each station with
-\(p_i>\varepsilon k\), for \(0<\varepsilon<1/4\) to be chosen in terms
-of \(L\). Split the remaining tree bottom up. Each child passes to
-its parent a residual subtree of weight less than \(k/2\), weight
-being the sum of the station path counts. At a vertex combine these
-subtrees, each with its connecting edge, and the unsplit stations at
-the vertex one by one. Close a group every time its weight reaches
-\(k/2\); its weight is then at most \(k\). Send the remainder to the
-parent. At the root there is at most one final group below \(k/2\).
-Discard branches bearing no stations. Each group spans a subtree
-with the original paths between its stations; separate copies of a
-shared boundary vertex suffice and no edge is used twice. Regard each
-group as its own component and each separated station as its own
-network. If there are \(g\) nonempty outputs, their total rank is
+In a component with \(v>V(k)\), we separate out the stations with
+\(p_i>\varepsilon k\), where \(0<\varepsilon<1/4\) will depend on \(L\).
+We group the remaining stations from the leaves towards the root, with
+weight given by the sum of their path counts. At each vertex the items
+to be grouped are the residual subtrees from its children, each with
+its connecting edge, and the stations at the vertex. Each item has
+weight less than \(k/2\), so adding them one at a time and closing a
+group when its weight reaches \(k/2\) gives groups of weight at most
+\(k\). The remainder passes to the parent. Only at the root can a
+final group have weight below \(k/2\).
+After pruning branches that bear no stations, each group retains the
+original tree paths between its stations. Copying shared boundary
+vertices makes these groups separate components without duplicating
+any edge, while each station set aside forms a separate network.
+If there are \(g\) nonempty outputs, their total rank is
 \(b-(g-1)\) by \eqref{eq:station-path-counts}. Since at most one
 ordinary group is underweight, the loss of profit is bounded by
 \[

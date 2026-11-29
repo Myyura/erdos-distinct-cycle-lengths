@@ -126,6 +126,8 @@ Hence
 \[
  u_{j-1}=\frac{1+j u_j}{2+j+2j u_j}.
 \]
-The right side is increasing in \(u_j\). Substituting \(1/2\) for
-\(u_5<1/2\) and iterating to \(j=1\) yields \(u_0<1087/3008\), so
-\(\mathcal I<4095/1504<(1.6501)^2\).
+Since \(1/(x+2)<1/2\) for \(x>0\), integration against
+\(e^{-x}z^5\,dx\) gives \(V_5<U_5/2\), so \(u_5<1/2\).
+The right side of the recurrence is strictly increasing in \(u_j\).
+Starting with the upper bound \(1/2\) and iterating from \(j=5\) down to
+\(j=1\) gives \(u_0<1087/3008\) and hence \(\mathcal I<4095/1504<(1.6501)^2\).

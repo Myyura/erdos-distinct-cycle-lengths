@@ -115,11 +115,10 @@ is at most
 The first term uses the expected total edge count before discards,
 \(s^2\sum y_Um_U\), and the second accounts for rounding the number
 of labels per outcome. Since \(n/(kv)\sim\sqrt n\), a fixed \(h_0\) works
-in every stage. Each labelled graph now gives a hyperedge consisting
-of all its cycle lengths and its budget labels. Keep parallel
-hyperedges distinguishable. Each hyperedge has at most \(D\) labels,
-where we may take \(D=O(k^3)\) in view of the cost cutoff. Here and below
-choose \(D\) as an integer upper bound, at least two. In each list the
+in every stage. The cycle lengths and budget labels of each labelled graph
+form a hyperedge, with separate copies for outcomes having the same label
+set. By the cost cutoff there is a common integer bound \(D=O(k^3)\),
+with \(D\ge2\), on the number of labels in any hyperedge. In each list the
 initial sum of rank times weight is at least
 \begin{equation}\label{eq:matching-rank-list}
  (1-o(k^{-1}))sgR
@@ -127,13 +126,13 @@ initial sum of rank times weight is at least
 \end{equation}
 This follows from \(R^2/M\ge2R-M\) and the profit bounds.
 
-\emph{Intersection bound.} For a fixed hyperedge \(S\) of list \(j\) let
-\(w_e^0\) be the initial weight of another marked hyperedge of the same
-list (the sum also includes \(e=S\)). We claim that
+\emph{Intersection bound.} Write \(w_e^0\) for the initial weight of each marked
+hyperedge \(e\) in list \(j\). We claim that every hyperedge \(S\) in the list satisfies
 \begin{equation}\label{eq:matching-overlap}
- \sum_{e:\,|S\cap e|\ge2} w_e^0\exp(2j|S\cap e|)\le n^{-1/5}=:\zeta .
+ \sum_{e:\,|S\cap e|\ge2} w_e^0\exp(2j|S\cap e|)\le n^{-1/5}=:\zeta ,
 \end{equation}
-Fix a source type. If at least \(r\) different integer lengths of a
+where the sum includes \(S\) itself. Fix a source type. If at least
+\(r\) different integer lengths of a
 retained outcome belong to \(S\), the corresponding cycles contain \(m\)
 real-linearly independent ones, where \(m=0\) for \(r=0\), \(m=1\) for
 \(r=1\), and \(m=\max(2,\lceil r/a(U)\rceil)\) for \(r\ge2\). Two distinct
@@ -185,13 +184,13 @@ This follows by multiplying the vertex probabilities and the
 probabilities of no activation for all edges meeting \(B\); the star
 always denotes the current list. In particular \(\kappa\) is monotone.
 
-For every unexpired list, independently of which list was active,
-a surviving edge \(e\) receives candidate weight \(p^{1-|e|}w_e\).
-All other candidates have zero weight. Compute all candidate loads.
-Delete every edge containing a vertex of load greater than \(1+\eta\)
-or a pair of load greater than \(u\), then divide remaining weights by
-\(1+\eta\). These updates maintain the two load bounds. A deletion in
-one list affects only the weights in that list.
+At the end of the round, each edge \(e\) in an unexpired list has candidate
+weight \(p^{1-|e|}w_e\) if all its vertices survived and zero otherwise,
+whether or not its list was active. Within each list we simultaneously
+discard all edges containing a vertex of candidate load above \(1+\eta\)
+or a pair of candidate load above \(u\). After division of the remaining
+weights by \(1+\eta\), every vertex has load at most one and every pair
+has load at most \(u\).
 
 To bound the loss from the single-vertex deletions, fix a marked edge
 \(S\) of any unexpired list with positive weight at this round. Condition

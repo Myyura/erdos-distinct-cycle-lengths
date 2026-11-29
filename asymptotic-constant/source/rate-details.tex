@@ -20,7 +20,8 @@ use at most \(2/k_i\). Choose \(\gamma,a>0\) sufficiently small that
 \begin{equation}\label{eq:rate-small-cost}
        A_1(2\gamma+4a^2/\delta)^{1/4}/\sqrt{\delta}\le1 .
 \end{equation}
-All these choices remain fixed throughout the proof.
+We use these same values of \(A,L,\delta,\gamma,a\) in the matching
+test at every step of the induction.
 
 The families of Section~\ref{sec:metric-families} form a sequence
 indexed by a source index \(t\). For \(m\ge0\) we say that the
@@ -109,12 +110,9 @@ give
 \]
 \end{proof}
 
-By induction on \(m\), Lemma~\ref{lem:exhaustion-step} gives
-\((\mathrm{I}_m)\) for every \(m\ge0\). Since rank is nonnegative,
-(c) fails for \(m=\lfloor R_0/\gamma\rfloor+1\). Hence at most
-\(\lfloor R_0/\gamma\rfloor\) steps can be carried out, and the
-assumption on \((n_i)\) is false. Only finitely many subsequences are
-used, and the constants \(A\), \(L\), \(\delta\), \(\gamma\), \(a\)
-in the matching test are the same at every step. This proves
-\(d(n)=o(\sqrt n/\Lambda(n))\).
+Starting from \((\mathrm{I}_0)\), we apply Lemma~\ref{lem:exhaustion-step}
+\(m=\lfloor R_0/\gamma\rfloor+1\) times. Since the integrated rank of every
+remainder is nonnegative, (c) gives \(0\le R_0-m\gamma<0\) on the resulting
+subsequence. This contradiction rules out
+the assumed sequence \((n_i)\) and proves \(d(n)=o(\sqrt n/\Lambda(n))\).
 \end{proof}
