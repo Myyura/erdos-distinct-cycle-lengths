@@ -50,3 +50,15 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.MetricTrees.weighted_tree
 #print axioms DistinctCycleLengths.Mesh.Subdivision.metric_tree_price_components
 #print axioms DistinctCycleLengths.SpanningTree.weightedCompressedCoefficients
+#print axioms DistinctCycleLengths.PackingGeom.select_subdivisions
+#print axioms DistinctCycleLengths.PackingGeom.eventual_surplus_of_selections
+#print axioms DistinctCycleLengths.PackingGeom.packingCriterion
+#print axioms DistinctCycleLengths.theorem_1_1
+#print axioms DistinctCycleLengths.strict_prescribed_order
+#print axioms DistinctCycleLengths.meshValue_le_sharp
+#print axioms DistinctCycleLengths.meshGap_lower
+#print axioms DistinctCycleLengths.Mesh.Poisson.rounding_of_hasSum
+#print axioms DistinctCycleLengths.Mesh.EarCount.sample_cycle_rank
+#print axioms DistinctCycleLengths.RigidApex.rigid_apex_reduction
+#print axioms DistinctCycleLengths.lemma_5_1
+#print axioms DistinctCycleLengths.theorem_1_4

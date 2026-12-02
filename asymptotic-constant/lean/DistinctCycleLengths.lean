@@ -1,10 +1,10 @@
 module
 
-public import DistinctCycleLengths.CertificateDensity
-public import DistinctCycleLengths.CertificateGraphs
 public import DistinctCycleLengths.ClassSelection
 public import DistinctCycleLengths.Mesh
-public import DistinctCycleLengths.MetricFamilies
 public import DistinctCycleLengths.MetricTransfer
 public import DistinctCycleLengths.MinimumRate
+public import DistinctCycleLengths.NumericalTheorem
+public import DistinctCycleLengths.RigidReduction
+public import DistinctCycleLengths.StrictDeficit
 public import DistinctCycleLengths.TreeStationCircuits
