@@ -74,3 +74,13 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.Structure.tight_below_threshold
 #print axioms DistinctCycleLengths.RateRound.Process.multistage_matching
 #print axioms DistinctCycleLengths.Mesh.Poisson.rounding_rateTest_of_hasSum
+#print axioms DistinctCycleLengths.Mesh.Cutoff.grid_cut_blocks
+#print axioms DistinctCycleLengths.Mesh.Cutoff.seed_square_le_four
+#print axioms DistinctCycleLengths.meshGap_explicit
+#print axioms DistinctCycleLengths.coefficient_computable
+#print axioms DistinctCycleLengths.Mesh.mesh_budget
+#print axioms DistinctCycleLengths.MetricFamily.exhaustion_small_cost
+#print axioms DistinctCycleLengths.MetricFamily.nonnegative_profit_budgets
+#print axioms DistinctCycleLengths.prescribed_rate_of_meshes
+#print axioms DistinctCycleLengths.RigidApex.rigid_count
+#print axioms DistinctCycleLengths.Structure.two_sum_decomposition

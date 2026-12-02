@@ -11,13 +11,13 @@ open Mesh PackingGeom Finset Filter
 open scoped Classical
 
 set_option backward.isDefEq.respectTransparency false in
-theorem meshValue_le_of_criterion (packing : PackingCriterion) {k : ℕ} (hk : 0 < k) :
-    meshValue k ≤ sharpCoefficient^2 := by
+theorem raw_mesh_rank_bound (packing : PackingCriterion) {k : ℕ} (y : MeshBlock k → ℝ)
+    (hy : y ∈ feasible Mesh.multiplicity) :
+    (∑ b, y b*(blockRank b:ℝ)) ≤ sharpCoefficient * Real.sqrt (∑ b, y b*(blockEdges b:ℝ)) := by
   let I := MeshBlock k
   let m (b : I) := blockEdges b
   let n (b : I) := b.val.2.1.val
   let G (b : I) : Edges (m b) (n b) := b.val.2.2
-  obtain ⟨y,hy,hopt⟩ := meshValue_attained k
   have hcyc (b : I) : (cycles (G b)).Nonempty := by
     obtain ⟨j,hj⟩ := catalogue_uses_slot b
     change 0 < ((cycles (G b)).filter (fun s => s.card = j.val+1)).card at hj
@@ -43,7 +43,6 @@ theorem meshValue_le_of_criterion (packing : PackingCriterion) {k : ℕ} (hk : 0
       simp [zero]
   let R := ∑ b, y b*((m b+1-n b : ℕ):ℝ)
   let M := ∑ b, y b*(m b:ℝ)
-  have Mnon : 0 ≤ M := sum_nonneg fun i _ => mul_nonneg (hy.1 i) (Nat.cast_nonneg _)
   have sel := packing m n G y hcyc hy.1 (smoothed_of_raw m n G y cap)
   have bound : R ≤ sharpCoefficient * Real.sqrt M := by
     by_cases hr : 0 < R
@@ -57,11 +56,21 @@ theorem meshValue_le_of_criterion (packing : PackingCriterion) {k : ℕ} (hk : 0
         exact_mod_cast (show m b+1-n b ≤ m b by have := v.isLt; omega)
       exact (div_le_iff₀ (Real.sqrt_pos.mpr hM)).mp (coefficient_of_selections m n G conn hpos sel hr hM)
     · exact (le_of_not_gt hr).trans (mul_nonneg coefficient_bounds.1 (Real.sqrt_nonneg _))
+  exact bound
+
+set_option backward.isDefEq.respectTransparency false in
+theorem meshValue_le_of_criterion (packing : PackingCriterion) {k : ℕ} (hk : 0 < k) :
+    meshValue k ≤ sharpCoefficient^2 := by
+  obtain ⟨y,hy,hopt⟩ := meshValue_attained k
+  let R := ∑ b, y b*(blockRank b:ℝ)
+  let M := ∑ b, y b*(blockEdges b:ℝ)
+  have Mnon : 0 ≤ M := sum_nonneg fun i _ => mul_nonneg (hy.1 i) (Nat.cast_nonneg _)
+  have bound : R ≤ sharpCoefficient * Real.sqrt M := raw_mesh_rank_bound packing y hy
   have form : meshValue k = 2*R/k - M/(k:ℝ)^2 := by
     rw [← hopt]
     unfold objective R M
     simp only [mul_sum, sum_div, ← sum_sub_distrib]
-    exact sum_congr rfl (fun b _ => by dsimp [m,n,blockRank,blockEdges]; ring)
+    exact sum_congr rfl (fun b _ => by ring)
   rw [form]
   have kp : 0 < (k:ℝ) := Nat.cast_pos.mpr hk
   apply (mul_le_mul_iff_left₀ (sq_pos_of_pos kp)).mp
