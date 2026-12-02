@@ -12,11 +12,13 @@ open Finset Filter MeasureTheory Mesh Exhaustion Stations
 open scoped Classical Topology
 noncomputable section
 
-theorem second_threshold (S : ℕ→Family) (rk rigid : ∀j,RankInventory (S j)) {R V A : ℝ}
+theorem second_threshold_witness (S : ℕ→Family) (rk rigid : ∀j,RankInventory (S j)) {R V A : ℝ}
     (ap : 0≤A) (small : ∀ j : ℕ,(j:ℝ)*(∑ i,((S j).model.law i).real Set.univ)≤R)
     (bounded : ∀ j, (∑ a,(rk j).mass a) ≤ V ∧ (∑ a,(rigid j).mass a) ≤ V)
-    (opening : ∀ j U : ℕ,4≤U → Nonempty (Opening (rk j) (rigid j) (U^2) U A)) :
-    ∃ φ : ℕ→ℕ, StrictMono φ ∧ ∃ H : ℕ→Decorated,Tight H ∧
+    (opening : ∀ j U : ℕ,4≤U → Opening (rk j) (rigid j) (U^2) U A) :
+    ∃ φ : ℕ→ℕ, StrictMono φ ∧ ∃ H : ℕ→Decorated,
+      (∀ j,∃ (U : ℕ) (hu : 4≤U),H j=(opening (φ j) U hu).result) ∧
+      (∀ ε : ℝ,0<ε → ∃h,∀j,returnedTail (H j) h≤ε) ∧
       (∀ j,(H j).carrier.cycles≤(S (φ j)).cycles ∧ (H j).carrier.rank≤(S (φ j)).rank ∧
         (H j).carrier.cost≤(S (φ j)).cost) ∧
       ∀ ε : ℝ,0<ε → ∀ᶠ j : ℕ in atTop,(S (φ j)).rank-(H j).carrier.rank≤ε := by
@@ -29,10 +31,9 @@ theorem second_threshold (S : ℕ→Family) (rk rigid : ∀j,RankInventory (S j)
   have nm : StrictMono N := by
     intro i j le; dsimp [N]; exact Nat.add_lt_add_right (Nat.pow_lt_pow_left (um le) (by decide)) _
   let φ := ψ ∘ N
-  let o (j) := (opening (φ j) (U j) (by dsimp [U]; omega)).some
-  refine ⟨φ,mono.comp nm,fun j => (o j).result,?_,fun j => ⟨(o j).capacity,(o j).rank,(o j).cost⟩,?_⟩
-  · apply tight_of_returned
-    intro ε ep
+  let o (j) := opening (φ j) (U j) (by dsimp [U]; omega)
+  refine ⟨φ,mono.comp nm,fun j => (o j).result,fun j => ⟨U j,by dsimp [U]; omega,rfl⟩,?_,fun j => ⟨(o j).capacity,(o j).rank,(o j).cost⟩,?_⟩
+  · intro ε ep
     obtain ⟨h,low⟩ := tight ε ep
     refine ⟨h,?_⟩; intro j
     rw [returned_inventory_tail]
@@ -50,6 +51,17 @@ theorem second_threshold (S : ℕ→Family) (rk rigid : ∀j,RankInventory (S j)
     have toN : U j≤N j := by dsimp [N]; nlinarith
     have toφ : U j≤φ j := toN.trans (mono.id_le (N j))
     exact (opening_loss (o j) (by omega) toφ ap (small (φ j)) (bounded _).1 (bounded _).2).trans le.le
+
+theorem second_threshold (S : ℕ→Family) (rk rigid : ∀j,RankInventory (S j)) {R V A : ℝ}
+    (ap : 0≤A) (small : ∀ j : ℕ,(j:ℝ)*(∑ i,((S j).model.law i).real Set.univ)≤R)
+    (bounded : ∀ j, (∑ a,(rk j).mass a) ≤ V ∧ (∑ a,(rigid j).mass a) ≤ V)
+    (opening : ∀ j U : ℕ,4≤U → Nonempty (Opening (rk j) (rigid j) (U^2) U A)) :
+    ∃ φ : ℕ→ℕ, StrictMono φ ∧ ∃ H : ℕ→Decorated,Tight H ∧
+      (∀ j,(H j).carrier.cycles≤(S (φ j)).cycles ∧ (H j).carrier.rank≤(S (φ j)).rank ∧
+        (H j).carrier.cost≤(S (φ j)).cost) ∧
+      ∀ ε : ℝ,0<ε → ∀ᶠ j : ℕ in atTop,(S (φ j)).rank-(H j).carrier.rank≤ε := by
+  obtain ⟨φ,mono,H,_,tight,bounds,lost⟩ := second_threshold_witness S rk rigid ap small bounded (fun j U hu => (opening j U hu).some)
+  exact ⟨φ,mono,H,tight_of_returned tight,bounds,lost⟩
 
 end
 end DistinctCycleLengths.Structure

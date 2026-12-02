@@ -1,6 +1,7 @@
 module
 
 public import DistinctCycleLengths.CutoffBalancedBridge
+public import DistinctCycleLengths.CutoffSampleLaw
 public import DistinctCycleLengths.MeshCountableRounding
 public import DistinctCycleLengths.MetricFamilyOperations
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -37,10 +38,11 @@ theorem rank_summable (adm : F.Admissible) (cap : Measure.sum (typeCycles F) ≤
   rw [sum_coe_sort] at hard
   nlinarith only [hard,sq_nonneg ((∑ i ∈ s,typeRank F i)-1),sq_nonneg (∑ i ∈ s,typeRank F i)]
 
-theorem cost_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeCycles F) ≤ volume)
+theorem sample_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeCycles F) ≤ volume)
     {u c η : ℝ} (cost : HasSum (typeCost F) u) (cn : 0≤c) (cuts : WholeBalancedCuts c)
     {k : ℕ} (hk : 2≤k) (ep : 0<η) :
-    ∃ h : ℕ, ∃ H : MetricFamily (Fin h), H.Admissible ∧ H.cycleMeasure ≤ Measure.sum (typeCycles F) ∧
+    ∃ D : SampleCutoff F k (3*c), let H := D.output adm
+      H.Admissible ∧ H.cycleMeasure ≤ Measure.sum (typeCycles F) ∧
       (∀ p,isCyclicBlock (H.graph p)=true) ∧ (∀ p,(cycles (H.graph p)).card ≤ k^2) ∧
       H.integratedRank ≤ ∑' i,typeRank F i ∧ H.integratedCost ≤ u ∧
       2*(∑' i,typeRank F i) - u - (24*c+58)*u^((1:ℝ)/4)/k-η ≤ 2*H.integratedRank-H.integratedCost := by
@@ -54,7 +56,7 @@ theorem cost_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeC
   let S := finitePart F s
   have admS : S.Admissible := fun p => adm p.val
   let plan (i : ↥s) := (balanced_rule_of_partitions cn cuts (S.graph i)).some
-  obtain ⟨B,admB,caps,block,count,rank,costB,net⟩ := cost_sensitive_cutoff S admS ((finitePart_cycle_le F s).trans cap)
+  obtain ⟨D,admB,caps,block,count,rank,costB,net⟩ := cost_sensitive_schedule S admS ((finitePart_cycle_le F s).trans cap)
     plan (show 0 ≤ 3*c by positivity) hk nz
   have sr : S.integratedRank ≤ r := by
     change (∑ p : ↥s,typeRank F p.val) ≤ r; rw [sum_coe_sort]; exact sum_le_hasSum _ (fun i _ => rn i) rs.hasSum
@@ -62,12 +64,17 @@ theorem cost_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeC
     change (∑ p : ↥s,typeCost F p.val) ≤ u; rw [sum_coe_sort]; exact sum_le_hasSum _ (fun i _ => cm i) cost
   have small : 0 ≤ S.integratedCost := sum_nonneg fun i _ => cm i.val
   have q := Real.rpow_le_rpow small sc (by norm_num : (0:ℝ) ≤ 1/4)
+  let B := assembleFamily (byType S admS plan k D.threshold D.duration D.nonnegative D.steps)
   let e := (Fintype.equivFin ((p:↥s) × Small (S.graph p) k)).symm
-  refine ⟨_,B.reindex e,(fun p => admB (e p)),(B.reindex_cycles e).trans_le (caps.trans (finitePart_cycle_le F s)),
+  refine ⟨⟨s,plan,D⟩,(fun p => admB (e p)),(B.reindex_cycles e).trans_le (caps.trans (finitePart_cycle_le F s)),
     (fun p => block (e p)),(fun p => count (e p)),?_,?_,?_⟩
-  · rw [reindex_rank]; exact rank.trans sr
-  · rw [reindex_cost]; exact costB.trans sc
-  · rw [reindex_rank,reindex_cost]
+  · change (B.reindex e).integratedRank≤_
+    rw [reindex_rank]; exact rank.trans sr
+  · change (B.reindex e).integratedCost≤_
+    rw [reindex_cost]; exact costB.trans sc
+  · change _≤2*(B.reindex e).integratedRank-(B.reindex e).integratedCost
+    change _≤2*B.integratedRank-B.integratedCost at net
+    rw [reindex_rank,reindex_cost]
     have tar : 2*r-u-η/2 < 2*S.integratedRank-S.integratedCost := by
       change _ < 2*(∑ p : ↥s,typeRank F p.val)-(∑ p : ↥s,typeCost F p.val)
       simpa only [sum_coe_sort,sum_sub_distrib,←mul_sum] using close
@@ -75,6 +82,16 @@ theorem cost_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeC
     change 2*r-u-_ -η ≤ _
     rw [show 8*(3*c)+58=24*c+58 by ring] at net
     linarith only [tar,pay,net]
+
+theorem cost_cutoff_of_partitions (adm : F.Admissible) (cap : Measure.sum (typeCycles F) ≤ volume)
+    {u c η : ℝ} (cost : HasSum (typeCost F) u) (cn : 0≤c) (cuts : WholeBalancedCuts c)
+    {k : ℕ} (hk : 2≤k) (ep : 0<η) :
+    ∃ h : ℕ, ∃ H : MetricFamily (Fin h), H.Admissible ∧ H.cycleMeasure ≤ Measure.sum (typeCycles F) ∧
+      (∀ p,isCyclicBlock (H.graph p)=true) ∧ (∀ p,(cycles (H.graph p)).card ≤ k^2) ∧
+      H.integratedRank ≤ ∑' i,typeRank F i ∧ H.integratedCost ≤ u ∧
+      2*(∑' i,typeRank F i) - u - (24*c+58)*u^((1:ℝ)/4)/k-η ≤ 2*H.integratedRank-H.integratedCost := by
+  obtain ⟨D,h⟩ := sample_cutoff_of_partitions F adm cap cost cn cuts hk ep
+  exact ⟨_,D.output adm,h⟩
 
 end
 end DistinctCycleLengths.Mesh.Cutoff

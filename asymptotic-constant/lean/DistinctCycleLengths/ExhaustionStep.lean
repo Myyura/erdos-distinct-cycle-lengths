@@ -11,13 +11,15 @@ open Filter MeasureTheory Mesh Mesh.Cutoff
 open scoped Classical Topology
 noncomputable section
 
-theorem exhaustion_step {C R M δ c B γ a A₂ : ℝ} {m : ℕ} (s : Invariant R M γ m)
+theorem exhaustion_step_sources {C R M δ c B γ a A₂ : ℝ} {m : ℕ} (s : Invariant R M γ m)
     (cn : 0≤C) (cuts : WholeBalancedCuts C) (structureLemma : Structure46)
     (ap : 0<a) (dp : 0<δ) (scale : ∀ᶠ k : ℕ in atTop,Secondary C δ a γ k)
     (pack : PackingAt R M A₂ δ c B) (bad : ℕ→ℕ) (strict : StrictMono bad)
     (fail : ∀ i,¬RateMesh (bad i) (firstAllowance C M+A₂+6) δ c B) :
-    ∃ _nextStage : Invariant R M γ (m+1), ∃ sub : ℕ→ℕ, StrictMono sub ∧
-      ∀ i,¬RateMesh (bad (sub i)) (firstAllowance C M+A₂+6) δ c B := by
+    ∃ nextStage : Invariant R M γ (m+1), ∃ index source : ℕ→ℕ,
+      StrictMono index ∧ StrictMono source ∧
+      (∀ j,¬RateMesh (bad (index j)) (firstAllowance C M+A₂+6) δ c B) ∧
+      ∃ added : ℕ→Decorated, ∀ j,nextStage.saved j=(s.saved (source j)).join (added j) := by
   let z := (select_trials s cn cuts ap dp scale pack bad strict fail).some
   let trial j := z.outcome j
   let source j := s.remainder (z.source j)
@@ -45,7 +47,7 @@ theorem exhaustion_step {C R M δ c B γ a A₂ : ℝ} {m : ℕ} (s : Invariant 
   have shrink (j) := bd j
   have sums (j) := Family.join_bills (s.saved (seq j)).carrier (D j).carrier
   refine ⟨⟨saved,rest,(s.tight.comp smono.tendsto_atTop).join dtight,(fun j => (trial (ψ j)).restBlock),?_,?_,?_,?_,?_⟩,
-    sub,imono,(fun j => fail (sub j))⟩
+    sub,seq,imono,smono,(fun j => fail (sub j)),D,fun _ => rfl⟩
   · intro j
     change ((s.saved (seq j)).carrier.join (D j).carrier).cycles + (trial (ψ j)).rest.cycles ≤ volume
     rw [(sums j).2.2.1,add_assoc]
@@ -89,4 +91,14 @@ theorem exhaustion_step {C R M δ c B γ a A₂ : ℝ} {m : ℕ} (s : Invariant 
     push_cast; linarith only [all,previous,used]
 
 end
+theorem exhaustion_step {C R M δ c B γ a A₂ : ℝ} {m : ℕ} (s : Invariant R M γ m)
+    (cn : 0≤C) (cuts : WholeBalancedCuts C) (structureLemma : Structure46)
+    (ap : 0<a) (dp : 0<δ) (scale : ∀ᶠ k : ℕ in atTop,Secondary C δ a γ k)
+    (pack : PackingAt R M A₂ δ c B) (bad : ℕ→ℕ) (strict : StrictMono bad)
+    (fail : ∀ i,¬RateMesh (bad i) (firstAllowance C M+A₂+6) δ c B) :
+    ∃ _nextStage : Invariant R M γ (m+1), ∃ sub : ℕ→ℕ, StrictMono sub ∧
+      ∀ i,¬RateMesh (bad (sub i)) (firstAllowance C M+A₂+6) δ c B := by
+  obtain ⟨t,i,_,mono,_,bad',_⟩ := exhaustion_step_sources s cn cuts structureLemma ap dp scale pack bad strict fail
+  exact ⟨t,i,mono,bad'⟩
+
 end DistinctCycleLengths.Exhaustion

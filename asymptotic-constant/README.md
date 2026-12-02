@@ -4,9 +4,11 @@ Zhe Zhang, Zekun Wang and Renwen Tian. These authors contributed equally to this
 
 Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bounds on the asymptotic coefficient $C$, and Appendix A gives the full five-graph packing for the lower bound. [Read the paper (PDF)](paper.pdf) · [LaTeX source](source/main.tex)
 
-## Verify the five-graph packing
+## Lean formalization
 
-Lean proves the limit formula, the strict upper bound at every positive order, the inverse-linear finite LP error, and both numerical bounds on the graph supremum. The proof of the full paper is in progress. [Lean build instructions and theorem index](lean/)
+All 23 numbered theorems, lemmas and corollaries have Lean proofs. The theorem index links each manuscript number to its public declaration. The replay checks the arithmetic certificate and compiles and audits all proof sources under a single-process memory guard. [Theorem index and build instructions](lean/) · [Verification script](verification/verify.sh)
+
+## Verify the five-graph packing
 
 From this directory, run the verifier with Python 3.10 or later. It uses the standard library.
 

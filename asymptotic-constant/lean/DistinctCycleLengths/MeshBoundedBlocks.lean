@@ -23,7 +23,7 @@ def BoundedBlocks (k : ℕ) : Prop :=
 theorem boundedBlocks_of_count (h : (cycles G).card ≤ k^2) : BoundedBlocks G k :=
   fun _ _ _ => (card_filter_le ..).trans h
 
-private theorem inside_bound (bounded : BoundedBlocks G k) {A : Finset (Fin m)}
+theorem inside_bound (bounded : BoundedBlocks G k) {A : Finset (Fin m)}
     (good : cyclicSupport G A) : ((cycles G).filter (· ⊆ A)).card ≤ k^2 := by
   let sets := univ.filter (fun B => cyclicSupport G B ∧ A ⊆ B)
   have ha : A ∈ sets := mem_filter.mpr ⟨mem_univ _,good,Subset.rfl⟩
@@ -76,31 +76,40 @@ private theorem slots_union {A B : Finset (Fin m)} (dis : Disjoint A B) (j) :
     exact mem_filter.mpr ⟨hc,sub.trans subset_union_right,eq⟩
 
 private theorem rows_from_source_blocks (hk : 0 < k) (bounded : BoundedBlocks G k)
+    (P : ∀ {a b : ℕ},Edges a b → Prop)
+    (allow : ∀ {A U} (h : Inside G A U) (F Z : Finset (Fin A.card))
+      (_ : Independent (encoded G h) F) (_ : F⊆Z) (d : Fin (Fintype.card (PosEdges Z))→ℕ)
+      (_ : ∀e∈F,(w ∘ edgeEmbedding A) e=0) (_ : ∀i,d i+1=positiveWeight (w ∘ edgeEmbedding A) Z i)
+      {S V} (inside : Inside (unitGraph (quotientCode (encoded G h) F Z) d) S V),P (encoded _ inside))
     {A : Finset (Fin m)} {U : Finset (Fin n)} (p : Decomposition G A U) :
-    ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ (restrictedSlot G w A (j.val+1)).card) ∧
+    ∃ z : MeshBlock k → ℕ, (∀ b,0<z b → P b.val.2.2) ∧ (∀ j, load z j ≤ (restrictedSlot G w A (j.val+1)).card) ∧
       2*k*(A.card+1-U.card)+edgeBill z ≤ (∑ e ∈ A, w e) + 2*k*(rankBill z + (restrictedSlot G w A 0).card) := by
   induction p with
   | trivial zero =>
-    exact ⟨0,by simp [load],by simp [zero,edgeBill]⟩
+    exact ⟨0,by simp,by simp [load],by simp [zero,edgeBill]⟩
   | @block A U inside raw =>
     have hn : 0 < U.card := by
       rcases raw with ⟨-,h⟩|⟨-,⟨h,-⟩|⟨h,-⟩⟩ <;> omega
     obtain ⟨bound,slots⟩ := leaf_estimates G w inside
     have bc := bound.trans (inside_bound G bounded ⟨U,inside,raw⟩)
-    obtain ⟨z,cap,bill⟩ := sample_rows (encoded G inside) (w ∘ edgeEmbedding A) hk hn bc
-    refine ⟨z,fun j => (cap j).trans (slots _),?_⟩
+    obtain ⟨z,good,cap,bill⟩ := sample_rows_supported_at (encoded G inside) (w ∘ edgeEmbedding A) P (allow inside) hk hn bc
+    refine ⟨z,good,fun j => (cap j).trans (slots _),?_⟩
     have eq : (∑ i : Fin A.card, (w ∘ edgeEmbedding A) i) = ∑ e ∈ A, w e := by
       rw [← sum_coe_sort A w]
       exact A.equivFin.symm.sum_comp (fun e => w e.val)
     rw [eq] at bill
     exact bill.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add_left (slots 0) _)) _)
   | @split A U L R V W eq dis rank _ _ left right =>
-    obtain ⟨x,cx,bx⟩ := left
-    obtain ⟨y,cy,by'⟩ := right
+    obtain ⟨x,gx,cx,bx⟩ := left
+    obtain ⟨y,gy,cy,by'⟩ := right
     let z (i : MeshBlock k) := x i + y i
     have plus (f : MeshBlock k → ℕ) : (∑ i, z i * f i) = (∑ i, x i * f i) + ∑ i, y i*f i := by
       simp [z,add_mul,sum_add_distrib]
-    refine ⟨z,fun j => ?_,?_⟩
+    refine ⟨z,fun i hi => ?_,fun j => ?_,?_⟩
+    · change 0<x i+y i at hi
+      rcases Nat.add_pos_iff_pos_or_pos.mp hi with h|h
+      · exact gx i h
+      · exact gy i h
     · rw [load,plus,← eq]
       exact (Nat.add_le_add (cx j) (cy j)).trans (slots_union G w dis _)
     · rw [edgeBill,rankBill,plus,plus]
@@ -112,12 +121,24 @@ private theorem rows_from_source_blocks (hk : 0 < k) (bounded : BoundedBlocks G 
       simp only [Nat.mul_add] at h₁ h₂ bx by' ⊢
       omega
 
+theorem sample_rows_bounded_supported (hk : 0 < k) (hn : 0 < n) (bounded : BoundedBlocks G k)
+    (P : ∀ {a b : ℕ},Edges a b → Prop)
+    (allow : ∀ {A U} (h : Inside G A U) (F Z : Finset (Fin A.card))
+      (_ : Independent (encoded G h) F) (_ : F⊆Z) (d : Fin (Fintype.card (PosEdges Z))→ℕ)
+      (_ : ∀e∈F,(w ∘ edgeEmbedding A) e=0) (_ : ∀i,d i+1=positiveWeight (w ∘ edgeEmbedding A) Z i)
+      {S V} (inside : Inside (unitGraph (quotientCode (encoded G h) F Z) d) S V),P (encoded _ inside)) :
+    ∃ z : MeshBlock k → ℕ, (∀ b,0<z b → P b.val.2.2) ∧ (∀ j, load z j ≤ roundedSlot G w (j.val+1)) ∧
+      2*k*(m+1-n)+edgeBill z ≤ (∑ e,w e) + 2*k*(rankBill z + roundedSlot G w 0) := by
+  have ne : (univ : Finset (Fin n)).Nonempty := ⟨⟨0,hn⟩,mem_univ _⟩
+  simpa [restrictedSlot,roundedSlot] using rows_from_source_blocks G w hk bounded P allow
+    (decompose G univ univ (fun _ _ => ⟨mem_univ _,mem_univ _⟩) ne)
+
 theorem sample_rows_bounded (hk : 0 < k) (hn : 0 < n) (bounded : BoundedBlocks G k) :
     ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ roundedSlot G w (j.val+1)) ∧
       2*k*(m+1-n)+edgeBill z ≤ (∑ e,w e) + 2*k*(rankBill z + roundedSlot G w 0) := by
-  have ne : (univ : Finset (Fin n)).Nonempty := ⟨⟨0,hn⟩,mem_univ _⟩
-  simpa [restrictedSlot,roundedSlot] using rows_from_source_blocks G w hk bounded
-    (decompose G univ univ (fun _ _ => ⟨mem_univ _,mem_univ _⟩) ne)
+  obtain ⟨z,_,slots,bill⟩ := sample_rows_bounded_supported G w hk hn bounded (fun _ => True)
+    (fun {_ _} _ _ _ _ _ _ _ _ {_ _} _ => trivial)
+  exact ⟨z,slots,bill⟩
 
 end
 end DistinctCycleLengths.Mesh.BlockSplit

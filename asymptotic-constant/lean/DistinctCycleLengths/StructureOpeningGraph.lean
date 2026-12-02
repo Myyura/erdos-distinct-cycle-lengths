@@ -25,15 +25,15 @@ def GraphOpenings : Prop := ∀ κ : ℝ,0<κ → ∃ A D : ℝ,0≤A ∧ 0≤D 
     ∃ r q : RankList,(r.total:ℝ)≤D*((m+1-n:ℕ):ℝ) ∧ (q.total:ℝ)≤D*((m+1-n:ℕ):ℝ) ∧
       ∀ U : ℕ,4≤U → Nonempty (GraphOpening G r q (U^2) U A)
 
-theorem assemble_opening (F : Family) (r q : Fin F.size→RankList) {K U : ℕ} {A : ℝ}
+theorem assemble_opening_witness (F : Family) (r q : Fin F.size→RankList) {K U : ℕ} {A : ℝ}
     (p : ∀ i,GraphOpening (F.model.graph i) (r i) (q i) K U A) :
-    Nonempty (Opening (wholeInventory F r) (wholeInventory F q) K U A) := by
+    ∃ o : Opening (wholeInventory F r) (wholeInventory F q) K U A,o.result=OpenAssembly.assembled F (fun i => (p i).output) := by
   let s i := (p i).output
   let d := OpenAssembly.assembled F s
   let own i := (p i).owner
   let e := OpenAssembly.entryEquiv F s
   obtain ⟨rank,cost,cycles⟩ := OpenAssembly.bills F s
-  refine ⟨⟨d,OpenAssembly.originalOwner F r s own,?_,?_,?_,cycles,?_,cost,?_⟩⟩
+  refine ⟨⟨d,OpenAssembly.originalOwner F r s own,?_,?_,?_,cycles,?_,cost,?_⟩,rfl⟩
   · intro a; exact (p (e a).1).below (e a).2
   · intro a; exact (p (e a).1).retained (e a).2
   · rintro ⟨i,b⟩
@@ -51,7 +51,17 @@ theorem assemble_opening (F : Family) (r q : Fin F.size→RankList) {K U : ℕ} 
     unfold Family.rank MetricFamily.integratedRank
     rw [add_mul,one_mul]; exact all
 
-theorem finite_openings_of_graph (graph : GraphOpenings) : FiniteOpenings := by
+theorem assemble_opening (F : Family) (r q : Fin F.size→RankList) {K U : ℕ} {A : ℝ}
+    (p : ∀ i,GraphOpening (F.model.graph i) (r i) (q i) K U A) :
+    Nonempty (Opening (wholeInventory F r) (wholeInventory F q) K U A) := by
+  obtain ⟨o,_⟩ := assemble_opening_witness F r q p
+  exact ⟨o⟩
+
+theorem finite_openings_with_rows (graph : GraphOpenings) : ∀ κ : ℝ,0<κ → ∃ A D : ℝ,0≤A ∧ 0≤D ∧ ∀ F : Family,
+  F.Blocks → (∀ i,(F.count i:ℝ)≤κ*(F.blockRank i:ℝ)^2) →
+    ∃ rk rigid : RankInventory F,(∑ a,rk.mass a)≤D*F.rank ∧ (∑ a,rigid.mass a)≤D*F.rank ∧
+      ∀ U : ℕ,4≤U → ∃ (g : ∀i,RowOpening (F.model.graph i)) (o : Opening rk rigid (U^2) U A),
+        o.result=OpenAssembly.assembled F g := by
   intro κ kp
   obtain ⟨A,D,ap,dp,graphs⟩ := graph κ kp
   refine ⟨A,D,ap,dp,?_⟩
@@ -65,7 +75,19 @@ theorem finite_openings_of_graph (graph : GraphOpenings) : FiniteOpenings := by
     exact (mul_le_mul_of_nonneg_right (le i) measureReal_nonneg).trans_eq (mul_assoc ..)
   refine ⟨wholeInventory F r,wholeInventory F q,resource r rb,resource q qb,?_⟩
   intro U u4
-  exact assemble_opening F r q (fun i => (openAt i U u4).some)
+  let p i := (openAt i U u4).some
+  exact ⟨fun i => (p i).output,assemble_opening_witness F r q p⟩
+
+theorem finite_openings_of_graph (graph : GraphOpenings) : FiniteOpenings := by
+  intro κ kp
+  obtain ⟨A,D,ap,dp,all⟩ := finite_openings_with_rows graph κ kp
+  refine ⟨A,D,ap,dp,?_⟩
+  intro F blocks counts
+  obtain ⟨r,q,rb,qb,openAt⟩ := all F blocks counts
+  refine ⟨r,q,rb,qb,?_⟩
+  intro U u4
+  obtain ⟨_,o,_⟩ := openAt U u4
+  exact ⟨o⟩
 
 theorem structure_of_graph_openings (h : GraphOpenings) : Structure46 :=
   structure_of_finite_openings (finite_openings_of_graph h)

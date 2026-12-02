@@ -9,7 +9,7 @@ namespace DistinctCycleLengths.Mesh.Poisson
 open Finset MeasureTheory MetricFamily EarCount
 open scoped Classical
 
-private theorem remove_negative {k : ℕ} (hk : 0 < k) (P : MeshBlock k → Prop) (y : MeshBlock k → ℝ)
+theorem remove_negative {k : ℕ} (hk : 0 < k) (P : MeshBlock k → Prop) (y : MeshBlock k → ℝ)
     (hy : y ∈ feasible multiplicity) (support : ∀ b, 0 < y b → P b) :
     ∃ z ∈ feasible multiplicity, (∀ b, 0 < z b → P b ∧ blockEdges b ≤ 2*k*blockRank b) ∧
       objective blockRank blockEdges k y ≤ objective blockRank blockEdges k z := by

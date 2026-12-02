@@ -14,7 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1] / "lean"
 RSS_LIMIT = 2200 * 1024**2
 ALLOW = {"propext", "Quot.sound", "Classical.choice"}
-MODULE = re.compile(r"^(?:public )?import ([\w.]+)$", re.MULTILINE)
+MODULE = re.compile(r"^(?:public )?import (?:all )?([\w.]+)$", re.MULTILINE)
 AXIOM = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
 
 def imports(path):

@@ -1,6 +1,6 @@
 module
 
-public import DistinctCycleLengths.CutoffAssembly
+public import DistinctCycleLengths.CutoffClockSchedule
 public import DistinctCycleLengths.CutoffDyadic
 
 /-! Cost-sensitive metric cutoff of Lemma 4.7 from the balanced edge cut
@@ -16,8 +16,8 @@ variable {I : Type*} [Fintype I] (F : MetricFamily I) (adm : F.Admissible)
 
 include adm cap rules
 
-theorem cost_sensitive_cutoff (cn : 0≤c) {k : ℕ} (hk : 2 ≤ k) {η : ℝ} (ep : 0<η) :
-    ∃ H : MetricFamily ((i:I) × Small (F.graph i) k),
+theorem cost_sensitive_schedule (cn : 0≤c) {k : ℕ} (hk : 2 ≤ k) {η : ℝ} (ep : 0<η) :
+    ∃ D : StageSchedule, let H := assembleFamily (byType F adm rules k D.threshold D.duration D.nonnegative D.steps)
       H.Admissible ∧ H.cycleMeasure ≤ F.cycleMeasure ∧ (∀ p,isCyclicBlock (H.graph p)=true) ∧
       (∀ p,(cycles (H.graph p)).card ≤ k^2) ∧ H.integratedRank ≤ F.integratedRank ∧ H.integratedCost ≤ F.integratedCost ∧
       2*F.integratedRank-F.integratedCost - (8*c+58)*F.integratedCost^((1:ℝ)/4)/k - η ≤
@@ -47,7 +47,7 @@ theorem cost_sensitive_cutoff (cn : 0≤c) {k : ℕ} (hk : 2 ≤ k) {η : ℝ} (
   obtain ⟨j,terminal⟩ := terminal_epoch kp sp (half_pos ep)
   let H := assembleFamily (byType F adm rules k T dt dp (j+1))
   obtain ⟨admH,capH,blocks,count,rank,cost,base⟩ := assembly_bounds F adm rules k T dt dp cn hk tp (j+1)
-  refine ⟨H,admH,capH,blocks,count,rank,cost,?_⟩
+  refine ⟨⟨T,dt,tp,dp,j+1⟩,admH,capH,blocks,count,rank,cost,?_⟩
   let net := 2*F.integratedRank-F.integratedCost
   let A := allCharges (c:=c) F k T dt
   let J (t : ℕ) := net-∑ l ∈ range t,A l
@@ -85,6 +85,15 @@ theorem cost_sensitive_cutoff (cn : 0≤c) {k : ℕ} (hk : 2 ≤ k) {η : ℝ} (
   change net-C*s/K ≤ J (j+1) at low
   rw [tune] at low
   linarith only [low,z,terminal]
+
+theorem cost_sensitive_cutoff (cn : 0≤c) {k : ℕ} (hk : 2 ≤ k) {η : ℝ} (ep : 0<η) :
+    ∃ H : MetricFamily ((i:I) × Small (F.graph i) k),
+      H.Admissible ∧ H.cycleMeasure ≤ F.cycleMeasure ∧ (∀ p,isCyclicBlock (H.graph p)=true) ∧
+      (∀ p,(cycles (H.graph p)).card ≤ k^2) ∧ H.integratedRank ≤ F.integratedRank ∧ H.integratedCost ≤ F.integratedCost ∧
+      2*F.integratedRank-F.integratedCost - (8*c+58)*F.integratedCost^((1:ℝ)/4)/k - η ≤
+        2*H.integratedRank-H.integratedCost := by
+  obtain ⟨D,h⟩ := cost_sensitive_schedule F adm cap rules cn hk ep
+  exact ⟨_,h⟩
 
 end
 end DistinctCycleLengths.Mesh.Cutoff

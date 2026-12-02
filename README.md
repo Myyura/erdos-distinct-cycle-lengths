@@ -13,7 +13,7 @@ Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the s
 
 The additive question remains open. Is there an absolute constant $K$ such that $f_s(n)\ge n+C\sqrt n-K$ for every sufficiently large $n$?
 
-Lean proves the limit formula, strictness at each positive order, the inverse-linear finite LP error, and both numerical bounds on $C$. The theorem index records the status of each of the paper's 23 numbered results. [Lean proofs and coverage](asymptotic-constant/lean/)
+Lean verifies all 23 numbered results of the submitted paper, including the prescribed-order error and the five-graph numerical bound. [Lean theorem index and replay instructions](asymptotic-constant/lean/)
 
 To verify the five-graph certificate from the repository root, run the following with Python 3.10 or later.
 
