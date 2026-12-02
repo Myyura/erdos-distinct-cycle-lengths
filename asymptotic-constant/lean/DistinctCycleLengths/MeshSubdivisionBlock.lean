@@ -16,7 +16,7 @@ def VertexConnected (G : E → V × V) (good : V → Prop) (enabled : E → Prop
     (∀ e, enabled e → good (G e).1 → good (G e).2 → c (G e).1 = c (G e).2) →
     ∀ v, good v → ∀ w, good w → c v = c w
 
-private def point (G : E → V × V) (d : E → ℕ) (e : E) (i : ℕ) : Node V d :=
+def point (G : E → V × V) (d : E → ℕ) (e : E) (i : ℕ) : Node V d :=
   if h : i = 0 then .inl (G e).1 else if h' : i ≤ d e then
     .inr ⟨e,⟨i-1,by omega⟩⟩ else .inl (G e).2
 
@@ -29,15 +29,15 @@ private def point (G : E → V × V) (d : E → ℕ) (e : E) (i : ℕ) : Node V 
 @[simp] private theorem point_inside (G : E → V × V) (d) (e) (j : Fin (d e)) :
     point G d e (j.val+1) = .inr ⟨e,j⟩ := by simp [point, j.isLt]
 
-private theorem left_point (G : E → V × V) (d) (e) (i : Fin (d e+1)) :
+theorem left_point (G : E → V × V) (d) (e) (i : Fin (d e+1)) :
     (segments G d ⟨e,i⟩).1 = point G d e i.val := by
   cases i using Fin.cases <;> simp [segments]
 
-private theorem right_point (G : E → V × V) (d) (e) (i : Fin (d e+1)) :
+theorem right_point (G : E → V × V) (d) (e) (i : Fin (d e+1)) :
     (segments G d ⟨e,i⟩).2 = point G d e (i.val+1) := by
   cases i using Fin.lastCases <;> simp [segments]
 
-private theorem index_cases {D i : ℕ} (hi : i ≤ D+1) :
+theorem index_cases {D i : ℕ} (hi : i ≤ D+1) :
     i = 0 ∨ i = D+1 ∨ ∃ j : Fin D, i = j.val+1 := by
   by_cases h₀ : i = 0
   · exact Or.inl h₀
@@ -287,7 +287,7 @@ private theorem parallel_delete {m : ℕ} (G : Edges m 2) (v : Fin 2) :
   intro c _ u hu w hw
   fin_cases v <;> fin_cases u <;> fin_cases w <;> simp_all
 
-private theorem subdivided_edges_no_loops (G : E → V × V) (d : E → ℕ) (extra : ∀ e, 0 < d e) :
+theorem subdivided_edges_no_loops (G : E → V × V) (d : E → ℕ) (extra : ∀ e, 0 < d e) :
     ∀ s, (segments G d s).1 ≠ (segments G d s).2 := by
   rintro ⟨e,i⟩ h
   rw [left_point,right_point] at h

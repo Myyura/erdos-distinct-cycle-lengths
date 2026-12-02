@@ -111,8 +111,10 @@ theorem fundamental_exp_of_transfer (hLaw : CycleTransferLaw) (hG : G.Connected)
   apply (mul_right_cancel₀ hN.ne')
   nlinarith
 
-theorem uniformTreePrice_of_transfer (hLaw : CycleTransferLaw) : UniformTreePrice := by
-  intro v H hH _ a ha
+theorem connected_uniform_tree_price (hLaw : CycleTransferLaw) {v : ℕ}
+    (H : SimpleGraph (Fin v)) (hH : H.Connected) (a : ℝ) (ha : 0 < a) :
+    2 * (rank H : ℝ) - (edgeCount H : ℝ) * a ≤
+      ∑ c ∈ cycleSets H, treePrice (c.card * a) := by
   let C := ↥(cycleSets H)
   let ed := fun c : C => c.val
   let x := fun e : Edge v => if e ∈ H.edgeFinset then a else 0
@@ -143,6 +145,9 @@ theorem uniformTreePrice_of_transfer (hLaw : CycleTransferLaw) : UniformTreePric
     (fun c => cycle_total_at_least_one H hH c.property)
     (fun c => fundamental_exp_of_transfer H hLaw hH c.property)
   exact hprice.trans_eq (sum_coe_sort (cycleSets H) (fun c => treePrice (c.card*a)))
+
+theorem uniformTreePrice_of_transfer (hLaw : CycleTransferLaw) : UniformTreePrice :=
+  fun H hH _ a ha => connected_uniform_tree_price hLaw H hH a ha
 
 theorem sharpCoefficient_le_of_transfer (hLaw : CycleTransferLaw) :
     sharpCoefficient ≤ Real.sqrt treeIntegralConstant :=

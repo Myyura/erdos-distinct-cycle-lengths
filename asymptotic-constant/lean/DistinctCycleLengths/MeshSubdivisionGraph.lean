@@ -8,7 +8,7 @@ namespace DistinctCycleLengths.Mesh.Subdivision
 variable {E V : Type*} [DecidableEq V]
 
 omit [DecidableEq V] in
-private theorem start_internal (G : E → V × V) (d : E → ℕ) (s : Seg d)
+theorem start_internal (G : E → V × V) (d : E → ℕ) (s : Seg d)
     (e : E) (j : Fin (d e)) : (segments G d s).1 = .inr ⟨e,j⟩ ↔ s = ⟨e,j.succ⟩ := by
   obtain ⟨f,i⟩ := s
   induction i using Fin.cases with
@@ -21,7 +21,7 @@ private theorem start_internal (G : E → V × V) (d : E → ℕ) (s : Seg d)
       simpa using h
 
 omit [DecidableEq V] in
-private theorem end_internal (G : E → V × V) (d : E → ℕ) (s : Seg d)
+theorem end_internal (G : E → V × V) (d : E → ℕ) (s : Seg d)
     (e : E) (j : Fin (d e)) : (segments G d s).2 = .inr ⟨e,j⟩ ↔ s = ⟨e,j.castSucc⟩ := by
   obtain ⟨f,i⟩ := s
   induction i using Fin.lastCases with

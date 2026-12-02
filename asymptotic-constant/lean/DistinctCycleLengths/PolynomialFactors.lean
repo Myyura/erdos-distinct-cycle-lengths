@@ -27,28 +27,28 @@ private theorem product_coeff {ι : Type*} (S : Finset ι) (v : ι → ℝ) (j :
   ext U
   simp
 
-private theorem coefficients {τ ι : Type*} (T : Finset τ) (k : τ → ℕ) (N : ℝ)
+private theorem coefficients {τ ι : Type*} (T : Finset τ) (k : τ → ℕ) (weight : τ → ℝ) (N : ℝ)
     (S : Finset ι) (v : ι → ℝ)
-    (pgf : ∀ z : ℝ, ∑ t ∈ T, (1+z)^(k t) = N * ∏ i ∈ S, (1+z*v i)) (j : ℕ) :
-    ((∑ t ∈ T, (k t).choose j : ℕ) : ℝ) = N * ∑ U ∈ S.powersetCard j, ∏ i ∈ U, v i := by
+    (pgf : ∀ z : ℝ, ∑ t ∈ T, weight t * (1+z)^(k t) = N * ∏ i ∈ S, (1+z*v i)) (j : ℕ) :
+    (∑ t ∈ T, weight t * ((k t).choose j : ℝ)) = N * ∑ U ∈ S.powersetCard j, ∏ i ∈ U, v i := by
   let : Infinite ℝ := Infinite.of_injective (Nat.cast : ℕ → ℝ) Nat.cast_injective
-  have h : (∑ t ∈ T, (1+X : ℝ[X])^(k t)) = C N * ∏ i ∈ S, (1+C (v i)*X) := by
+  have h : (∑ t ∈ T, C (weight t) * (1+X : ℝ[X])^(k t)) = C N * ∏ i ∈ S, (1+C (v i)*X) := by
     apply Polynomial.funext
     intro x
     simpa only [eval_finsetSum,eval_mul,eval_C,eval_prod,eval_pow,eval_add,eval_one,eval_X,
       mul_comm (v _) x] using pgf x
   have hc := congrArg (fun p : ℝ[X] => p.coeff j) h
-  simpa only [finsetSum_coeff,coeff_one_add_X_pow,coeff_C_mul,product_coeff,Nat.cast_sum] using hc
+  simpa only [finsetSum_coeff,coeff_one_add_X_pow,coeff_C_mul,product_coeff] using hc
 
-theorem compressedCoefficients {τ ι : Type*} [Fintype ι]
+theorem weightedCompressedCoefficients {τ ι : Type*} [Fintype ι]
     (T : Finset τ) (k : τ → ℕ) (d : ℕ) (hk : ∀ t ∈ T, k t ≤ d)
-    (N : ℝ) (hN : 0 < N) (eigen : ι → ℝ) (he : ∀ i, 0 ≤ eigen i ∧ eigen i ≤ 1)
-    (pgf : ∀ z : ℝ, ∑ t ∈ T, (1+z)^(k t) = N * ∏ i, (1+z*eigen i)) :
+    (weight : τ → ℝ) (N : ℝ) (hN : 0 < N) (eigen : ι → ℝ) (he : ∀ i, 0 ≤ eigen i ∧ eigen i ≤ 1)
+    (pgf : ∀ z : ℝ, ∑ t ∈ T, weight t * (1+z)^(k t) = N * ∏ i, (1+z*eigen i)) :
     ∃ v : Fin d → ℝ, (∀ i, 0 ≤ v i ∧ v i ≤ 1) ∧ ∀ j : ℕ,
-      ((∑ t ∈ T, (k t).choose j : ℕ) : ℝ) =
+      (∑ t ∈ T, weight t * ((k t).choose j : ℝ)) =
         N * ∑ U ∈ (univ : Finset (Fin d)).powersetCard j, ∏ i ∈ U, v i := by
   let S := univ.filter (fun i => eigen i ≠ 0)
-  have reduced (z : ℝ) : ∑ t ∈ T, (1+z)^(k t) = N * ∏ i ∈ S, (1+z*eigen i) := by
+  have reduced (z : ℝ) : ∑ t ∈ T, weight t * (1+z)^(k t) = N * ∏ i ∈ S, (1+z*eigen i) := by
     rw [pgf]
     congr 1
     symm
@@ -58,10 +58,10 @@ theorem compressedCoefficients {τ ι : Type*} [Fintype ι]
     simp [h]
   have hd : S.card ≤ d := by
     by_contra! bad
-    have h := coefficients T k N S eigen reduced S.card
-    have hz : ∑ t ∈ T, (k t).choose S.card = 0 := sum_eq_zero fun t ht =>
-      Nat.choose_eq_zero_of_lt ((hk t ht).trans_lt bad)
-    rw [hz,Nat.cast_zero,powersetCard_self,sum_singleton] at h
+    have h := coefficients T k weight N S eigen reduced S.card
+    have hz : ∑ t ∈ T, weight t * ((k t).choose S.card : ℝ) = 0 := sum_eq_zero fun t ht => by
+      simp [Nat.choose_eq_zero_of_lt ((hk t ht).trans_lt bad)]
+    rw [hz,powersetCard_self,sum_singleton] at h
     have pos : 0 < ∏ i ∈ S, eigen i := prod_pos fun i hi =>
       lt_of_le_of_ne (he i).1 (mem_filter.mp hi).2.symm
     exact (mul_pos hN pos).ne h
@@ -75,7 +75,7 @@ theorem compressedCoefficients {τ ι : Type*} [Fintype ι]
     by_cases inR : ∃ i, f i = j
     · obtain ⟨i,rfl⟩ := inR; rw [at_f]; exact he _
     · rw [off j inR]; exact ⟨le_rfl,zero_le_one⟩
-  apply coefficients T k N univ v
+  apply coefficients T k weight N univ v
   intro z
   rw [reduced]
   congr 1
@@ -85,4 +85,13 @@ theorem compressedCoefficients {τ ι : Type*} [Fintype ι]
     _ = _ := prod_subset (subset_univ _) fun j _ hj => by
       simp only [mem_map,mem_univ,true_and] at hj
       simp [off j hj]
+theorem compressedCoefficients {τ ι : Type*} [Fintype ι]
+    (T : Finset τ) (k : τ → ℕ) (d : ℕ) (hk : ∀ t ∈ T, k t ≤ d)
+    (N : ℝ) (hN : 0 < N) (eigen : ι → ℝ) (he : ∀ i, 0 ≤ eigen i ∧ eigen i ≤ 1)
+    (pgf : ∀ z : ℝ, ∑ t ∈ T, (1+z)^(k t) = N * ∏ i, (1+z*eigen i)) :
+    ∃ v : Fin d → ℝ, (∀ i, 0 ≤ v i ∧ v i ≤ 1) ∧ ∀ j : ℕ,
+      ((∑ t ∈ T, (k t).choose j : ℕ) : ℝ) =
+        N * ∑ U ∈ (univ : Finset (Fin d)).powersetCard j, ∏ i ∈ U, v i := by
+  have h := weightedCompressedCoefficients T k d hk (fun _ => 1) N hN eigen he (by simpa using pgf)
+  simpa using h
 end DistinctCycleLengths.SpanningTree

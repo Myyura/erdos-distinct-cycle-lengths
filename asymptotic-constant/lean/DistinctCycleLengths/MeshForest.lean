@@ -25,15 +25,13 @@ structure ForestBasis (G : Edges m n) where
   even : ∀ i, EvenEdges G (fund i)
   chord : ∀ i, fund i \ forest = {i.val}
 
-theorem exists_forest_basis (G : Edges m n) : Nonempty (ForestBasis G) := by
-  let good := univ.filter (Independent G)
-  have emp : ∅ ∈ good := by simp [good, Independent]
-  obtain ⟨T,hT,maximum⟩ := exists_max_image good card ⟨∅,emp⟩
-  have ind : Independent G T := (mem_filter.mp hT).2
+/-- Extend a forest maximal by cardinality to fundamental cycle coordinates. -/
+theorem basis_of_maximum (G : Edges m n) (T : Finset (Fin m)) (ind : Independent G T)
+    (maximal : ∀ s, Independent G s → s.card ≤ T.card) : ∃ b : ForestBasis G, b.forest = T := by
   have add (e : {e : Fin m // e ∉ T}) : ∃ s, EvenEdges G s ∧ s \ T = {e.val} := by
     have fail : ¬ Independent G (insert e.val T) := by
       intro hh
-      have hle := maximum (insert e.val T) (mem_filter.mpr ⟨mem_univ _,hh⟩)
+      have hle := maximal _ hh
       rw [card_insert_of_notMem e.property] at hle
       omega
     unfold Independent at fail
@@ -49,7 +47,18 @@ theorem exists_forest_basis (G : Edges m n) : Nonempty (ForestBasis G) := by
     · rintro ⟨hi,hn⟩; exact (mem_insert.mp (hst hi)).resolve_right hn
     · rintro rfl; exact ⟨mem,e.property⟩
   choose f ev ch using add
-  exact ⟨⟨T,ind,f,ev,ch⟩⟩
+  exact ⟨⟨T,ind,f,ev,ch⟩,rfl⟩
+
+theorem basis_maximal (G : Edges m n) : ∃ b : ForestBasis G, ∀ s, Independent G s → s.card ≤ b.forest.card := by
+  let good := univ.filter (Independent G)
+  have emp : ∅ ∈ good := by simp [good, Independent]
+  obtain ⟨T,hT,hmax⟩ := exists_max_image good card ⟨∅,emp⟩
+  have h : ∀ s, Independent G s → s.card ≤ T.card := fun s hs => hmax s (mem_filter.mpr ⟨mem_univ _,hs⟩)
+  obtain ⟨b,hb⟩ := basis_of_maximum G T (mem_filter.mp hT).2 h
+  exact ⟨b,hb ▸ h⟩
+
+theorem exists_forest_basis (G : Edges m n) : Nonempty (ForestBasis G) :=
+  ⟨(basis_maximal G).choose⟩
 
 abbrev Chord {G : Edges m n} (b : ForestBasis G) := {e : Fin m // e ∉ b.forest}
 
