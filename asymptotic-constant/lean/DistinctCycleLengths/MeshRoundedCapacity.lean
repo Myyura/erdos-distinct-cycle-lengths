@@ -13,11 +13,11 @@ variable {ι : Type*} [Fintype ι] (F : MetricFamily ι)
 
 def slotTest (k : ℝ) (j : ℕ) := (Ioi (0:ℝ)).indicator (fun t => mass (k*t) j)
 
-private theorem measurable_test (k : ℝ) (j : ℕ) : Measurable (slotTest k j) := by
+theorem measurable_test (k : ℝ) (j : ℕ) : Measurable (slotTest k j) := by
   apply Measurable.indicator _ measurableSet_Ioi
   unfold mass; fun_prop
 
-private theorem test_bounds {k : ℝ} (hk : 0 ≤ k) (j : ℕ) (t : ℝ) :
+theorem test_bounds {k : ℝ} (hk : 0 ≤ k) (j : ℕ) (t : ℝ) :
     0 ≤ slotTest k j t ∧ slotTest k j t ≤ 1 := by
   by_cases ht : 0 < t
   · have hp := mul_nonneg hk ht.le
@@ -26,7 +26,7 @@ private theorem test_bounds {k : ℝ} (hk : 0 ≤ k) (j : ℕ) (t : ℝ) :
     simpa using sum_le_hasSum ({j} : Finset ℕ) (fun q _ => mass_nonneg hp q) (mass_hasSum (k*t))
   · simp [slotTest,ht]
 
-private theorem integrable_test {k : ℝ} (hk : 0 ≤ k) (j : ℕ) (μ : Measure ℝ) [IsFiniteMeasure μ] :
+theorem integrable_test {k : ℝ} (hk : 0 ≤ k) (j : ℕ) (μ : Measure ℝ) [IsFiniteMeasure μ] :
     Integrable (slotTest k j) μ := by
   apply (integrable_const (μ := μ) (1:ℝ)).mono' (measurable_test _ _).aestronglyMeasurable
   exact .of_forall fun t => by rw [Real.norm_eq_abs,abs_of_nonneg (test_bounds hk j t).1]; exact (test_bounds hk j t).2

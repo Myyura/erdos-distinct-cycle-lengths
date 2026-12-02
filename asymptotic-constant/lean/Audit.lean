@@ -62,3 +62,15 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.RigidApex.rigid_apex_reduction
 #print axioms DistinctCycleLengths.lemma_5_1
 #print axioms DistinctCycleLengths.theorem_1_4
+#print axioms DistinctCycleLengths.corollary_6_1
+#print axioms DistinctCycleLengths.bip_seed_bound
+#print axioms DistinctCycleLengths.doubled_graph
+#print axioms DistinctCycleLengths.Mesh.Cutoff.initial_family
+#print axioms DistinctCycleLengths.near_optimal_family
+#print axioms DistinctCycleLengths.mesh_tendsto_sharp
+#print axioms DistinctCycleLengths.RigidApex.adjacent_actual
+#print axioms DistinctCycleLengths.Structure.balanced_rank_of_decomposition
+#print axioms DistinctCycleLengths.NetworkBudget.terminal_path_budgets
+#print axioms DistinctCycleLengths.Structure.tight_below_threshold
+#print axioms DistinctCycleLengths.RateRound.Process.multistage_matching
+#print axioms DistinctCycleLengths.Mesh.Poisson.rounding_rateTest_of_hasSum

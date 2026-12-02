@@ -31,9 +31,9 @@ theorem feasible_coord_le_one {ν : ι → Fin N → ℕ} {y : ι → ℝ}
     _ ≤ 1 := hy.2 j
 
 /-- Every cyclic block uses a slot. This suffices for existence of a real optimizer. -/
-theorem exists_maximizer (ν : ι → Fin N → ℕ) (usesSlot : ∀ i, ∃ j, 0 < ν i j)
+theorem exists_supported_maximizer (keep : ι → Prop) (ν : ι → Fin N → ℕ) (usesSlot : ∀ i, ∃ j, 0 < ν i j)
     (rank edges : ι → ℕ) (k : ℝ) :
-    ∃ y ∈ feasible ν, ∀ z ∈ feasible ν, objective rank edges k z ≤ objective rank edges k y := by
+    ∃ y ∈ feasible ν, (∀ i, ¬keep i → y i=0) ∧ ∀ z ∈ feasible ν, (∀ i, ¬keep i → z i=0) → objective rank edges k z ≤ objective rank edges k y := by
   have closed : IsClosed (feasible ν) := by
     have hpos : IsClosed (⋂ i : ι, {y : ι → ℝ | 0 ≤ y i}) :=
       isClosed_iInter (fun i => isClosed_le continuous_const (continuous_apply i))
@@ -51,8 +51,19 @@ theorem exists_maximizer (ν : ι → Fin N → ℕ) (usesSlot : ∀ i, ∃ j, 0
   have hz : (0 : ι → ℝ) ∈ feasible ν := by simp [feasible, slotLoad]
   have hc : Continuous (objective rank edges k) :=
     continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_apply i)
-  obtain ⟨y, hy, hm⟩ := compact.exists_isMaxOn ⟨0, hz⟩ hc.continuousOn
-  exact ⟨y, hy, isMaxOn_iff.mp hm⟩
+  let support : Set (ι → ℝ) := ⋂ i, ⋂ (_ : ¬keep i), {y | y i=0}
+  have closedSupport : IsClosed support :=
+    isClosed_iInter fun i => isClosed_iInter fun _ => isClosed_eq (continuous_apply i) continuous_const
+  have present (y : ι → ℝ) : y ∈ support ↔ ∀ i, ¬keep i → y i=0 := by simp [support]
+  obtain ⟨y,hy,hm⟩ := (compact.inter_right closedSupport).exists_isMaxOn
+    ⟨0,hz,(present 0).mpr (by simp)⟩ hc.continuousOn
+  exact ⟨y,hy.1,(present y).mp hy.2,fun z hz h => isMaxOn_iff.mp hm z ⟨hz,(present z).mpr h⟩⟩
+
+theorem exists_maximizer (ν : ι → Fin N → ℕ) (usesSlot : ∀ i, ∃ j, 0 < ν i j)
+    (rank edges : ι → ℕ) (k : ℝ) :
+    ∃ y ∈ feasible ν, ∀ z ∈ feasible ν, objective rank edges k z ≤ objective rank edges k y := by
+  obtain ⟨y,hy,_,maximal⟩ := exists_supported_maximizer (fun _ => True) ν usesSlot rank edges k
+  exact ⟨y,hy,fun z hz => maximal z hz (by simp)⟩
 
 /-- Completing the square in the objective of the packing inequality. -/
 theorem profit_le_ratio (s t k : ℝ) (ht : 0 < t) (hk : 0 < k) :

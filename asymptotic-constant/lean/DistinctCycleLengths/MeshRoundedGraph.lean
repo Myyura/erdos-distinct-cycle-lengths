@@ -74,8 +74,12 @@ private theorem compare_quotient (hf : F ⊆ Z) (ind : Independent G F) (z : ∀
 
 /-- One sample's column multiplicities. Their edge and rank bills are
 compared to the exact rounded cost and to the zero-slot count. -/
-theorem sample_rows {k : ℕ} (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card ≤ k^2) :
-    ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ roundedSlot G x (j.val+1)) ∧
+theorem sample_rows_supported (P : ∀ {m n : ℕ}, Edges m n → Prop)
+    (allow : ∀ (F Z : Finset (Fin m)) (_ : Independent G F) (_ : F ⊆ Z)
+      (d : Fin (Fintype.card (PosEdges Z)) → ℕ) {A U}
+      (h : Inside (unitGraph (quotientCode G F Z) d) A U),
+      P (encoded _ h)) {k : ℕ} (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card ≤ k^2) :
+    ∃ z : MeshBlock k → ℕ, (∀ b, 0 < z b → P b.val.2.2) ∧ (∀ j, load z j ≤ roundedSlot G x (j.val+1)) ∧
       2*k*(m+1-n) + edgeBill z ≤ (∑ e, x e) + 2*k*(rankBill z + roundedSlot G x 0) := by
   let Z := univ.filter (fun e => x e=0)
   obtain ⟨F,hf,ind,lost,-⟩ := zero_forest G Z
@@ -97,8 +101,8 @@ theorem sample_rows {k : ℕ} (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card �
     let v : Fin n := ⟨0,hn⟩
     let c : ForestComponents G F := cl (fun e : ↥F => G e.val) v
     exact Fintype.card_pos_iff.mpr ⟨.inl ((Fintype.equivFin _) c)⟩
-  obtain ⟨z,slots,bill⟩ := unit_rows hk nv hq'
-  refine ⟨z,fun j => ?_,?_⟩
+  obtain ⟨z,good,slots,bill⟩ := unit_rows_supported P (fun hi => allow F Z ind hf d hi) hk nv hq'
+  refine ⟨z,good,fun j => ?_,?_⟩
   · apply (slots j).trans
     rw [cycleCount_subdivision]
     simpa only [dw] using compare.2 (j.val+1)
@@ -122,6 +126,13 @@ theorem sample_rows {k : ℕ} (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card �
     have bound := Nat.mul_le_mul_left (2*k) rank
     rw [Nat.mul_add] at bound ⊢
     omega
+
+
+theorem sample_rows {k : ℕ} (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card ≤ k^2) :
+    ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ roundedSlot G x (j.val+1)) ∧
+      2*k*(m+1-n) + edgeBill z ≤ (∑ e, x e) + 2*k*(rankBill z + roundedSlot G x 0) := by
+  obtain ⟨z,_,s,b⟩ := sample_rows_supported G x (fun _ => True) (fun _ _ _ _ _ {_ _} _ => trivial) hk hn hq
+  exact ⟨z,s,b⟩
 
 end
 end DistinctCycleLengths.Mesh.EarCount

@@ -14,9 +14,13 @@ noncomputable section
 variable {ι : Type*} [Fintype ι] (F : MetricFamily ι)
 
 /-- Poisson discretization to the mesh with its explicit zero-slot loss. -/
-theorem rounding_feasible {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cycleMeasure ≤ volume)
-    (bounded : ∀ i, BoundedBlocks (F.graph i) k) :
-    ∃ y ∈ feasible (@multiplicity k),
+theorem rounding_feasible_supported {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cycleMeasure ≤ volume)
+    (P : MeshBlock k → Prop)
+    (plan : ∀ i (a : samples k (F.edges i)), ∃ z : MeshBlock k → ℕ,
+      (∀ b, 0 < z b → P b) ∧ (∀ j, load z j ≤ roundedSlot (F.graph i) (fun e => (a e).val) (j.val+1)) ∧
+      2*k*(F.edges i+1-F.vertices i) + edgeBill z ≤ (∑ e, (a e).val) +
+        2*k*(rankBill z + roundedSlot (F.graph i) (fun e => (a e).val) 0)) :
+    ∃ y ∈ feasible (@multiplicity k), (∀ b, 0 < y b → P b) ∧
       2*F.integratedRank - F.integratedCost - 2/(k:ℝ) ≤ objective blockRank blockEdges k y := by
   let T := (i : ι) × samples k (F.edges i)
   let mass (p : T) := weight (F.law p.1) p.2
@@ -51,13 +55,7 @@ theorem rounding_feasible {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cyc
     dsimp only [mean]
     rw [Fintype.sum_sigma]
     exact family_slot F h cap hk j hj
-  have vertices (i : ι) : 0 < F.vertices i := by
-    have conn := (h i).2.1
-    rw [connectedOn,decide_eq_true_eq] at conn
-    obtain ⟨v,-⟩ := conn.1
-    exact Nat.zero_lt_of_lt v.isLt
-  have exists_plan (p : T) := sample_rows_bounded (F.graph p.1) (fun e => (p.2 e).val) hk (vertices p.1) (bounded p.1)
-  choose z rows prices using exists_plan
+  choose z keep rows prices using fun p : T => plan p.1 p.2
   let col (b : MeshBlock k) (p : T) : ℝ := z p b
   let y (b : MeshBlock k) := (k:ℝ) * mean (col b)
   have sum_cols (f : MeshBlock k → ℝ) : ∑ b, f b * mean (col b) =
@@ -109,10 +107,28 @@ theorem rounding_feasible {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cyc
       _ = _ := by
         rw [sum_cols,sum_cols]
         simp only [expandBill]; rfl
-  refine ⟨y,feasible_y,?_⟩
+  have keep_y (b : MeshBlock k) (pos : 0 < y b) : P b := by
+    by_contra fail
+    have zero (p : T) : z p b = 0 := Nat.eq_zero_of_not_pos (fun h => fail (keep p b h))
+    simp [y,mean,col,zero] at pos
+  refine ⟨y,feasible_y,keep_y,?_⟩
   rw [obj]
   field_simp at expect ⊢
   nlinarith
+
+theorem rounding_feasible {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cycleMeasure ≤ volume)
+    (bounded : ∀ i, BoundedBlocks (F.graph i) k) :
+    ∃ y ∈ feasible (@multiplicity k),
+      2*F.integratedRank - F.integratedCost - 2/(k:ℝ) ≤ objective blockRank blockEdges k y := by
+  have vertices (i : ι) : 0 < F.vertices i := by
+    have conn := (h i).2.1
+    rw [connectedOn,decide_eq_true_eq] at conn
+    obtain ⟨v,-⟩ := conn.1
+    exact Nat.zero_lt_of_lt v.isLt
+  obtain ⟨y,hy,_,profit⟩ := rounding_feasible_supported F hk h cap (fun _ => True) (fun i a => by
+    obtain ⟨z,slots,bill⟩ := sample_rows_bounded (F.graph i) (fun e => (a e).val) hk (vertices i) (bounded i)
+    exact ⟨z,fun _ _ => trivial,slots,bill⟩)
+  exact ⟨y,hy,profit⟩
 
 theorem mesh_rounding {k : ℕ} (hk : 0 < k) (h : F.Admissible) (cap : F.cycleMeasure ≤ volume)
     (bounded : ∀ i, BoundedBlocks (F.graph i) k) :

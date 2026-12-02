@@ -51,13 +51,14 @@ private theorem disjoint_slots {A B : Finset (Fin m)} (d : Disjoint A B) (j : �
   · obtain ⟨hc,hb,hj⟩ := mem_filter.mp hb
     exact mem_filter.mpr ⟨hc,hb.trans subset_union_right,hj⟩
 
-theorem rows_of_split (hk : 0 < k) (hq : (cycles G).card ≤ k^2)
+theorem rows_of_split_supported (P : ∀ {m n : ℕ}, Edges m n → Prop)
+    (allow : ∀ {A U} (h : Inside G A U), P (encoded G h)) (hk : 0 < k) (hq : (cycles G).card ≤ k^2)
     {A : Finset (Fin m)} {U : Finset (Fin n)} (pieces : Decomposition G A U) :
-    ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ (selected G A (j.val+1)).card) ∧
+    ∃ z : MeshBlock k → ℕ, (∀ b, 0 < z b → P b.val.2.2) ∧ (∀ j, load z j ≤ (selected G A (j.val+1)).card) ∧
       2*k*(A.card+1-U.card) + edgeBill z ≤ A.card + 2*k*rankBill z := by
   induction pieces with
   | @trivial A U hz =>
-    exact ⟨0,by simp [load],by simp [hz,edgeBill,rankBill]⟩
+    exact ⟨0,by simp,by simp [load],by simp [hz,edgeBill,rankBill]⟩
   | @block A U inside raw =>
     let m' := A.card
     let n' := U.card
@@ -98,19 +99,28 @@ theorem rows_of_split (hk : 0 < k) (hq : (cycles G).card ≤ k^2)
       let b : MeshBlock k := ⟨c,cat⟩
       let z (i : MeshBlock k) : ℕ := if b=i then 1 else 0
       have eval (f : MeshBlock k → ℕ) : (∑ i, z i * f i) = f b := by simp [z,ite_mul]
-      refine ⟨z,fun slot => ?_,?_⟩
+      refine ⟨z,?_,fun slot => ?_,?_⟩
+      · intro i hi
+        by_cases eq : b=i
+        · subst i; exact allow inside
+        · simp [z,eq] at hi
       · rw [load,eval]; exact (leaf_counts inside _).1
       · rw [edgeBill,rankBill,eval,eval]
         change 2*k*r + m' ≤ m' + 2*k*r
         omega
-    · exact ⟨0,by simp [load], by simpa [edgeBill,rankBill] using (Nat.le_of_not_gt pay)⟩
+    · exact ⟨0,by simp,by simp [load], by simpa [edgeBill,rankBill] using (Nat.le_of_not_gt pay)⟩
   | @split A U L R V W eq dis budget _ _ ih₁ ih₂ =>
-    obtain ⟨x,sx,bx⟩ := ih₁
-    obtain ⟨y,sy,by'⟩ := ih₂
+    obtain ⟨x,px,sx,bx⟩ := ih₁
+    obtain ⟨y,py,sy,by'⟩ := ih₂
     let z : MeshBlock k → ℕ := fun i => x i + y i
     have plus (f : MeshBlock k → ℕ) : (∑ i, z i * f i) = (∑ i, x i * f i) + ∑ i, y i * f i := by
       simp [z,add_mul,sum_add_distrib]
-    refine ⟨z,fun j => ?_,?_⟩
+    refine ⟨z,?_,fun j => ?_,?_⟩
+    · intro b hp
+      change 0 < x b+y b at hp
+      rcases Nat.add_pos_iff_pos_or_pos.mp hp with hx|hy
+      · exact px b hx
+      · exact py b hy
     · rw [load,plus,← eq]
       exact (Nat.add_le_add (sx j) (sy j)).trans (disjoint_slots dis _)
     · rw [edgeBill,rankBill,plus,plus,Nat.mul_add]
@@ -120,6 +130,22 @@ theorem rows_of_split (hk : 0 < k) (hq : (cycles G).card ≤ k^2)
       rw [eq] at sz
       unfold edgeBill rankBill at bx by'
       omega
+
+theorem rows_of_split (hk : 0 < k) (hq : (cycles G).card ≤ k^2)
+    {A : Finset (Fin m)} {U : Finset (Fin n)} (pieces : Decomposition G A U) :
+    ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ (selected G A (j.val+1)).card) ∧
+      2*k*(A.card+1-U.card) + edgeBill z ≤ A.card + 2*k*rankBill z := by
+  obtain ⟨z,_,s,b⟩ := rows_of_split_supported (fun _ => True) (fun _ => trivial) hk hq pieces
+  exact ⟨z,s,b⟩
+
+theorem unit_rows_supported (P : ∀ {m n : ℕ}, Edges m n → Prop)
+    (allow : ∀ {A U} (h : Inside G A U), P (encoded G h)) (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card ≤ k^2) :
+    ∃ z : MeshBlock k → ℕ, (∀ b, 0 < z b → P b.val.2.2) ∧ (∀ j, load z j ≤ cycleCount G (j.val+1)) ∧
+      2*k*(m+1-n)+edgeBill z ≤ m+2*k*rankBill z := by
+  have ne : (univ : Finset (Fin n)).Nonempty := ⟨⟨0,hn⟩,mem_univ _⟩
+  simpa [selected,cycleCount] using rows_of_split_supported P allow hk hq (decompose G univ univ
+    (fun _ _ => ⟨mem_univ _,mem_univ _⟩) ne)
+
 
 theorem unit_rows (hk : 0 < k) (hn : 0 < n) (hq : (cycles G).card ≤ k^2) :
     ∃ z : MeshBlock k → ℕ, (∀ j, load z j ≤ cycleCount G (j.val+1)) ∧

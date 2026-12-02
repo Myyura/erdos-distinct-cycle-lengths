@@ -1,10 +1,15 @@
 module
 
+public import DistinctCycleLengths.BipartiteLimit
 public import DistinctCycleLengths.ClassSelection
 public import DistinctCycleLengths.Mesh
+public import DistinctCycleLengths.MeshLimit
 public import DistinctCycleLengths.MetricTransfer
 public import DistinctCycleLengths.MinimumRate
-public import DistinctCycleLengths.NumericalTheorem
-public import DistinctCycleLengths.RigidReduction
-public import DistinctCycleLengths.StrictDeficit
+public import DistinctCycleLengths.NetworkPathBudget
+public import DistinctCycleLengths.RateMatching
+public import DistinctCycleLengths.RateMesh
+public import DistinctCycleLengths.RigidCycleTransport
+public import DistinctCycleLengths.StructureBalanced
+public import DistinctCycleLengths.StructureThresholds
 public import DistinctCycleLengths.TreeStationCircuits

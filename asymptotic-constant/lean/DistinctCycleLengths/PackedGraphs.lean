@@ -86,16 +86,17 @@ end Piece
 namespace Mesh.Subdivision
 variable {m n : ℕ}
 
-/-- Every cycle of the simple subdivision projects to a labelled source cycle
-of its observed total length. Distinct source totals make the graph legal. -/
-theorem subdivided_piece (G : Edges m n) (conn : connectedOn G univ univ = true)
-    (d : Fin m → ℕ) (hd : ∀ e, 2 ≤ d e)
+/-- The labelled subdivision gives a legal concrete simple graph whenever its
+edge labels are simple and its projected cycle lengths are distinct. -/
+theorem subdivision_model (G : Edges m n) (d : Fin m → ℕ)
+    (hl : ∀ e, (unitGraph G d e).1 ≠ (unitGraph G d e).2)
+    (hi : Function.Injective (edgeLabel (unitGraph G d)))
     (inj : Set.InjOn (fun c => ∑ e ∈ c, (d e+1)) (cycles G : Set (Finset (Fin m)))) :
-    ∃ A : Piece, A.n = n+∑e, d e ∧ edgeCount A.graph = ∑e, (d e+1) ∧
-      rank A.graph = m+1-n ∧ A.lengths ⊆ (↑((cycles G).image (fun c => ∑ e ∈ c, (d e+1))) : Set ℕ) := by
+    let H := simpleModel (unitGraph G d)
+    edgeCount H = ∑ e, (d e+1) ∧ DistinctLengths H ∧
+      cycleLengths H ⊆ (↑((cycles G).image (fun c => ∑ e ∈ c, (d e+1))) : Set ℕ) := by
   let T := unitGraph G d
   let H := simpleModel T
-  obtain ⟨hl,hi⟩ := unitGraph_simple G d hd
   let f := labelledCycleEquiv G d
   have hcount : edgeCount H = Fintype.card (Seg d) := by
     have eq : H.edgeFinset = univ.image (edgeLabel T) := by
@@ -128,18 +129,31 @@ theorem subdivided_piece (G : Edges m n) (conn : connectedOn G univ univ = true)
     obtain ⟨qC,ql,qi⟩ := decode q hq
     have same := cardinj pC qC (pl.trans (eq.trans ql.symm))
     rw [← Walk.coe_edges_toFinset,← Walk.coe_edges_toFinset,← pi',← qi,same]
-  refine ⟨⟨_,H,unitGraph_connected G d conn,leg⟩,full_vertex_count d,hcount.trans (full_edge_count d),?_,?_⟩
-  · change edgeCount H + 1 - Fintype.card (Node (Fin n) d) = m+1-n
-    rw [hcount,full_edge_count,full_vertex_count,sum_add_distrib]
-    simp
-    omega
-  · rintro t ⟨v,p,hp,rfl⟩
-    obtain ⟨h,plen,_⟩ := decode p hp
-    obtain ⟨c,hc⟩ := f.surjective ⟨_,h⟩
-    have hlen := labelledCycle_length G d c
-    change (f c).val.card = _ at hlen
-    rw [hc] at hlen
-    exact mem_image.mpr ⟨c,c.property,hlen.symm.trans plen⟩
+  refine ⟨hcount.trans (full_edge_count d),leg,?_⟩
+  rintro t ⟨v,p,hp,rfl⟩
+  obtain ⟨h,plen,_⟩ := decode p hp
+  obtain ⟨c,hc⟩ := f.surjective ⟨_,h⟩
+  have hlen := labelledCycle_length G d c
+  change (f c).val.card = _ at hlen
+  rw [hc] at hlen
+  exact mem_image.mpr ⟨c,c.property,hlen.symm.trans plen⟩
+
+/-- Every cycle of the simple subdivision projects to a labelled source cycle
+of its observed total length. Distinct source totals make the graph legal. -/
+theorem subdivided_piece (G : Edges m n) (conn : connectedOn G univ univ = true)
+    (d : Fin m → ℕ) (hd : ∀ e, 2 ≤ d e)
+    (inj : Set.InjOn (fun c => ∑ e ∈ c, (d e+1)) (cycles G : Set (Finset (Fin m)))) :
+    ∃ A : Piece, A.n = n+∑e, d e ∧ edgeCount A.graph = ∑e, (d e+1) ∧
+      rank A.graph = m+1-n ∧ A.lengths ⊆ (↑((cycles G).image (fun c => ∑ e ∈ c, (d e+1))) : Set ℕ) := by
+  let H := simpleModel (unitGraph G d)
+  obtain ⟨hl,hi⟩ := unitGraph_simple G d hd
+  obtain ⟨edges,leg,spectrum⟩ := subdivision_model G d hl hi inj
+  refine ⟨⟨_,H,unitGraph_connected G d conn,leg⟩,full_vertex_count d,edges,?_,spectrum⟩
+  change edgeCount H + 1 - Fintype.card (Node (Fin n) d) = m+1-n
+  change edgeCount H = _ at edges
+  rw [edges,full_vertex_count,sum_add_distrib]
+  simp
+  omega
 
 end Mesh.Subdivision
 end DistinctCycleLengths
