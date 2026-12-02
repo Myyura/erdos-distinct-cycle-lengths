@@ -61,12 +61,15 @@ private theorem small_count {K : Type*} [DecidableEq K] (S : Finset K) : (smallC
   change _ ≤ _
   exact q.trans (Nat.add_le_add_right p _)
 
-theorem family_count (forest : Forest tree) (s : J → Finset (OutE A B)) (inj : Function.Injective s)
-    (actual : ∀ j, Circuit (collapsed tree site station) (s j)) :
+theorem family_count_with_internal (forest : Forest tree) (s : J → Finset (OutE A B)) (inj : Function.Injective s)
+    (actual : ∀ j, Circuit (collapsed tree site station) (s j))
+    (inside : (i : I) → Finset (Finset (B i)))
+    (contains : ∀ j i, s j = (fiber (s j) i).map (putEdge i) → Cycle (station i) (fiber (s j) i) →
+      fiber (s j) i ∈ inside i) :
     let P := ∑ i,(available station s i).card
-    Fintype.card J ≤ (∑ i,(allCycles (station i)).card) + (1+P+P.choose 2) := by
+    Fintype.card J ≤ (∑ i,(inside i).card) + (1+P+P.choose 2) := by
   let inventory := univ.sigma (available station s)
-  let internal := univ.sigma (fun i => allCycles (station i))
+  let internal := univ.sigma inside
   let ext (z : (i : I) × Finset (B i)) := z.2.map (putEdge (A:=A) z.1)
   let C := internal.image ext
   let U := univ.filter (fun j : J => s j ∈ C)
@@ -78,7 +81,7 @@ theorem family_count (forest : Forest tree) (s : J → Finset (OutE A B)) (inj :
       obtain ⟨active,eq⟩ := (token_iff z.1 z.2).mp hz
       obtain ⟨whole,cyc⟩|path := classify_projection tree site station (actual j) z.1 active
       · exact (out (mem_image.mpr ⟨⟨z.1,fiber (s j) z.1⟩,mem_sigma.mpr
-          ⟨mem_univ _,mem_filter.mpr ⟨mem_univ _,cyc⟩⟩,whole.symm⟩)).elim
+          ⟨mem_univ _,contains j z.1 whole cyc⟩,whole.symm⟩)).elim
       · exact mem_sigma.mpr ⟨mem_univ _,mem_filter.mpr ⟨mem_image.mpr ⟨j,mem_univ _,eq⟩,eq ▸ path⟩⟩
     have atMost : (tokenCode (s j)).card ≤ 2 := by
       unfold tokenCode
@@ -104,6 +107,13 @@ theorem family_count (forest : Forest tree) (s : J → Finset (OutE A B)) (inj :
   have size : V'.card+U.card = Fintype.card J := by
     simpa only [card_univ] using card_sdiff_add_card_eq_card (subset_univ U)
   omega
+
+theorem family_count (forest : Forest tree) (s : J → Finset (OutE A B)) (inj : Function.Injective s)
+    (actual : ∀ j, Circuit (collapsed tree site station) (s j)) :
+    let P := ∑ i,(available station s i).card
+    Fintype.card J ≤ (∑ i,(allCycles (station i)).card) + (1+P+P.choose 2) :=
+  family_count_with_internal tree site station forest s inj actual (fun i => allCycles (station i))
+    (fun _ _ _ cyc => mem_filter.mpr ⟨mem_univ _,cyc⟩)
 
 end
 end DistinctCycleLengths.Stations

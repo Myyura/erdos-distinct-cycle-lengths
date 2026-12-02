@@ -29,6 +29,23 @@ theorem cycle_resources {P : Finset (Piece G)} (sep : Separate G P) {S : Finset 
   obtain ⟨h,h'⟩ := mem_filter.mp hC
   exact mem_filter.mpr ⟨h,h'.trans (inc p hp)⟩
 
+theorem rank_outside_forest {T : Finset (Fin m)} (ht : Independent G T) (p : Piece G) :
+    pieceRank G p ≤ (edges G p \ T).card := by
+  let A := edges G p
+  let U := verts G p
+  have sub : support G (A ∩ T) ⊆ U := by
+    intro v hv
+    rcases mem_union.mp hv with h|h <;> obtain ⟨e,he,rfl⟩ := mem_image.mp h
+    · exact (p.property.2.1 e (mem_inter.mp he).1).1
+    · exact (p.property.2.1 e (mem_inter.mp he).1).2
+  obtain ⟨e,he⟩ := p.property.1
+  have v : (G e).1 ∈ U := (p.property.2.1 e he).1
+  have iv := independent_card sub v (fun s hs => ht s (hs.trans inter_subset_right))
+  have sz := card_sdiff_add_card_inter A T
+  have pos := card_pos.mpr (show U.Nonempty from ⟨_,v⟩)
+  change A.card + 1 - U.card ≤ (A \ T).card
+  omega
+
 theorem rank_resources (conn : connectedOn G univ univ = true) {P : Finset (Piece G)}
     (sep : Separate G P) : ∑ p ∈ P, pieceRank G p ≤ m+1-n := by
   have conn' : spans G univ := by
@@ -36,22 +53,7 @@ theorem rank_resources (conn : connectedOn G univ univ = true) {P : Finset (Piec
     simpa [spans] using hc
   obtain ⟨T,hT,_⟩ := exists_tree_subset G conn'
   have ht := tree_independent G hT
-  have budget (p : Piece G) : pieceRank G p ≤ (edges G p \ T).card := by
-    let A := edges G p
-    let U := verts G p
-    have sub : support G (A ∩ T) ⊆ U := by
-      intro v hv
-      rcases mem_union.mp hv with h|h <;> obtain ⟨e,he,rfl⟩ := mem_image.mp h
-      · exact (p.property.2.1 e (mem_inter.mp he).1).1
-      · exact (p.property.2.1 e (mem_inter.mp he).1).2
-    obtain ⟨e,he⟩ := p.property.1
-    have v : (G e).1 ∈ U := (p.property.2.1 e he).1
-    have iv := independent_card sub v (fun s hs => ht s (hs.trans inter_subset_right))
-    have sz := card_sdiff_add_card_inter A T
-    have pos := card_pos.mpr (show U.Nonempty from ⟨_,v⟩)
-    change A.card + 1 - U.card ≤ (A \ T).card
-    omega
-  apply (sum_le_sum (fun p _ => budget p)).trans
+  apply (sum_le_sum (fun p _ => rank_outside_forest G ht p)).trans
   rw [← card_biUnion (fun p hp q hq ne => (sep p hp q hq ne).mono sdiff_subset sdiff_subset)]
   have inc : P.biUnion (fun p => edges G p \ T) ⊆ univ \ T := by
     intro e he

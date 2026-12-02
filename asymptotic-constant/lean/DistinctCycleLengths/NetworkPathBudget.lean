@@ -87,10 +87,10 @@ structure Data (ρ : Rooting V) where
   disj : V → V → Prop
   child_rank : ∀ i, b i ≤ w i
   leaf : ∀ x, kind x = .edge → children ρ x = ∅
-  parallel : ∀ x, kind x = .parallel → w x+1 = ∑ i ∈ children ρ x,(w i+1)
-  series : ∀ x, kind x = .series → w x+1 = ∏ i ∈ children ρ x,(1+w i)
-  series_rank : ∀ x, kind x = .series → b x = ∑ i ∈ children ρ x,b i
-  rigid_rank : ∀ x, kind x = .rigid → b x + 1 = s x + ∑ i ∈ children ρ x,b i
+  parallel : ∀ x, kind x = .parallel → (∑ i ∈ children ρ x,(w i+1)) ≤ w x+1
+  series : ∀ x, kind x = .series → (∏ i ∈ children ρ x,(1+w i)) ≤ w x+1
+  series_rank : ∀ x, kind x = .series → b x ≤ ∑ i ∈ children ρ x,b i
+  rigid_rank : ∀ x, kind x = .rigid → b x + 1 ≤ s x + ∑ i ∈ children ρ x,b i
   rigid_paths : ∀ x, kind x = .rigid → t x+∑ i ∈ children ρ x,pair x i*w i ≤ w x+1
 
 /-- Only rigid-cycle estimates enter these three inequalities. -/
@@ -132,7 +132,7 @@ theorem increment_add (ρ : Rooting V) (D : Data ρ) {C : ℕ} (R : RigidEstimat
       simp at hp; omega
   | series =>
     have h := series_product (children ρ x) D.w
-    rw [← D.series x hk] at h; omega
+    have bound := h.trans (D.series x hk); omega
   | rigid =>
     have h := rigid_increment ρ D R hk
     have h2 := R.marked x hk; omega
@@ -174,10 +174,10 @@ theorem terminal_path_budgets (ρ : Rooting V) (D : Data ρ) {C : ℕ} (R : Rigi
   have branch (x : V) (hs : D.kind x = .series) (h : Branches (children ρ x) D.w) :
       D.b x ≤ 2*increment ρ D x := by
     have hc := series_branch (children ρ x) D.w h
-    rw [← D.series x hs] at hc
+    have top := Nat.mul_le_mul_left 2 (D.series x hs)
     have inc := increment_add ρ D R x
     have child := sum_le_sum (s := children ρ x) (fun i _ => D.child_rank i)
-    rw [D.series_rank x hs]; omega
+    have rank := D.series_rank x hs; omega
   constructor
   · rw [← allsum, mul_sum,sum_filter]
     apply sum_le_sum; intro x _
