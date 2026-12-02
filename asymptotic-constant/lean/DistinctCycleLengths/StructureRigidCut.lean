@@ -1,5 +1,6 @@
 module
 public import DistinctCycleLengths.StructureLabelledExpansion
+public import DistinctCycleLengths.StructureGraphIso
 
 /-! Both balanced pieces in an expanded rigid centroid are actual parts of
 the original labelled graph. The rank-loss estimate includes every connected
@@ -10,7 +11,7 @@ namespace DistinctCycleLengths.Structure
 open Finset SimpleGraph RigidApex TwoTrees Mesh Mesh.Subdivision Mesh.EarCount MetricTrees
 open scoped Classical
 
-private theorem source_rank {m n : ℕ} {I : Type*} [DecidableEq I] [Fintype I] (G : Edges m n)
+theorem source_rank {m n : ℕ} {I : Type*} [DecidableEq I] [Fintype I] (G : Edges m n)
     (own : Fin m → I) (big : 3 ≤ m+1-n) : (m+1-n : ℕ) ≤ (networkPart G own univ).rank := by
   classical
   let P := networkPart G own univ
@@ -32,6 +33,34 @@ variable {X J : Type*} [Fintype X] [Fintype J] [DecidableEq J]
 variable (g : J → X × X) {D U : J → Type*} [∀ i,Fintype (D i)] [∀ i,Fintype (U i)]
 variable (M : (i : J) → D i → External (U i) × External (U i))
 variable {m n : ℕ} (ei : Private D ≃ Fin m) (vi : (X ⊕ Private U) ≃ Fin n)
+
+omit [∀ i,Fintype (D i)] [∀ i,Fintype (U i)] in
+theorem realize_cut {G : Edges m n} (iso : EndpointIso (expand g M) G)
+    (T : Finset (Fin m)) (ind : Independent G T) (S : Finset J) (K : ℤ) (big : 3≤m+1-n)
+    (left : 3*(∑ i ∈ S,networkWeight (edgeOwner iso.edge) T i) ≤ 2*(m+1-n))
+    (right : 3*(∑ i ∈ univ \ S,networkWeight (edgeOwner iso.edge) T i) ≤ 2*(m+1-n))
+    (width : ((boundary g S).card : ℤ) ≤ K) :
+    ∃ (P R : Part G), Disjoint P.edges R.edges ∧ P.edges ∪ R.edges=univ ∧
+      3*P.rank ≤ 2*(m+1-n : ℕ) ∧ 3*R.rank ≤ 2*(m+1-n : ℕ) ∧ (m+1-n : ℕ)-K ≤ P.rank+R.rank := by
+  let own := edgeOwner iso.edge
+  have eqG : labelled iso.edge iso.vertex (expand g M) = G := by
+    funext e
+    obtain ⟨a,rfl⟩ := iso.edge.surjective e
+    simpa only [labelled_apply,onEnds] using iso.incidence a
+  have cross := labelled_interface g M iso.edge iso.vertex
+  rw [eqG] at cross
+  obtain ⟨ds,join,lo,hi,loss⟩ := network_partition G g own (fun x => iso.vertex (.inl x))
+    cross T ind S
+  refine ⟨_,_,ds,?_,?_,?_,?_⟩
+  · apply (congrArg Part.edges join).trans; ext; simp [networkPart]
+  · change _ ≤ ((∑ i ∈ S,networkWeight (edgeOwner iso.edge) T i : ℕ) : ℤ) at lo
+    omega
+  · change _ ≤ ((∑ i ∈ univ \ S,networkWeight (edgeOwner iso.edge) T i : ℕ) : ℤ) at hi
+    omega
+  · rw [join] at loss
+    have hr := source_rank G own big
+    have reduced : ((boundary g S).card-1 : ℕ) ≤ ((boundary g S).card : ℤ) := by omega
+    omega
 
 theorem expanded_centroid_cut (hg : Whole g) (hn : ∀ i,Whole (M i))
     (big : 3 ≤ m+1-n)
@@ -69,21 +98,8 @@ theorem expanded_centroid_cut (hg : Whole g) (hn : ∀ i,Whole (M i))
     dsimp [b]; omega
   obtain ⟨S,lo,hi,bd⟩ := cut w single
   rw [weight] at lo hi
-  obtain ⟨dis,cover,left,right,cost⟩ := network_partition G g own (fun x => vi (.inl x))
-    (labelled_interface g M ei vi) T (tree_independent G hT) S
-  refine ⟨_,_,dis,?_,?_,?_,?_⟩
-  · have eq := congrArg Part.edges cover
-    change _ = (networkPart G own univ).edges at eq
-    apply eq.trans; ext; simp [networkPart]
-  · change _ ≤ ((∑ i ∈ S,w i : ℕ) : ℤ) at left
-    omega
-  · change _ ≤ ((∑ i ∈ univ \ S,w i : ℕ) : ℤ) at right
-    omega
-  · rw [cover] at cost
-    have hr := source_rank G own big
-    change (_ : ℤ) ≤ _ at hr
-    have bound : ((boundary g S).card - 1 : ℕ) ≤ ((boundary g S).card : ℤ) := by omega
-    omega
+  let iso : EndpointIso (expand g M) G := ⟨ei,vi,fun a => (labelled_apply ei vi _ a).symm⟩
+  exact realize_cut g M iso T (tree_independent G hT) S K big lo hi bd
 
 theorem small_centroid_cut (hg : Whole g) (hn : ∀ i,Whole (M i)) (small : Fintype.card X ≤ 3)
     (big : 3 ≤ m+1-n)

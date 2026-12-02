@@ -53,29 +53,24 @@ theorem expanded_pair_count (n : I → ℕ) (hp : ∀ i, n i+1 ≤ (terminalPath
   ext C
   simp [cyclePairs,allCycles,insert_subset_iff,singleton_subset_iff]
 
-theorem centroid_apex (H : DeletionInputs) (F : Skeleton)
-    {B W : F.Edge → Type*} [∀ i,Fintype (B i)] [∀ i, DecidableEq (W i)]
-    (N : (i : F.Edge) → B i → External (W i) × External (W i))
-    (n : F.Edge → ℕ) (hp : ∀ i,n i+1 ≤ (terminalPaths N i).card)
-    (b : ℕ) (total : b = sizeRank F.graph + ∑ i,n i) (half : ∀ i,2*n i ≤ b) :
-    apexNumber F.graph * b^2 ≤ 64000*(allCycles (expand (ends F.graph) N)).card := by
+theorem centroid_bound (n : I → ℕ) (hp : ∀ i,n i+1 ≤ (terminalPaths N i).card)
+    (a s b : ℕ) (pair : ∀ e f : I,e≠f → a ≤ (cyclePairs g e f).card)
+    (raw : a*s^2 ≤ 4000*(allCycles g).card)
+    (total : b=s+∑ i,n i) (half : ∀ i,2*n i ≤ b) :
+    a*b^2 ≤ 64000*(allCycles (expand g N)).card := by
   classical
-  let a := apexNumber F.graph
-  let s := sizeRank F.graph
   let m := ∑ i,n i
-  let p := ∑ t ∈ (univ : Finset F.Edge).powersetCard 2, ∏ i ∈ t,n i
-  let q := (allCycles (expand (ends F.graph) N)).card
+  let p := ∑ t ∈ (univ : Finset I).powersetCard 2, ∏ i ∈ t,n i
+  let q := (allCycles (expand g N)).card
   change a*b^2 ≤ 64000*q
   change b = s + m at total
-  obtain ⟨pair,_,raw⟩ := rigid_count H F
-  have lifts := count_skeleton (ends F.graph) N (fun i => card_pos.mp (by have := hp i; omega))
-  have actual : (actualCycles F.graph).card = (allCycles (ends F.graph)).card := rfl
+  have lifts := count_skeleton g N (fun i => card_pos.mp (by have := hp i; omega))
   by_cases large : b ≤ 4*s
   · have hsq : b^2 ≤ (4*s)^2 := Nat.pow_le_pow_left large 2
-    have h1 : a*s^2 ≤ 4000*q := raw.trans (Nat.mul_le_mul_left 4000 (actual ▸ lifts))
+    have h1 : a*s^2 ≤ 4000*q := raw.trans (Nat.mul_le_mul_left 4000 lifts)
     nlinarith [Nat.mul_le_mul_left a hsq]
   · have counted : a*p ≤ q := expanded_pair_count _ N n hp a pair
-    have squares := sum_pair_products (univ : Finset F.Edge) n
+    have squares := sum_pair_products (univ : Finset I) n
     change m^2 = _+2*p at squares
     have cap : 2*(∑ i,(n i)^2) ≤ b*m := by
       rw [mul_sum,show m = ∑ i,n i from rfl,mul_sum]
@@ -84,5 +79,14 @@ theorem centroid_apex (H : DeletionInputs) (F : Skeleton)
     have bound : b^2 ≤ 16*p := by
       nlinarith [Nat.mul_le_mul_right b three,Nat.mul_le_mul_right m three]
     nlinarith [Nat.mul_le_mul_left a bound]
+
+theorem centroid_apex (H : DeletionInputs) (F : Skeleton)
+    {B W : F.Edge → Type*} [∀ i,Fintype (B i)] [∀ i, DecidableEq (W i)]
+    (N : (i : F.Edge) → B i → External (W i) × External (W i))
+    (n : F.Edge → ℕ) (hp : ∀ i,n i+1 ≤ (terminalPaths N i).card)
+    (b : ℕ) (total : b = sizeRank F.graph + ∑ i,n i) (half : ∀ i,2*n i ≤ b) :
+    apexNumber F.graph * b^2 ≤ 64000*(allCycles (expand (ends F.graph) N)).card := by
+  obtain ⟨pair,_,raw⟩ := rigid_count H F
+  exact centroid_bound (ends F.graph) N n hp _ _ b pair raw total half
 
 end DistinctCycleLengths.RigidApex
