@@ -10,7 +10,7 @@ namespace DistinctCycleLengths.RigidApex
 open Finset TwoTrees
 open scoped Classical
 
-private theorem sum_pair_products {I : Type*} [DecidableEq I] (s : Finset I) (n : I → ℕ) :
+theorem sum_pair_products {I : Type*} [DecidableEq I] (s : Finset I) (n : I → ℕ) :
     (∑ i ∈ s,n i)^2 = (∑ i ∈ s,(n i)^2) + 2*∑ t ∈ s.powersetCard 2,∏ i ∈ t,n i := by
   induction s using Finset.induction_on with
   | empty => simp

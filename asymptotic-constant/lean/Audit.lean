@@ -139,3 +139,13 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.corollary_6_2_of_rigid_and_structure
 #print axioms DistinctCycleLengths.Structure.first_threshold
 #print axioms DistinctCycleLengths.Structure.second_threshold
+#print axioms DistinctCycleLengths.NetworkBudget.rooted_path_budget
+#print axioms DistinctCycleLengths.NetworkBudget.Realization.graft
+#print axioms DistinctCycleLengths.Structure.large_centroid_tree
+#print axioms DistinctCycleLengths.Structure.parallel_path_budget
+#print axioms DistinctCycleLengths.Structure.bounded_center_linear
+#print axioms DistinctCycleLengths.Structure.ParallelClass.balancedPresentation
+#print axioms DistinctCycleLengths.Structure.assemble_opening
+#print axioms DistinctCycleLengths.Structure.finite_openings_of_graph
+#print axioms DistinctCycleLengths.Structure.structure_of_graph_openings
+#print axioms DistinctCycleLengths.RigidApex.LinkModel.last_edge_avoiding
