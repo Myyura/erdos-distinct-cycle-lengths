@@ -8,11 +8,11 @@ noncomputable section
 namespace DistinctCycleLengths.RigidApex
 open scoped Classical
 
-theorem rigid_count (H : DeletionInputs) (F : Skeleton) :
+theorem rigid_count_from_pairs (H : ApexInputs) (F : Skeleton) :
     (∀ e f : F.Edge, e ≠ f → apexNumber F.graph ≤ (cyclePairs (ends F.graph) e f).card) ∧
     (∀ e : F.Edge, apexNumber F.graph * sizeRank F.graph ≤ 4000*(markedCycles F.graph e).card) ∧
     apexNumber F.graph * (sizeRank F.graph)^2 ≤ 4000*(actualCycles F.graph).card := by
-  refine ⟨fun _ _ => all_pairs_lower F.graph F.rigid (H.disjoint F),?_⟩
+  refine ⟨H.pairs F,?_⟩
   let a := apexNumber F.graph
   let d := maxDegree F.graph
   let s := sizeRank F.graph
@@ -22,7 +22,7 @@ theorem rigid_count (H : DeletionInputs) (F : Skeleton) :
   have deg : 3 ≤ d := dm
   have whole : a*d^2 ≤ 4*q := total_degree F.graph F.rigid
   have each (e : F.Edge) : a*d ≤ 4*(markedCycles F.graph e).card :=
-    marked_degree F.graph F.rigid (H.disjoint F) e
+    marked_degree_from_pairs F.graph F.rigid (H.pairs F) e
   by_cases small : a < 48
   · have cmp : s ≤ 17*d := by omega
     constructor
@@ -46,11 +46,11 @@ theorem rigid_count (H : DeletionInputs) (F : Skeleton) :
     have cube : a^3 ≤ 1728*(k*(k*r)) := by
       have x := Nat.mul_le_mul kbig sq
       nlinarith only [x]
-    have both := total_run H rbig k k F runs
+    have both := total_run_from_pairs H rbig k k F runs
     change k*(k*r) ≤ q at both
     constructor
     · intro e
-      have marked := marked_run H rbig k F e (by change _ ≤ a; omega)
+      have marked := marked_run_from_pairs H rbig k F e (by change _ ≤ a; omega)
       have de := each e
       have sprod := Nat.mul_le_mul_left a (show s ≤ a+d by omega)
       change a*s ≤ _
@@ -64,5 +64,11 @@ theorem rigid_count (H : DeletionInputs) (F : Skeleton) :
       have sprod := Nat.mul_le_mul_left a (s2.trans h)
       change a*s^2 ≤ 4000*q
       nlinarith only [sprod,cube,both,whole]
+
+theorem rigid_count (H : DeletionInputs) (F : Skeleton) :
+    (∀ e f : F.Edge, e ≠ f → apexNumber F.graph ≤ (cyclePairs (ends F.graph) e f).card) ∧
+    (∀ e : F.Edge, apexNumber F.graph * sizeRank F.graph ≤ 4000*(markedCycles F.graph e).card) ∧
+    apexNumber F.graph * (sizeRank F.graph)^2 ≤ 4000*(actualCycles F.graph).card :=
+  rigid_count_from_pairs H.apexInputs F
 
 end DistinctCycleLengths.RigidApex

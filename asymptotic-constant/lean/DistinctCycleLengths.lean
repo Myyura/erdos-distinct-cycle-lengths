@@ -5,9 +5,9 @@ public import DistinctCycleLengths.ClassSelection
 public import DistinctCycleLengths.GraphConsequences
 public import DistinctCycleLengths.Mesh
 public import DistinctCycleLengths.MetricTransfer
-public import DistinctCycleLengths.RigidSeparatedPair
+public import DistinctCycleLengths.OpeningFramePush
+public import DistinctCycleLengths.OpeningRootOutput
+public import DistinctCycleLengths.OpeningWholeBlock
+public import DistinctCycleLengths.PaperMeshTheorem
 public import DistinctCycleLengths.ShortCycleBudget
 public import DistinctCycleLengths.StructureBalanced
-public import DistinctCycleLengths.StructureFirstPruning
-public import DistinctCycleLengths.StructureNetworkOpening
-public import DistinctCycleLengths.StructureStationRetention

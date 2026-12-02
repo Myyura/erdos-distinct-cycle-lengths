@@ -38,6 +38,17 @@ structure DeletionInputs : Prop where
   removable : ∀ (F : Skeleton) (mark : F.Edge), 7 ≤ apexNumber F.graph →
     Nonempty (Reduction F mark)
 
+/-- The deletion runs only require the smaller simultaneous-cycle count.
+The stronger estimate for disjoint edges is used separately in the rooted budget. -/
+structure ApexInputs : Prop where
+  pairs : ∀ (F : Skeleton) (e f : F.Edge), e≠f →
+    apexNumber F.graph ≤ (cyclePairs (ends F.graph) e f).card
+  removable : ∀ (F : Skeleton) (mark : F.Edge), 7≤apexNumber F.graph →
+    Nonempty (Reduction F mark)
+
+theorem DeletionInputs.apexInputs (H : DeletionInputs) : ApexInputs :=
+  ⟨fun F _ _ => all_pairs_lower F.graph F.rigid (H.disjoint F),H.removable⟩
+
 private theorem sum_injections {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
     (f : A → C) (g : B → C) (hf : Function.Injective f) (hg : Function.Injective g)
     (dis : ∀ a b, f a ≠ g b) : Fintype.card A + Fintype.card B ≤ Fintype.card C := by
@@ -101,7 +112,7 @@ private theorem has_edge (F : Skeleton) : Nonempty F.Edge := by
   obtain ⟨y⟩ := Fintype.card_pos_iff.mp pos
   exact ⟨⟨s(x,y.val),y.property⟩⟩
 
-theorem marked_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (k : ℕ) (F : Skeleton)
+theorem marked_run_from_pairs (H : ApexInputs) {r : ℕ} (hr : 7≤r) (k : ℕ) (F : Skeleton)
     (mark : F.Edge) (size : r+3*k ≤ apexNumber F.graph) :
     k*r ≤ (markedCycles F.graph mark).card := by
   induction k generalizing F with
@@ -109,12 +120,17 @@ theorem marked_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (k : ℕ) (F : Sk
   | succ k ih =>
     obtain ⟨D⟩ := H.removable F mark (by omega)
     have sub := ih D.next D.newMark (by have := D.apex_drop; omega)
-    have both := all_pairs_lower F.graph F.rigid (H.disjoint F) D.different.symm
+    have both := H.pairs F _ _ D.different.symm
     have add := D.marked_partition
     rw [Nat.succ_mul]
     omega
 
-theorem total_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (l k : ℕ) (F : Skeleton)
+theorem marked_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (k : ℕ) (F : Skeleton)
+    (mark : F.Edge) (size : r+3*k ≤ apexNumber F.graph) :
+    k*r ≤ (markedCycles F.graph mark).card :=
+  marked_run_from_pairs H.apexInputs hr k F mark size
+
+theorem total_run_from_pairs (H : ApexInputs) {r : ℕ} (hr : 7≤r) (l k : ℕ) (F : Skeleton)
     (size : r+3*l+3*k ≤ apexNumber F.graph) : k*(l*r) ≤ (actualCycles F.graph).card := by
   induction k generalizing F with
   | zero => simp
@@ -122,9 +138,13 @@ theorem total_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (l k : ℕ) (F : S
     obtain ⟨mark⟩ := has_edge F
     obtain ⟨D⟩ := H.removable F mark (by omega)
     have sub := ih D.next (by have := D.apex_drop; omega)
-    have first := marked_run H hr l F D.remove (by omega)
+    have first := marked_run_from_pairs H hr l F D.remove (by omega)
     have add := D.total_partition
     rw [Nat.succ_mul]
     omega
+
+theorem total_run (H : DeletionInputs) {r : ℕ} (hr : 7≤r) (l k : ℕ) (F : Skeleton)
+    (size : r+3*l+3*k ≤ apexNumber F.graph) : k*(l*r) ≤ (actualCycles F.graph).card :=
+  total_run_from_pairs H.apexInputs hr l k F size
 
 end DistinctCycleLengths.RigidApex

@@ -58,13 +58,13 @@ theorem max_degree_data (h : VertexConnectivity G 3) :
   rw [hv]
   exact ⟨d,by exact_mod_cast r,⟨_,rfl⟩⟩
 
-theorem all_pairs_lower (h : VertexConnectivity G 3)
-    (code : ∀ e f : G.edgeSet, disjointEdges G e f → sizeRank G-1 ≤ (cyclePairs (ends G) e f).card)
+theorem apex_pairs_lower (h : VertexConnectivity G 3)
+    (code : ∀ e f : G.edgeSet, disjointEdges G e f → apexNumber G ≤ (cyclePairs (ends G) e f).card)
     {e f : G.edgeSet} (hn : e≠f) :
     apexNumber G ≤ (cyclePairs (ends G) e f).card := by
   obtain ⟨d,m,_⟩ := max_degree_data G h
   by_cases di : disjointEdges G e f
-  · have hb := code e f di; unfold apexNumber; omega
+  · exact code e f di
   · unfold disjointEdges at di
     push Not at di
     obtain ⟨v,ve,vf⟩ := di
@@ -75,6 +75,16 @@ theorem all_pairs_lower (h : VertexConnectivity G 3)
     rw [rank_eq_cast G h] at eq
     unfold apexNumber
     omega
+
+theorem all_pairs_lower (h : VertexConnectivity G 3)
+    (code : ∀ e f : G.edgeSet, disjointEdges G e f → sizeRank G-1 ≤ (cyclePairs (ends G) e f).card)
+    {e f : G.edgeSet} (hn : e≠f) :
+    apexNumber G ≤ (cyclePairs (ends G) e f).card :=
+  apex_pairs_lower G h (fun a b hab => by
+    have := code a b hab
+    have := (max_degree_data G h).1
+    unfold apexNumber
+    omega) hn
 
 theorem spoke_use (v : V) {T : Finset G.edgeSet} (hT : T ∈ actualCycles G) :
     (univ.filter (fun i : G.neighborSet v => originalEdge G v (.inr i) ∈ T)).card ≤ 2 := by

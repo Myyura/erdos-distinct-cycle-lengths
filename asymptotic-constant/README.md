@@ -6,7 +6,7 @@ Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bo
 
 ## Verify the five-graph packing
 
-Lean proves the limit formula, the strict upper bound at every positive order, and both numerical bounds on the graph supremum. The proof of the full paper is in progress. [Lean build instructions and theorem index](lean/)
+Lean proves the limit formula, the strict upper bound at every positive order, the inverse-linear finite LP error, and both numerical bounds on the graph supremum. The proof of the full paper is in progress. [Lean build instructions and theorem index](lean/)
 
 From this directory, run the verifier with Python 3.10 or later. It uses the standard library.
 

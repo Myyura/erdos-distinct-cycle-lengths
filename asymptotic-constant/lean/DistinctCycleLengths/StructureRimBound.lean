@@ -15,7 +15,7 @@ variable (N : (i : ApexLabels F.graph v) → B i → External (W i) × External 
 variable (iso : EndpointIso (expand (rim F v) N) G)
 
 include iso in
-theorem light_rim_cut (H : DeletionInputs) (max : F.graph.degree v=RigidApex.maxDegree F.graph)
+theorem light_rim_cut_from_pairs (H : ApexInputs) (max : F.graph.degree v=RigidApex.maxDegree F.graph)
     (big : 3≤m+1-n) (hN : ∀ i,Whole (N i)) (nl : ∀ i e,(N i e).1 ≠ (N i e).2)
     (bic : ∀ i,BiconnectedOn (markedClosure (N i) (.inl false) (.inl true)) univ univ)
     (half : ∀ i,2*labelledRank (N i) ≤ labelledRank G-1) :
@@ -38,7 +38,7 @@ theorem light_rim_cut (H : DeletionInputs) (max : F.graph.degree v=RigidApex.max
     rw [rank_expansion,rim_rank,labelled_source_rank big] at h
     simp_rw [←rankN] at h
     exact_mod_cast h.symm
-  obtain ⟨pairs,raw⟩ := rim_counts F v H
+  obtain ⟨pairs,raw⟩ := rim_counts_from_pairs F v H
   have count := centroid_bound (rim F v) N r paths _ _ b pairs raw total (fun i => by have := half' i; omega)
   have orig := output_cycle_count iso
   have vb := degree_lower F.graph F.rigid v
@@ -50,5 +50,16 @@ theorem light_rim_cut (H : DeletionInputs) (max : F.graph.degree v=RigidApex.max
   rw [iso.labelled_eq,rim_apex F v max] at cuts
   obtain ⟨P,R,d,e,l,rr,loss⟩ := cuts
   exact ⟨P,R,d,e,l,rr,loss,count.trans (Nat.mul_le_mul_left 64000 orig)⟩
+
+include iso in
+theorem light_rim_cut (H : DeletionInputs) (max : F.graph.degree v=RigidApex.maxDegree F.graph)
+    (big : 3≤m+1-n) (hN : ∀ i,Whole (N i)) (nl : ∀ i e,(N i e).1 ≠ (N i e).2)
+    (bic : ∀ i,BiconnectedOn (markedClosure (N i) (.inl false) (.inl true)) univ univ)
+    (half : ∀ i,2*labelledRank (N i) ≤ labelledRank G-1) :
+    ∃ P R : Part G, Disjoint P.edges R.edges ∧ P.edges ∪ R.edges=univ ∧
+      3*P.rank ≤ 2*(m+1-n : ℕ) ∧ 3*R.rank ≤ 2*(m+1-n : ℕ) ∧
+      (m+1-n : ℕ)-(4*(apexNumber F.graph : ℤ)+2) ≤ P.rank+R.rank ∧
+      apexNumber F.graph*(m+1-n)^2 ≤ 64000*(cycles G).card :=
+  light_rim_cut_from_pairs F v N iso H.apexInputs max big hN nl bic half
 
 end DistinctCycleLengths.Structure

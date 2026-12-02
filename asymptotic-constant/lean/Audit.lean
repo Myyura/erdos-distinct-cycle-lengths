@@ -163,3 +163,15 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.Structure.first_centroid_pruning
 #print axioms DistinctCycleLengths.Structure.EmbeddedTree.retain
 #print axioms DistinctCycleLengths.Structure.Retained.charge
+#print axioms DistinctCycleLengths.RigidApex.lovasz_three_edges_general
+#print axioms DistinctCycleLengths.RigidApex.independent_apex_pairs
+#print axioms DistinctCycleLengths.lemma_4_1
+#print axioms DistinctCycleLengths.lemma_4_3
+#print axioms DistinctCycleLengths.theorem_1_3
+#print axioms DistinctCycleLengths.lemma_4_7
+#print axioms DistinctCycleLengths.lemma_4_8
+#print axioms DistinctCycleLengths.lemma_4_9
+#print axioms DistinctCycleLengths.lemma_4_9_subsequence
+#print axioms DistinctCycleLengths.Structure.structure_of_network_openings
+#print axioms DistinctCycleLengths.Structure.NetworkRoster.network_openings_of_nodes
+#print axioms DistinctCycleLengths.Structure.NetworkRecursion.Pieces.result_rank

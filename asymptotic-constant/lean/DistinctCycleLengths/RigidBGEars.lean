@@ -68,7 +68,7 @@ theorem long_chord_unused {x y : M.Node} {i : M.links} (hx : M.inLink (M.label i
     have h := align.1 (Or.inr (M.vertex.injective f ▸ hx))
     exact (align.2 h).1 (M.vertex.injective g ▸ hy)
 
-theorem ear_of_long (i : M.links) (long : 0<M.inner i) : Nonempty M.Ear := by
+theorem ear_from_link (i : M.links) (long : 0<M.inner i) : ∃ E : M.Ear,M.inLink (M.label i) E.src := by
   obtain ⟨a,b,ha,hb,w,path,outer⟩ := M.long_ear i long
   have good := M.long_compatible ha hb
   have free (x) (hx : x∈w.support) (used : x∈M.drawing.old) : x=M.vertex a ∨ x=M.vertex b := by
@@ -76,6 +76,9 @@ theorem ear_of_long (i : M.links) (long : 0<M.inner i) : Nonempty M.Ear := by
     exact (outer t hx).imp (congrArg M.vertex) (congrArg M.vertex)
   obtain ⟨A⟩ := Arc.of_walk w path (M.vertex.injective.ne good.1) free M.drawing.endpoints_used
     (fun _ => M.long_chord_unused ha hb)
-  exact ⟨⟨a,b,good,A⟩⟩
+  exact ⟨⟨a,b,good,A⟩,ha⟩
+
+theorem ear_of_long (i : M.links) (long : 0<M.inner i) : Nonempty M.Ear :=
+  ⟨(M.ear_from_link i long).choose⟩
 
 end DistinctCycleLengths.RigidApex.LinkModel

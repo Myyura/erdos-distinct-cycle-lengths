@@ -10,8 +10,8 @@ open Finset SimpleGraph
 open scoped Classical
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-theorem marked_degree (h : VertexConnectivity G 3)
-    (code : ∀ e f : G.edgeSet, disjointEdges G e f → sizeRank G-1 ≤ (cyclePairs (ends G) e f).card)
+theorem marked_degree_from_pairs (h : VertexConnectivity G 3)
+    (code : ∀ e f : G.edgeSet, e≠f → apexNumber G ≤ (cyclePairs (ends G) e f).card)
     (e : G.edgeSet) : apexNumber G*maxDegree G ≤ 4*(markedCycles G e).card := by
   classical
   obtain ⟨d,_,v,hv⟩ := max_degree_data G h
@@ -40,7 +40,7 @@ theorem marked_degree (h : VertexConnectivity G 3)
     simpa [o] using spoke_use G v hz
   have l : S.card*apexNumber G ≤ ∑ i ∈ S,(cyclePairs (ends G) e (o i)).card := by
     simpa [nsmul_eq_mul] using sum_le_sum (s := S) (f := fun _ => apexNumber G)
-      (fun i hi => all_pairs_lower G h code (mem_filter.mp hi).2.symm)
+      (fun i hi => code _ _ (mem_filter.mp hi).2.symm)
   simp_rw [count] at l
   rw [sum_comm] at l
   have top := l.trans (sum_le_sum (s := T) per)
@@ -48,6 +48,11 @@ theorem marked_degree (h : VertexConnectivity G 3)
   have m := Nat.mul_le_mul_left (apexNumber G) enough
   change _ ≤ 4*T.card
   nlinarith only [top,m]
+
+theorem marked_degree (h : VertexConnectivity G 3)
+    (code : ∀ e f : G.edgeSet, disjointEdges G e f → sizeRank G-1 ≤ (cyclePairs (ends G) e f).card)
+    (e : G.edgeSet) : apexNumber G*maxDegree G ≤ 4*(markedCycles G e).card :=
+  marked_degree_from_pairs G h (fun _ _ => all_pairs_lower G h code) e
 
 theorem total_degree (h : VertexConnectivity G 3) :
     apexNumber G*(maxDegree G)^2 ≤ 4*(actualCycles G).card := by

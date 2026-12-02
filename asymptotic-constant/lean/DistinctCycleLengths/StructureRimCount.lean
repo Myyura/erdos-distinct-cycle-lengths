@@ -34,7 +34,7 @@ theorem cycle_count_map {E F V X : Type*} [Fintype E] [Fintype F] [DecidableEq V
 variable (F : Skeleton) (v : Fin F.n)
 abbrev rim := skeleton (Deleted F.graph v) (apexSite F.graph v)
 
-theorem rim_counts (H : DeletionInputs) :
+theorem rim_counts_from_pairs (H : ApexInputs) :
     (∀ e f : ApexLabels F.graph v,e≠f → apexNumber F.graph ≤ (cyclePairs (rim F v) e f).card) ∧
     apexNumber F.graph*(sizeRank F.graph)^2 ≤ 4000*(allCycles (rim F v)).card := by
   classical
@@ -50,11 +50,16 @@ theorem rim_counts (H : DeletionInputs) :
     apply Sym2.mk_eq_mk_iff.mp
     simpa [rim,onEnds,j,z] using eq
   obtain ⟨all,both⟩ := cycle_count_map _ _ i.symm.toEmbedding j.symm.toEmbedding compatible
-  obtain ⟨pairs,_,qty⟩ := rigid_count H F
+  obtain ⟨pairs,_,qty⟩ := rigid_count_from_pairs H F
   refine ⟨?_,qty.trans (Nat.mul_le_mul_left 4000 all)⟩
   intro e f ne
   have bound := (pairs (i e) (i f) (i.injective.ne ne)).trans (both (i e) (i f))
   simpa using bound
+
+theorem rim_counts (H : DeletionInputs) :
+    (∀ e f : ApexLabels F.graph v,e≠f → apexNumber F.graph ≤ (cyclePairs (rim F v) e f).card) ∧
+    apexNumber F.graph*(sizeRank F.graph)^2 ≤ 4000*(allCycles (rim F v)).card :=
+  rim_counts_from_pairs F v H.apexInputs
 
 theorem rim_rank : labelledRank (rim F v) = (sizeRank F.graph : ℤ) := by
   have es := Fintype.card_congr (Equiv.ofBijective _ (labels_bijective F.graph v))

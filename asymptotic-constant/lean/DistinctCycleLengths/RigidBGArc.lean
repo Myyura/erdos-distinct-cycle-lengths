@@ -24,10 +24,10 @@ structure Arc (H : SimpleGraph X) (old : Set X) (used : Set (Sym2 X)) (a b : X) 
 namespace Arc
 variable {old : Set X} {used : Set (Sym2 X)} {a b : X}
 
-theorem of_walk (w : H.Walk a b) (path : w.IsPath) (ne : a≠b)
+theorem of_walk_inside (w : H.Walk a b) (path : w.IsPath) (ne : a≠b)
     (outer : ∀ x∈w.support,x∈old → x=a ∨ x=b)
     (closed : ∀ e∈used,∀ x∈e,x∈old) (short : w.length=1 → s(a,b)∉used) :
-    Nonempty (Arc H old used a b) := by
+    ∃ A : Arc H old used a b,∀ k,A.vertex k∈w.support := by
   have npos : w.length≠0 := by
     intro z;apply ne
     exact w.getVert_zero.symm.trans (z ▸ w.getVert_length)
@@ -40,7 +40,7 @@ theorem of_walk (w : H.Walk a b) (path : w.IsPath) (ne : a≠b)
     rcases outer _ (w.getVert_mem_support _) hit with f|f
     · exact Or.inl (p.injective (f.trans start.symm))
     · exact Or.inr (p.injective (f.trans finish.symm))
-  refine ⟨⟨d,p,start,finish,fun j => w.adj_getVert_succ (by change j.val<w.length;omega),?_,?_⟩⟩
+  refine ⟨⟨d,p,start,finish,fun j => w.adj_getVert_succ (by change j.val<w.length;omega),?_,?_⟩,fun k => w.getVert_mem_support k.val⟩
   · intro j old
     rcases decideEnd j.succ.castSucc old with f|f
     · have n := congrArg Fin.val f
@@ -58,6 +58,12 @@ theorem of_walk (w : H.Walk a b) (path : w.IsPath) (ne : a≠b)
     change j.val+1=d+1 at m
     rw [z,l,start,finish] at usedStep
     exact short (by omega) usedStep
+
+theorem of_walk (w : H.Walk a b) (path : w.IsPath) (ne : a≠b)
+    (outer : ∀ x∈w.support,x∈old → x=a ∨ x=b)
+    (closed : ∀ e∈used,∀ x∈e,x∈old) (short : w.length=1 → s(a,b)∉used) :
+    Nonempty (Arc H old used a b) :=
+  ⟨(of_walk_inside w path ne outer closed short).choose⟩
 
 variable (A : Arc H old used a b)
 

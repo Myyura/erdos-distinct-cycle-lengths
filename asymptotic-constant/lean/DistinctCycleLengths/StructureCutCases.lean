@@ -59,13 +59,18 @@ def LightOutput : Prop :=
     (∀ i,BiconnectedOn (markedClosure (N i) (.inl false) (.inl true)) univ univ) →
     (∀ i,2*labelledRank (N i) ≤ labelledRank G-1) → CutWithEstimate G
 
-theorem rim_light_output (F : Skeleton) (v : Fin F.n) (H : DeletionInputs)
+theorem rim_light_output_from_pairs (F : Skeleton) (v : Fin F.n) (H : ApexInputs)
     (max : F.graph.degree v=RigidApex.maxDegree F.graph) (big : 3≤m+1-n) :
     LightOutput (G := G) (rim F v) := by
   intro B W fB fW N iso hc hl hb light
   obtain ⟨P,R,d,c,l,r,loss,count⟩ :=
-    light_rim_cut F v N iso H max big hc hl hb light
+    light_rim_cut_from_pairs F v N iso H max big hc hl hb light
   exact dense_case _ big count ⟨P,R,d,c,l,r,loss⟩
+
+theorem rim_light_output (F : Skeleton) (v : Fin F.n) (H : DeletionInputs)
+    (max : F.graph.degree v=RigidApex.maxDegree F.graph) (big : 3≤m+1-n) :
+    LightOutput (G := G) (rim F v) :=
+  rim_light_output_from_pairs F v H.apexInputs max big
 
 variable (C : CentroidView G) (D : Bundling C.graph k)
 
