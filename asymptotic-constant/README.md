@@ -2,6 +2,8 @@
 
 Zhe Zhang, Zekun Wang and Renwen Tian. These authors contributed equally to this work.
 
+The authors submitted version 1 of this preprint to arXiv on 29 November 2026 in Combinatorics (math.CO). [arXiv:2611.39523](https://arxiv.org/abs/2611.39523)
+
 Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bounds on the asymptotic coefficient $C$, and Appendix A gives the full five-graph packing for the lower bound. [Read the paper (PDF)](paper.pdf) · [LaTeX source](source/main.tex)
 
 ## Lean formalization

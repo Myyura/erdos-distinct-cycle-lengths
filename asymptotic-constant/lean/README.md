@@ -1,6 +1,6 @@
 # Lean proofs for the asymptotic-constant paper
 
-Lean 4 verifies all 23 numbered theorems, lemmas and corollaries in *The asymptotic constant in Erdős’s problem on distinct cycle lengths*. The four main results use the same extremal function and graph supremum. [Manuscript](../paper.pdf) · [Main theorems in Lean](DistinctCycleLengths/PaperRateTheorem.lean)
+Lean 4 verifies all 23 numbered theorems, lemmas and corollaries in version 1 of *The asymptotic constant in Erdős’s problem on distinct cycle lengths*. The four main results use the same extremal function and graph supremum. [arXiv:2611.39523v1](https://arxiv.org/abs/2611.39523v1) · [Manuscript (PDF)](../paper.pdf) · [Main theorems in Lean](DistinctCycleLengths/PaperRateTheorem.lean)
 
 For a finite connected simple graph $H$ with at least one edge and pairwise distinct cycle lengths, write $r(H)=|E(H)|-|V(H)|+1$. Set $C=\sup_H r(H)/\sqrt{|E(H)|}$ and $d(n)=n+C\sqrt n-f_s(n)$. The proof gives
 
@@ -10,7 +10,7 @@ $$
 \qquad d(n)=o\!\left(\frac{\sqrt n}{\sqrt{\log n\,\log\log n}}\right).
 $$
 
-It also gives $C^2-D_k=\Theta(1/k)$ for the finite rational programs and $\sqrt{2.45}<C\le\sqrt{\mathcal I}<1.6501$. The lower bound uses the 18 rows of the submitted five-graph certificate. [Finite programs](DistinctCycleLengths/PaperMeshTheorem.lean) · [Numerical bounds](DistinctCycleLengths/NumericalTheorem.lean) · [Certificate](../certificates/)
+It also gives $C^2-D_k=\Theta(1/k)$ for the finite rational programs and $\sqrt{2.45}<C\le\sqrt{\mathcal I}<1.6501$. The lower bound uses the 18 rows of the five-graph certificate accompanying the preprint. [Finite programs](DistinctCycleLengths/PaperMeshTheorem.lean) · [Numerical bounds](DistinctCycleLengths/NumericalTheorem.lean) · [Certificate](../certificates/)
 
 ## Reproduce the verification
 
@@ -25,7 +25,7 @@ The first command obtains the pinned mathlib dependencies. The replay checks the
 
 ## Theorem index
 
-The declaration names below are in the namespace `DistinctCycleLengths`. Import `DistinctCycleLengths` to use them. Each row corresponds to the numbering in the submitted manuscript.
+The declaration names below are in the namespace `DistinctCycleLengths`. Import `DistinctCycleLengths` to use them. Each row corresponds to the numbering in arXiv v1.
 
 | Paper | Lean declaration and content |
 | --- | --- |

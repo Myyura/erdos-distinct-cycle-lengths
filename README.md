@@ -4,7 +4,7 @@ How many edges can a simple graph on $n$ vertices have if no two cycles have the
 
 ## [The asymptotic constant in Erdős’s problem on distinct cycle lengths](asymptotic-constant/)
 
-Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the surplus $f_s(n)-n$ in terms of finite graphs. [Paper (PDF)](asymptotic-constant/paper.pdf) · [LaTeX source](asymptotic-constant/source/main.tex) · [Five-graph certificate](asymptotic-constant/certificates/)
+Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the surplus $f_s(n)-n$ in terms of finite graphs. The preprint is available on arXiv. [arXiv:2611.39523](https://arxiv.org/abs/2611.39523) · [Paper (PDF)](asymptotic-constant/paper.pdf) · [LaTeX source](asymptotic-constant/source/main.tex) · [Five-graph certificate](asymptotic-constant/certificates/)
 
 1. The ratio $(f_s(n)-n)/\sqrt n$ converges to $C$. This constant is the supremum of $r/\sqrt m$ over connected simple graphs with distinct cycle lengths and at least one edge, where $r$ is the cycle rank and $m$ the number of edges.
 2. The shortfall $n+C\sqrt n-f_s(n)$ is positive for every $n\ge1$ and is $o\bigl(\sqrt{n/(\log n\,\log\log n)}\bigr)$ as $n$ tends to infinity through all integers.
@@ -13,7 +13,7 @@ Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the s
 
 The additive question remains open. Is there an absolute constant $K$ such that $f_s(n)\ge n+C\sqrt n-K$ for every sufficiently large $n$?
 
-Lean verifies all 23 numbered results of the submitted paper, including the prescribed-order error and the five-graph numerical bound. [Lean theorem index and replay instructions](asymptotic-constant/lean/)
+Lean verifies all 23 numbered results of arXiv v1, including the prescribed-order error and the five-graph numerical bound. [Lean theorem index and replay instructions](asymptotic-constant/lean/)
 
 To verify the five-graph certificate from the repository root, run the following with Python 3.10 or later.
 
