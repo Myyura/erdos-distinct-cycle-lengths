@@ -115,13 +115,15 @@ theorem openPath_of_closed_cycle {s : Finset (Fin m)} (hne : u ≠ v)
     exact cycle.1.2 c hwhole e.succ (by simpa [closePath] using he)
       f.succ (by simpa [closePath] using hf)
 
-theorem cyclic_block_path_count (hg : isCyclicBlock G = true) (hne : u ≠ v) :
+/-- The original network need only be connected. Adjoining its terminal
+edge must produce a cyclic block. -/
+theorem augmented_block_path_count (hb : isCyclicBlock (addClosingEdge G u v) = true)
+    (conn : VertexConnected G (fun _ => True) (fun _ => True)) (hne : u ≠ v) :
     (m+1-n)+1 ≤ (pathSets G u v).card := by
   let H := addClosingEdge G u v
-  have hb : isCyclicBlock H = true := addClosingEdge_block G u v hg hne
   have incident : ∃ f : Fin m, (G f).1 = u ∨ (G f).2 = u := by
     by_contra! avoid
-    have bad := (block_connected hg).2 (fun z => decide (z=u))
+    have bad := conn.2 (fun z => decide (z=u))
       (fun f _ _ _ => by simp [(avoid f).1,(avoid f).2]) u trivial v trivial
     simp [Ne.symm hne] at bad
   obtain ⟨f,hf⟩ := incident
@@ -149,6 +151,10 @@ theorem cyclic_block_path_count (hg : isCyclicBlock G = true) (hne : u ≠ v) :
   have pos : 0 < A.card := card_pos.mpr nonempty
   change m+1+1-n ≤ A.card at bound
   omega
+
+theorem cyclic_block_path_count (hg : isCyclicBlock G = true) (hne : u ≠ v) :
+    (m+1-n)+1 ≤ (pathSets G u v).card :=
+  augmented_block_path_count G u v (addClosingEdge_block G u v hg hne) (block_connected hg) hne
 
 end
 end DistinctCycleLengths.Mesh.EarCount
