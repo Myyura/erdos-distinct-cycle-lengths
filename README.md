@@ -13,6 +13,8 @@ Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the s
 
 The additive question remains open. Is there an absolute constant $K$ such that $f_s(n)\ge n+C\sqrt n-K$ for every sufficiently large $n$?
 
+The Lean project checks the spanning-tree upper bound on $C$ and the finite five-graph packing certificate. The theorem index records the status of each of the paper's 23 numbered results. [Lean proofs and coverage](asymptotic-constant/lean/)
+
 To verify the five-graph certificate from the repository root, run the following with Python 3.10 or later.
 
 ```sh

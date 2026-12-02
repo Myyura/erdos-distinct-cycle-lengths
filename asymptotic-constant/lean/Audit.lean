@@ -1,0 +1,41 @@
+module
+
+import DistinctCycleLengths
+
+/-! Public declarations linked from the paper coverage table. -/
+#print axioms DistinctCycleLengths.extremal_connected
+#print axioms DistinctCycleLengths.rank_le_twice_sqrt_sub_one
+#print axioms DistinctCycleLengths.coefficient_pos
+#print axioms DistinctCycleLengths.eventually_surplus_lt
+#print axioms DistinctCycleLengths.limit_of_propagation
+#print axioms DistinctCycleLengths.sum_slotKernel
+#print axioms DistinctCycleLengths.even_slotKernel
+#print axioms DistinctCycleLengths.choose_packing_class
+#print axioms DistinctCycleLengths.eventual_lower_of_packed
+#print axioms DistinctCycleLengths.strict_of_augmented_bound
+#print axioms DistinctCycleLengths.rank_threshold
+#print axioms DistinctCycleLengths.bounded_edge_error_iff_linear_minimum_error
+#print axioms DistinctCycleLengths.Mesh.meshValue_attained
+#print axioms DistinctCycleLengths.Mesh.exists_grid_approximation
+#print axioms DistinctCycleLengths.Mesh.erlang_slack
+#print axioms DistinctCycleLengths.Mesh.loop_profit_endpoints
+#print axioms DistinctCycleLengths.Mesh.fourfold_refinement_of_rows
+#print axioms DistinctCycleLengths.Mesh.Subdivision.cycleEquiv
+#print axioms DistinctCycleLengths.Certificate.cycle_spectra
+#print axioms DistinctCycleLengths.Certificate.triangle_edge_sets
+#print axioms DistinctCycleLengths.Certificate.dipole_edge_sets
+#print axioms DistinctCycleLengths.Certificate.tetrahedron_edge_sets
+#print axioms DistinctCycleLengths.Certificate.cube_edge_sets
+#print axioms DistinctCycleLengths.Certificate.petersen_edge_sets
+#print axioms DistinctCycleLengths.Certificate.enumerated_capacity
+#print axioms DistinctCycleLengths.Certificate.certificate_profit
+#print axioms DistinctCycleLengths.Certificate.packing_efficiency
+#print axioms DistinctCycleLengths.SpanningTree.witnessCount_eq
+#print axioms DistinctCycleLengths.SpanningTree.sum_fundamentalCount
+#print axioms DistinctCycleLengths.TreeBound.weightedTreeCost
+#print axioms DistinctCycleLengths.TreeBound.treePrice_integrable_and_integral
+#print axioms DistinctCycleLengths.TreeBound.treeIntegralConstant_lt
+#print axioms DistinctCycleLengths.SpanningTree.sharpCoefficient_le_of_transfer
+#print axioms DistinctCycleLengths.SpanningTree.determinantPencil
+#print axioms DistinctCycleLengths.SpanningTree.compressedCoefficients
+#print axioms DistinctCycleLengths.SpanningTree.sharpCoefficient_tree_upper

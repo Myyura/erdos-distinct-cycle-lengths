@@ -6,6 +6,8 @@ Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bo
 
 ## Verify the five-graph packing
 
+Lean also verifies the upper bound on the graph supremum and the capacity and profit of the five-graph certificate. The proof of the full paper is in progress. [Lean build instructions and theorem index](lean/)
+
 From this directory, run the verifier with Python 3.10 or later. It uses the standard library.
 
 ```sh
