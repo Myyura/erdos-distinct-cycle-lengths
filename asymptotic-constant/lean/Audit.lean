@@ -235,3 +235,10 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.clear_long_at_scale
 #print axioms DistinctCycleLengths.V2.theorem_5_5
 #print axioms DistinctCycleLengths.V2.corollary_5_7
+#print axioms DistinctCycleLengths.V2.vertex_release
+#print axioms DistinctCycleLengths.V2.proposition_8_2
+#print axioms DistinctCycleLengths.V2.TwoState.tilted_mean
+#print axioms DistinctCycleLengths.V2.TwoState.tilted_star
+#print axioms DistinctCycleLengths.V2.TwoState.exponential_envelope
+#print axioms DistinctCycleLengths.V2.TwoState.kernel_line
+#print axioms DistinctCycleLengths.V2.TwoState.generator_checks

@@ -22,3 +22,5 @@ public import DistinctCycleLengths.V2PrescribedDeletion
 public import DistinctCycleLengths.V2RationalCompleteness
 public import DistinctCycleLengths.V2LargeGirth
 public import DistinctCycleLengths.V2BlockTruncation
+public import DistinctCycleLengths.V2PrescribedSubgraph
+public import DistinctCycleLengths.V2TwoStateGenerators
