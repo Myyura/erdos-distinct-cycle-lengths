@@ -223,3 +223,15 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.three_cut_pair_budget
 #print axioms DistinctCycleLengths.V2.TwoState.graph_cover
 #print axioms DistinctCycleLengths.V2.TwoState.coefficient_lt_of_area
+#print axioms DistinctCycleLengths.V2.theorem_5_4
+#print axioms DistinctCycleLengths.V2.rational_table_value
+#print axioms DistinctCycleLengths.V2.theorem_5_6
+#print axioms DistinctCycleLengths.V2.theorem_1_3
+#print axioms DistinctCycleLengths.V2Completion.chain_cycle_measure
+#print axioms DistinctCycleLengths.V2Completion.allocated_capacity
+#print axioms DistinctCycleLengths.V2Completion.allocated_profit
+#print axioms DistinctCycleLengths.V2.theorem_1_1
+#print axioms DistinctCycleLengths.V2.LargeGirth.tail_seed
+#print axioms DistinctCycleLengths.V2.clear_long_at_scale
+#print axioms DistinctCycleLengths.V2.theorem_5_5
+#print axioms DistinctCycleLengths.V2.corollary_5_7

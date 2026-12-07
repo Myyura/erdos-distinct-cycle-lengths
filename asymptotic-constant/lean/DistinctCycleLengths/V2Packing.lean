@@ -100,10 +100,10 @@ structure IsCyclePrice (p : ℝ → ℝ) : Prop where
 /-- Integrating the graphwise price inequalities against a finite family.
 The domination of the cycle measure gives integrability even for unbounded
 prices. -/
-theorem finite_price_bound {I : Type} [Fintype I] (F : MetricFamily I)
+theorem finite_price_coverage {I : Type} [Fintype I] (F : MetricFamily I)
     (adm : F.Admissible) (cap : F.cycleMeasure ≤ volume) {p : ℝ → ℝ}
     (price : IsCyclePrice p) :
-    2*F.integratedRank - F.integratedCost ≤ ∫ t in Ioi 0, p t := by
+    2*F.integratedRank - F.integratedCost ≤ ∫ t, (Ioi (0:ℝ)).indicator p t ∂F.cycleMeasure := by
   let q := (Ioi (0:ℝ)).indicator p
   have mq : Measurable q := price.measurable.indicator measurableSet_Ioi
   have iq : Integrable q := (integrable_indicator_iff measurableSet_Ioi).mpr price.integrable
@@ -137,15 +137,32 @@ theorem finite_price_bound {I : Type} [Fintype I] (F : MetricFamily I)
     rw [typeCycles,integral_finsetSum_measure (fun C hc => iC i C hc)]
     simp_rw [pull]
     simpa [typeRank,typeCost,mul_comm,mul_left_comm,mul_assoc] using h
-  have dom := integral_mono_measure cap (Filter.Eventually.of_forall
-    (fun t => Set.indicator_nonneg (fun z _ => price.nonnegative z) t)) iq
-  change (∫ t, q t ∂F.cycleMeasure) ≤ ∫ t, q t at dom
-  rw [show (∫ t, q t) = ∫ t in Ioi 0, p t from integral_indicator measurableSet_Ioi] at dom
-  apply le_trans _ dom
   change _ ≤ ∫ t, q t ∂∑ i, typeCycles F i
   rw [integral_finsetSum_measure (fun i _ => ii i)]
   simpa only [MetricFamily.integratedRank,MetricFamily.integratedCost,mul_sum,
     ← sum_sub_distrib,typeRank,typeCost,typeCycles] using sum_le_sum (fun i _ => each i)
+
+/-- Weak duality on the part of the length axis used by a finite packing. -/
+theorem finite_price_bound_on {I : Type} [Fintype I] (F : MetricFamily I) (adm : F.Admissible)
+    {A : Set ℝ} (hA : MeasurableSet A) (sub : A ⊆ Ioi 0) (cap : F.cycleMeasure ≤ volume.restrict A)
+    {p : ℝ → ℝ} (price : IsCyclePrice p) :
+    2*F.integratedRank - F.integratedCost ≤ ∫ t in A, p t := by
+  let q := (Ioi (0:ℝ)).indicator p
+  have iq : Integrable q := (integrable_indicator_iff measurableSet_Ioi).mpr price.integrable
+  apply (finite_price_coverage F adm (cap.trans Measure.restrict_le_self) price).trans
+  apply (integral_mono_measure cap (ae_of_all _ (fun t => Set.indicator_nonneg
+    (fun z _ => price.nonnegative z) t)) iq.integrableOn).trans_eq
+  exact integral_congr_ae ((ae_restrict_mem hA).mono fun t ht => indicator_of_mem (sub ht) p)
+
+theorem finite_price_bound {I : Type} [Fintype I] (F : MetricFamily I)
+    (adm : F.Admissible) (cap : F.cycleMeasure ≤ volume) {p : ℝ → ℝ}
+    (price : IsCyclePrice p) :
+    2*F.integratedRank - F.integratedCost ≤ ∫ t in Ioi 0, p t := by
+  let q := (Ioi (0:ℝ)).indicator p
+  have iq : Integrable q := (integrable_indicator_iff measurableSet_Ioi).mpr price.integrable
+  apply (finite_price_coverage F adm cap price).trans
+  exact (integral_mono_measure cap (ae_of_all _ fun t => Set.indicator_nonneg
+    (fun z _ => price.nonnegative z) t) iq).trans_eq (integral_indicator measurableSet_Ioi)
 
 /-- Lemma 5.3 (weak duality) for every Borel cycle price, including
 unbounded integrable prices. -/

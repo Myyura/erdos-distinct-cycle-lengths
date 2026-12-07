@@ -16,3 +16,9 @@ public import DistinctCycleLengths.V2Packing
 public import DistinctCycleLengths.V2PriceCap
 public import DistinctCycleLengths.V2PriceLimit
 public import DistinctCycleLengths.V2TwoState
+public import DistinctCycleLengths.V2CompletionProfit
+public import DistinctCycleLengths.V2OptimalPrice
+public import DistinctCycleLengths.V2PrescribedDeletion
+public import DistinctCycleLengths.V2RationalCompleteness
+public import DistinctCycleLengths.V2LargeGirth
+public import DistinctCycleLengths.V2BlockTruncation

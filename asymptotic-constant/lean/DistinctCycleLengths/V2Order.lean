@@ -8,6 +8,11 @@ namespace DistinctCycleLengths.V2
 open DistinctCycleLengths SimpleGraph
 open scoped Classical
 
+/-- The revised limit statement, spelling out the least upper bound of the
+finite connected admissible simple-graph ratios. -/
+theorem theorem_1_1 : Paper.limitFormula ∧ IsLUB seedRatios sharpCoefficient :=
+  ⟨DistinctCycleLengths.theorem_1_1, isLUB_csSup ⟨0,zero_mem_seedRatios⟩ seeds_bddAbove⟩
+
 private theorem augmented_sq (n : ℕ) (hn : 1 ≤ n) :
     ((extremalEdges n : ℝ) - n + 3)^2 ≤ sharpCoefficient^2 * (extremalEdges n + 3) := by
   let := Fin.pos_iff_nonempty.mp (show 0 < n by omega)
