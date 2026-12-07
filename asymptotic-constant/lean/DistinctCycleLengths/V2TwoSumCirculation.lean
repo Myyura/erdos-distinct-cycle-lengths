@@ -1,5 +1,5 @@
 module
-public import DistinctCycleLengths.StructureTwoSumNetworks
+public import DistinctCycleLengths.V2PhysicalSplit
 public import DistinctCycleLengths.EvenCircuits
 public import DistinctCycleLengths.V2TwoState
 
@@ -12,7 +12,7 @@ open scoped Classical
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 variable {E V : Type*} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
-variable {G : E → V × V} (D : TwoSplit G)
+variable {G : E → V × V} (D : PhysicalSplit G)
 
 def rightA : ↥D.right.verts := ⟨D.a,(mem_inter.mp (D.shared ▸ mem_insert_self ..)).2⟩
 def rightB : ↥D.right.verts := ⟨D.b,(mem_inter.mp (D.shared ▸ mem_insert_of_mem (mem_singleton_self _))).2⟩

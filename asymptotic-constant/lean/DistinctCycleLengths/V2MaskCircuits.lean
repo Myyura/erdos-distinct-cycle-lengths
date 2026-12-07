@@ -94,4 +94,53 @@ theorem mask_circuits (G : Edges m n) (tree : Finset (Fin m))
       · exact .inl (.inr (decode_injective_of_lt (bounded a ha) (bounded w hw) h))
     · exact .inr bitSub
 
+theorem span_sublist {small big : List (Fin m × ℕ)} (sub : small.Sublist big) :
+    ∀ a ∈ span small, a ∈ span big := by
+  induction sub with
+  | slnil => exact fun _ h => h
+  | cons p h ih => exact fun a ha => List.mem_append_left _ (ih a ha)
+  | cons_cons p h ih =>
+    intro a ha
+    rcases List.mem_append.mp ha with hit | hit
+    · exact List.mem_append_left _ (ih a hit)
+    · rcases List.mem_map.mp hit with ⟨b,hb,rfl⟩
+      exact List.mem_append_right _ (List.mem_map.mpr ⟨b,ih b hb,rfl⟩)
+
+/-- Any subcycle uses only the chords of the candidate being tested. -/
+def scopedTest (fs : List (Fin m × ℕ)) (w : ℕ) :=
+  minimalWord (span (fs.filter fun p => w.testBit p.1.val)) w
+
+theorem scoped_circuits (G : Edges m n) (tree : Finset (Fin m))
+    (side : Fin m → Finset (Fin n)) (cuts : isolates G tree side) (fs : List (Fin m × ℕ))
+    (basis : ∀ p ∈ fs, EvenEdges G (decode m p.2) ∧ decode m p.2 \ tree = {p.1})
+    (cover : ∀ e ∉ tree, e ∈ fs.map Prod.fst)
+    (bounded : ∀ w ∈ span fs, w < 2^m) :
+    MaskList G ((span fs).filter (scopedTest fs)) := by
+  refine Eq.mpr (congrArg (MaskList G) ?_) (mask_circuits G tree side cuts fs basis cover bounded)
+  apply List.filter_congr
+  intro w hw
+  let chosen := fs.filter fun p => w.testBit p.1.val
+  have inc := span_sublist (List.filter_sublist (p := fun p : Fin m × ℕ => w.testBit p.1.val) (l := fs))
+  have even := even_span G fs (fun p hp => (basis p hp).1)
+  have restricted (a : ℕ) (ha : a ∈ span fs) (sub : a &&& w = a) : a ∈ span chosen := by
+    have edgeSub := (mask_subset_iff (bounded a ha)).mpr sub
+    have localCover : ∀ e ∈ decode m a, e ∉ tree → e ∈ chosen.map Prod.fst := by
+      intro e he et
+      obtain ⟨p,hp,rfl⟩ := List.mem_map.mp (cover e et)
+      exact List.mem_map.mpr ⟨p,List.mem_filter.mpr ⟨hp,by simpa [decode] using edgeSub he⟩,rfl⟩
+    obtain ⟨b,hb,eq⟩ := reconstruct_words G tree side cuts chosen
+      (fun p hp => basis p (List.mem_filter.mp hp).1) (decode m a) (even a ha) localCover
+    exact (decode_injective_of_lt (bounded b (inc _ hb)) (bounded a ha) eq) ▸ hb
+  apply Bool.eq_iff_iff.mpr
+  simp only [scopedTest,minimalWord,Bool.and_eq_true,bne_iff_ne,List.all_eq_true,
+    Bool.or_eq_true,beq_iff_eq]
+  constructor
+  · rintro ⟨nz,test⟩
+    refine ⟨nz,fun a ha => ?_⟩
+    by_cases sub : a &&& w = a
+    · exact test a (restricted a ha sub)
+    · exact .inr sub
+  · rintro ⟨nz,test⟩
+    exact ⟨nz,fun a ha => test a (inc a ha)⟩
+
 end DistinctCycleLengths.V2MaskGraph

@@ -10,7 +10,7 @@ open scoped Classical
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 variable {E V : Type*} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
-variable {G : E → V × V} (D : TwoSplit G)
+variable {G : E → V × V} (D : PhysicalSplit G)
 
 theorem mem_left (L : Finset ↥D.left.edges) (R : Finset ↥D.right.edges) (e : ↥D.left.edges) :
     e.val ∈ splice D L R ↔ e ∈ L := by
@@ -91,7 +91,7 @@ private theorem read_full {A : Type*} {S T : Finset A} {p : Bool}
 private theorem not_virtual_left : ¬ Circulation D.leftEnds (marked true ∅) := by
   intro h
   have e := h (fun z => if z.val=D.a then 1 else 0)
-  simp [moment,marked,insertNone,TwoSplit.leftEnds,augment,D.distinct.symm] at e
+  simp [moment,marked,insertNone,PhysicalSplit.leftEnds,PhysicalSplit.port₁,PhysicalSplit.port₂,augment,D.distinct.symm] at e
 
 private theorem empty_circulation {A W : Type*} (g : Option A → W × W) :
     Circulation g (marked false ∅) := by simp [Circulation,moment,marked]

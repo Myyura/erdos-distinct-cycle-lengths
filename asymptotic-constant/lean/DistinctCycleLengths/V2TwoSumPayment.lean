@@ -49,7 +49,7 @@ end PartRows
 open PartRows
 
 variable {E V : Type} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
-variable {G : E → V × V} (D : TwoSplit G) (L : Payment D.leftEnds) (R : Payment D.rightEnds)
+variable {G : E → V × V} (D : PhysicalSplit G) (L : Payment D.leftEnds) (R : Payment D.rightEnds)
 
 abbrev Index := Old L ⊕ (Old R ⊕ (Mark L × Mark R))
 
@@ -70,14 +70,14 @@ theorem output_valid (i : Index D L R) : Circuit G (outputEdges D L R i) := by
   · exact through_circuit D _ _ ((mark_eq L i).symm ▸ L.valid i) ((mark_eq R j).symm ▸ R.valid j)
 
 private theorem nonempty_mark {B Z : Type} [Fintype B] [Fintype Z] [DecidableEq B] [DecidableEq Z]
-    {g : B → Z × Z} (d : TwoSplit g) (P : Payment d.leftEnds) (i : Mark P) :
+    {g : B → Z × Z} (d : PhysicalSplit g) (P : Payment d.leftEnds) (i : Mark P) :
     (realEdges P i).Nonempty := by
   by_contra! emp
   have eq := mark_eq P i
   rw [emp] at eq
   have c := (eq.symm ▸ P.valid i.val).2.1
   have z := c (fun w => if w.val=d.a then 1 else 0)
-  simp [moment,marked,insertNone,TwoSplit.leftEnds,augment,d.distinct.symm] at z
+  simp [moment,marked,insertNone,PhysicalSplit.leftEnds,PhysicalSplit.port₁,PhysicalSplit.port₂,augment,d.distinct.symm] at z
 
 private theorem nonempty_old {B Z : Type} {g : Option B → Z × Z} (P : Payment g) (i : Old P) :
     (realEdges P i).Nonempty := by simpa [← old_eq P i,marked] using (P.valid i.val).1
@@ -171,6 +171,7 @@ theorem coverage (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1) (A : (Fin 2 → Lab
         ((Fintype.card (Option ↥D.right.edges):ℝ)-Fintype.card ↥D.right.verts+1) =
         ((Fintype.card E:ℝ)-Fintype.card V+1)+1 := by exact_mod_cast eq
     unfold Payment.Pays at px py
+    change 2*((Fintype.card (Option ↥D.right.edges):ℝ)-Fintype.card ↥D.right.verts+1) ≤ _ at py
     linarith only [px,py,e]
 
 end

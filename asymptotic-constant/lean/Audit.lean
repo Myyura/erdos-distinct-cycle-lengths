@@ -280,3 +280,17 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2XorCatalogue.catalogue
 #print axioms DistinctCycleLengths.V2MaskGraph.mask_circuits
 #print axioms DistinctCycleLengths.V2.ThreeCut.kernel_reduction
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_kernel_payments
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.kernel_payment_of_weights
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.tetra_coverage
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.k33_coverage
+#print axioms DistinctCycleLengths.V2.TwoState.price_of_kernel_input
+#print axioms DistinctCycleLengths.V2K14.physical_admissible
+#print axioms DistinctCycleLengths.V2K14.physical_profit
+#print axioms DistinctCycleLengths.V2K14.physical_count
+#print axioms DistinctCycleLengths.V2K14.Ledger.combined_cells
+#print axioms DistinctCycleLengths.V2K14.Ledger.scan_cell
+#print axioms DistinctCycleLengths.V2K14.Ledger.certified_totals
+#print axioms DistinctCycleLengths.V2Completion.completion_integral
+#print axioms DistinctCycleLengths.V2Completion.completed_profit_le
+#print axioms DistinctCycleLengths.V2MaskGraph.Spectrum.checked_band_sum

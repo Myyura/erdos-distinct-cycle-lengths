@@ -29,7 +29,7 @@ theorem spqr_transfer (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1) (A : (Fin 2 �
   induction tree with
   | small conn sz c => exact small _ conn sz c
   | rigid conn c => exact rigid _ conn c
-  | split D _ _ left right => exact TwoSum.coverage D μ prob A stable left right
+  | split D _ _ left right => exact TwoSum.coverage (PhysicalSplit.ofTwoSplit D) μ prob A stable left right
 
 /-- Integrating weights over the common state preserves each unit edge load. -/
 theorem payment_bound {m n : ℕ} {G : Edges m n} (D : Payment G)

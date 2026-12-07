@@ -17,12 +17,12 @@ CYCLES = [(0, 1, 3), (0, 2, 4), (1, 2, 5), (3, 4, 5),
 
 def draw_knots(radii):
     """Choose three groups whose totals a,b,c are strict triangle sides."""
-    for groups in product(range(3), repeat=7):
+    for groups in product(range(3), repeat=len(radii)):
         sides = [sum(r for r, g in zip(radii, groups) if g == k) for k in range(3)]
         if min(sides) > 0 and 2 * max(sides) < sum(sides):
             break
     else:
-        raise ValueError("No strict triangle partition of these seven half-widths.")
+        raise ValueError("No strict triangle partition of these half-widths.")
     a, b, c = sides
     s = F(a + b + c, 2)
     vertices = [(0, s - c, c), (a, 0, s - a), (s - b, b, 0)]
