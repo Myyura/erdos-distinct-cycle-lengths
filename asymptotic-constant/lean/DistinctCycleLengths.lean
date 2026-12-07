@@ -24,3 +24,12 @@ public import DistinctCycleLengths.V2LargeGirth
 public import DistinctCycleLengths.V2BlockTruncation
 public import DistinctCycleLengths.V2PrescribedSubgraph
 public import DistinctCycleLengths.V2TwoStateGenerators
+public import DistinctCycleLengths.V2K14FixedAffine
+public import DistinctCycleLengths.V2K14SixCapacity
+public import DistinctCycleLengths.V2K14TetraPacking
+public import DistinctCycleLengths.V2CertifiedHull
+public import DistinctCycleLengths.V2ThreeCutPayment
+public import DistinctCycleLengths.V2K14MovingPacking
+public import DistinctCycleLengths.V2CutCatalogue
+public import DistinctCycleLengths.V2TwoSumPayment
+public import DistinctCycleLengths.V2AreaEndpoints
