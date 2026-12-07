@@ -110,7 +110,7 @@ def generate(archive):
         "theorem affineValid : affineRows.all AffineRow.valid = true := by",
         "  simp [affineRows," + ",".join(s+".valid" for s in shards) + "]", "",
         "theorem affine_admissible : (family affineRows).Admissible := family_admissible _ affineValid", "",
-        "theorem affine_profit : 2*(family affineRows).integratedRank - (family affineRows).integratedCost = ",
+        "theorem affine_profit : 2*(family affineRows).integratedRank - (family affineRows).integratedCost =",
         f"    ({total}:ℝ) := by", "  rw [family_gain]",
         "  have h : (affineRows.map AffineRow.gain).sum = ("+str(total)+":ℚ) := by",
         "    norm_num [affineRows," + ",".join(s+".gain" for s in shards) + "]",

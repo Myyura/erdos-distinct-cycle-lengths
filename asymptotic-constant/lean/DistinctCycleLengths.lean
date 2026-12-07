@@ -33,3 +33,10 @@ public import DistinctCycleLengths.V2K14MovingPacking
 public import DistinctCycleLengths.V2CutCatalogue
 public import DistinctCycleLengths.V2TwoSumPayment
 public import DistinctCycleLengths.V2AreaEndpoints
+public import DistinctCycleLengths.V2ThreeCutCoverage
+public import DistinctCycleLengths.V2CertifiedArea
+public import DistinctCycleLengths.V2XorCatalogue
+public import DistinctCycleLengths.V2MaskCircuits
+public import DistinctCycleLengths.V2K14FixedSpheres
+public import DistinctCycleLengths.V2K14FixedSimplices
+public import DistinctCycleLengths.V2ThreeCutKernelReduction
