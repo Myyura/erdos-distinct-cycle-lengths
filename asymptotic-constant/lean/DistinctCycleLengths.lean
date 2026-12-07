@@ -45,3 +45,10 @@ public import DistinctCycleLengths.V2K14PhysicalPacking
 public import DistinctCycleLengths.V2FiniteKernelRows
 public import DistinctCycleLengths.V2K14CertifiedLedger
 public import DistinctCycleLengths.V2MaskCertificate
+public import DistinctCycleLengths.V2K14MovingSpectra
+public import DistinctCycleLengths.V2MaskBands
+public import DistinctCycleLengths.V2MaskGaussian
+public import DistinctCycleLengths.V2KernelClique
+public import DistinctCycleLengths.V2KernelDeletionLifting
+public import DistinctCycleLengths.V2K14SphereTail
+public import DistinctCycleLengths.V2K14FixedSphereSpectrum

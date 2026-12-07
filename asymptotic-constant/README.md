@@ -38,3 +38,5 @@ pdflatex main.tex
 ```
 
 The output is `source/main.pdf`. The references are included in the source.
+
+The [revised manuscript verification record](lean/REVISED.md) gives Lean declarations for Theorems 1.1–1.3 and records the outstanding steps for the numerical interval in Section 7.

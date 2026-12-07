@@ -294,3 +294,13 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2Completion.completion_integral
 #print axioms DistinctCycleLengths.V2Completion.completed_profit_le
 #print axioms DistinctCycleLengths.V2MaskGraph.Spectrum.checked_band_sum
+#print axioms DistinctCycleLengths.V2K14Moving.Spectra.actual_marginals
+#print axioms DistinctCycleLengths.V2K14Moving.Spectra.mask_count
+#print axioms DistinctCycleLengths.V2K14Moving.Spectra.source_rows
+#print axioms DistinctCycleLengths.V2MaskGraph.integer_marginals
+#print axioms DistinctCycleLengths.V2MaskGraph.Spectrum.gaussian_words
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.Clique.complete_payment
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.Deletion.dense_payment
+#print axioms DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_three
+#print axioms DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_five
+#print axioms DistinctCycleLengths.V2K14Fixed.fixed_sphere_spectrum
