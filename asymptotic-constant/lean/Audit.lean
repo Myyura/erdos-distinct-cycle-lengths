@@ -210,3 +210,16 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.theorem_1_2
 #print axioms DistinctCycleLengths.paper_main_theorems
 #print axioms DistinctCycleLengths.corollary_5_3_graph
+#print axioms DistinctCycleLengths.V2.theorem_1_2
+#print axioms DistinctCycleLengths.V2.proposition_5_1
+#print axioms DistinctCycleLengths.V2.lemma_5_3
+#print axioms DistinctCycleLengths.V2FiveGraph.coefficient_lower_bound
+#print axioms DistinctCycleLengths.V2.exists_bounded_optimal_slot_dual
+#print axioms DistinctCycleLengths.V2.poissonPrice_cover
+#print axioms DistinctCycleLengths.V2.poissonPrice_integral
+#print axioms DistinctCycleLengths.V2.primitivePrice_covers
+#print axioms DistinctCycleLengths.V2.primitivePrice_area
+#print axioms DistinctCycleLengths.V2.TwoState.two_sum_budget
+#print axioms DistinctCycleLengths.V2.TwoState.three_cut_pair_budget
+#print axioms DistinctCycleLengths.V2.TwoState.graph_cover
+#print axioms DistinctCycleLengths.V2.TwoState.coefficient_lt_of_area

@@ -12,6 +12,8 @@ $$
 
 It also gives $C^2-D_k=\Theta(1/k)$ for the finite rational programs and $\sqrt{2.45}<C\le\sqrt{\mathcal I}<1.6501$. The lower bound uses the 18 rows of the five-graph certificate accompanying the preprint. [Finite programs](DistinctCycleLengths/PaperMeshTheorem.lean) · [Numerical bounds](DistinctCycleLengths/NumericalTheorem.lean) · [Certificate](../certificates/)
 
+For the revised manuscript, see the [theorem-by-theorem verification record](REVISED.md).
+
 ## Reproduce the verification
 
 From this directory, with elan, Git and Python 3 installed, run
