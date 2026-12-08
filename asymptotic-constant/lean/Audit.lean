@@ -357,3 +357,4 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.verifiedDiagonal_paid
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card_value
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.rank_nine_transfer
