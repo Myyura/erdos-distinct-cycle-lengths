@@ -17,6 +17,24 @@ CHUNK=1024
 PAGE=64
 
 
+def referee_modules():
+    """Names required by the published fixed-layer import closure."""
+    seen = set()
+    todo = ["V2K14FixedRefereeChecks"]
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        with (OUT / (name.replace(".", "/") + ".lean")).open() as source:
+            for line in source:
+                if line.startswith("public import DistinctCycleLengths.") or line.startswith("import DistinctCycleLengths."):
+                    todo.append(line.strip().split()[-1].removeprefix("DistinctCycleLengths."))
+                elif line.startswith(("@[", "namespace ", "/-!")):
+                    break
+    return seen
+
+
 def native_inputs(fixed):
     laws=[]
     knots={Fraction(i,320) for i in range(fixed.JFINAL+1)}
@@ -141,7 +159,9 @@ def generate(laws,knots):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check",action="store_true")
+    p.add_argument("--referee-only",action="store_true",help="check only modules in the published fixed-layer entry point")
     args=p.parse_args()
+    target = referee_modules() if args.referee_only else None
     if sha256(ARCHIVE.read_bytes()).hexdigest()!=DIGEST:
         raise ValueError("Unrecognized packing archive")
     with tempfile.TemporaryDirectory()as tmp:
@@ -150,6 +170,8 @@ def main():
         import fixed
         laws,knots=native_inputs(fixed)
     for name,body in generate(laws,knots):
+        if target is not None and name not in target:
+            continue
         dest=OUT/(name+".lean")
         if args.check:
             if dest.read_text()!=body:raise SystemExit(f"Reproducibility mismatch: {dest}")

@@ -10,7 +10,7 @@ from generate_k14_fixed_affine import ENTRY as FIXED, tree_layout
 from generate_k14_moving_affine import ENTRY as MOVING
 from generate_k14_moving_spectra import certificate, literal, ordered_edges
 from generate_k14_fixed_spectra import fixed_topology
-from generate_k14_fixed_events import module as native_module
+from generate_k14_fixed_events import module as native_module, referee_modules
 from generate_residual_packing import ARCHIVE, DIGEST, OUT
 from hashlib import sha256
 import argparse
@@ -112,10 +112,15 @@ def generate():
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--check",action="store_true");args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--check",action="store_true")
+    p.add_argument("--referee-only",action="store_true",help="check only modules in the published fixed-layer entry point")
+    args=p.parse_args()
+    target = referee_modules() if args.referee_only else None
     if sha256(ARCHIVE.read_bytes()).hexdigest()!=DIGEST:
         raise ValueError("Unexpected packing archive")
     for name,body in generate():
+        if target is not None and name not in target:
+            continue
         dest=OUT/(name+".lean")
         if args.check:
             if dest.read_text()!=body:raise SystemExit(f"Fixed small spectrum mismatch: {name}")

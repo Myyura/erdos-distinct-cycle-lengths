@@ -10,7 +10,7 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
-from generate_k14_fixed_events import native_inputs, tables, module, joined
+from generate_k14_fixed_events import native_inputs, tables, module, joined, referee_modules
 from generate_residual_packing import ARCHIVE, DIGEST, OUT, pieces
 
 
@@ -136,7 +136,9 @@ def generate(laws, knots, fine_spans):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--referee-only",action="store_true",help="check only modules in the published fixed-layer entry point")
     args=parser.parse_args()
+    target = referee_modules() if args.referee_only else None
     if sha256(ARCHIVE.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("Unrecognized packing archive")
     with tempfile.TemporaryDirectory() as tmp:
@@ -147,6 +149,8 @@ def main():
         laws, knots = native_inputs(fixed)
         spans = [(r[0],r[1]) for r in pieces(fixed,moving)]
     for name, value in generate(laws,knots,spans):
+        if target is not None and name not in target:
+            continue
         dest=OUT/(name+".lean")
         if args.check:
             if dest.read_text()!=value:

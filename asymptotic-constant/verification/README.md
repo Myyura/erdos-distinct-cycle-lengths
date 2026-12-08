@@ -45,7 +45,7 @@ Appendix A derives how the edge laws induce the cycle densities. Three checks co
 | --- | --- |
 | 896 affine and dilation laws | Enumerate the binary cycle space on the original graphs, retain the connected two-regular supports and recover the endpoint multiplicities. The 19,007,503 cycles give 81,502 endpoint groups. The published jumps agree at every rational endpoint, including rows with directed rounding. [Independent verifier](check_fixed_cycle_histograms.py) · [Counts and digest](certificates/fixed-affine-histograms.json) |
 | 71 simplex, spherical, tilt, box and product laws | Walk the physical cycles. Use normalized B-splines for the simplices, cut boxes by a half-space for sums of uniform variables, and bracket the spherical radii with rationals. Compare the resulting densities to the published upper polynomials on every common interval by exact Bernstein bounds. This checks 79,930 cycles and 22,542 intervals. [Verifier](verify_fixed_majorants.py) · [Output](results/revised-fixed-majorants.txt) |
-| Two prescribed laws | On the specified $K_{3,3}$ and $K_4$, Lean verifies the complete sets of 15 and seven cycles, their common positive metric laws, and the uniform band of each cycle. [Physical distributions](../lean/DistinctCycleLengths/V2K14FixedPrescribed.lean) · [Native row comparison](../lean/DistinctCycleLengths/V2K14PrescribedSources.lean) |
+| Two prescribed laws | On the specified $K_{3,3}$ and $K_4$, Lean verifies the complete sets of 15 and seven cycles, their common positive metric laws, and the uniform band of each cycle. [Physical distributions](../lean/DistinctCycleLengths/V2K14FixedPrescribed.lean) · [Native row comparison](../lean/DistinctCycleLengths/V2K14PrescribedConfirmed.lean) |
 
 From this directory run
 
@@ -132,6 +132,6 @@ The second command replays the numerical certificates, compiles the Lean modules
 
 For the journal verification, `../verification/verify.sh --journal` also runs the original 57 finite checks, the independent fixed-row comparisons, the two-gap families and the character and reserve checks before compiling Lean. The independent isomorphism census uses nauty and has a separate command under “Independent kernel census.”
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 469 audited declarations and gives the SHA-256 digest of the public proof sources.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 472 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

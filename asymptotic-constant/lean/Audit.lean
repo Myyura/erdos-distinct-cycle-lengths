@@ -473,3 +473,6 @@ import DistinctCycleLengths.V2C8AllRaw
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.off_catalogue_entropy_of_cubic_short
 #print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source114_marginals
 #print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source898_marginals
+#print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.native_signs
+#print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source207_dominated
+#print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source751_dominated

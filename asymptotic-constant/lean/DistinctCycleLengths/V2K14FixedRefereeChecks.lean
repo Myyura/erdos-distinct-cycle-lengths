@@ -1,5 +1,6 @@
 module
 public import DistinctCycleLengths.V2K14FixedSourceBridge
+public import DistinctCycleLengths.V2K14FixedAllSigns
 public import DistinctCycleLengths.V2K14FixedAllMaxima
 public import DistinctCycleLengths.V2K14FixedCapCharge
 public import DistinctCycleLengths.V2K14FixedAffineSpectra
@@ -10,8 +11,8 @@ public import DistinctCycleLengths.V2K14FixSmallPhysical000
 public import DistinctCycleLengths.V2K14FixBitPhysical059
 public import DistinctCycleLengths.V2K14FixBitPhysical835
 
-/-! Refereeable fixed-layer entry points. The maximum theorem covers
-all 49,051 native intervals and the capacity lookup covers all 15,365
+/-! Refereeable fixed-layer entry points. All 100,181 source pieces pass the sign and source-index checks.
+The maximum theorem covers all 49,051 native intervals and the capacity lookup covers all 15,365
 coarse cells. The following two graph-measure bounds have no hypotheses.
 The second source has a vertex of degree four. The full physical
 source inequalities required by `bounds_from_source_rows` appear in
