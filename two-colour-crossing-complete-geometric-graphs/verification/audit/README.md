@@ -226,7 +226,7 @@ statements and actual construction interfaces, all 131 raw command logs and
 source/PDF hashes. No issue requiring correction remained. Its precise scope
 and hash are recorded in the [parameter-review checkpoint](new-manuscript-review.md#parameter-cleanup-review-26-october-2026).
 
-## PDF and package checks
+## Historical PDF and package checks
 
 Both current manuscript editions compile to 34 pages with unchanged font size
 and margins, no unresolved references and no overfull or underfull boxes. All
@@ -240,10 +240,7 @@ Both 16-member source archives were independently unpacked and compiled offline.
 Each reproduced its final edition's 34 pages, extracted text and every rendered
 page pixel. Rebuilt PDF file hashes may differ because of build metadata.
 
-Public export writes `github.zip` and `public-source.tar.gz` under the ignored
-`.local/build/releases/` directory. It checks every member against its input and
-excludes Git history, dependency caches, historical drafts and optional local
-submission material. No upload or submission is part of the current revision.
+The original release also exported the manuscript source. The paper and its versions are now available on [arXiv](https://arxiv.org/abs/2610.31719). The current companion export and its verification commands are described in the [repository guide](../../README.md#reproduce-and-package).
 
 ## Earlier checkpoints
 
@@ -259,8 +256,7 @@ one-based recipe to `theta_j = (j-1)T`. Its 128-file Lean replay passed in
 `fe210aa090bc0182d315180f5fac43c227a4dc0228f2bb49caf043ec0221b868`.
 That PDF and its old parameters are superseded by the current cleanup; its
 review remains a historical checkpoint in [the review record](new-manuscript-review.md).
-The old verification section is retained verbatim, explicitly marked historical,
-in [the manuscript version notes](../../paper/formalization-notes.md).
+The [historical verification record](verification-history.json) identifies the files reviewed at that checkpoint.
 
 LLM review is not human journal peer review and does not establish a numerical
 probability of correctness or journal acceptance. These records describe local

@@ -12,7 +12,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| [论文](paper/manuscript.pdf) · [LaTeX 源码](paper/tex/main.tex) | 完整数学证明与参考文献。 |
+| [arXiv 论文](https://arxiv.org/abs/2610.31719) | 完整数学证明与参考文献。 |
 | [定理与范围](docs/theorem.md) | 精确输入、量词、规约及外部定理。 |
 | [证明导读](docs/proof-guide.md) | 论证结构与 Lean 模块对应。 |
 | [有效规约](docs/effective-reduction.md) | 确定性构造、位复杂度与可计算阈值。 |
@@ -55,7 +55,7 @@ Q4.Candidate.BitReduction.integer_reduction_polynomial
 
 ## 目录结构
 
-论文和 LaTeX 源码在 `paper/`，Lean 工程在 `lean/`，有限计算、核验记录和打包工具在 `verification/`，数学说明在 `docs/`。
+Lean 工程在 `lean/`，有限计算、核验记录和打包工具在 `verification/`，数学说明在 `docs/`。
 
 ## 复现与打包
 
@@ -69,22 +69,7 @@ python3 lean/verify.py
 
 第一条命令检查公开包与清单。有限诊断计算只使用 Python 标准库。Lean 核验还需要 elan、锁定工具链和依赖，初始化方法见 [Lean 说明](lean/README.md)。新运行的结果写入 `lean/build/verification/`，原仓库发布的核验摘要保存在 `lean/verification-summary.json`。
 
-维护者重建论文应在 Git checkout 中先运行：
-
-```bash
-python3 verification/tools/build_paper.py
-```
-
-这需要支持的 LaTeX 引擎：`latexmk`、`pdflatex` 或 `tectonic`。检查重新生成的[论文 PDF](paper/manuscript.pdf)后，再有意更新发行记录：
-
-```bash
-python3 verification/tools/repository.py refresh
-python3 verification/tools/repository.py export
-```
-
-重建可能改变 PDF 元数据及其哈希。`refresh` 会重新记录已检查的公开文件，并且要求 Git checkout；它不是原发行包复验的一部分。导出命令验证文件清单和编译绑定后，在 `.local/build/releases/` 下生成 `github.zip` 与 `public-source.tar.gz`，不会上传或投稿。
-
-可选的本地投稿版本可以使用被忽略的 `.local/arxiv/metadata.json` 中的独立元数据。运行 `python3 verification/tools/build_paper.py --edition arxiv` 后，该版本的源码、PDF 和投稿压缩包都保存在被忽略的 `.local/arxiv/` 目录，不进入公开导出包。
+运行 `python3 verification/tools/repository.py export` 会将核验材料打包为 `.local/build/releases/github.zip` 并按发行清单逐项核对。维护者审阅改动后可运行 `python3 verification/tools/repository.py refresh` 更新清单。
 
 [CI 配置](https://github.com/Myyura/math/actions/workflows/two-colour-verify.yml)在一个 job 中运行公开包检查和有限计算，在另一个 job 中通过[官方 Lean Action](https://github.com/leanprover/lean-action)准备环境并运行本仓库的完整验证器。它使用官方 mathlib 缓存，禁用 GitHub 工程缓存复用。最新结果见 [GitHub Actions](https://github.com/Myyura/math/actions/workflows/two-colour-verify.yml)；上文的完整核验记录随原仓库发布。
 

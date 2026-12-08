@@ -1,6 +1,6 @@
 # Math
 
-Research papers in graph theory, with Lean formalizations, computational certificates, and instructions for reproducing each result.
+Lean formalizations and computational certificates for graph theory papers. Each project guide links to its verification instructions. The manuscripts are distributed through arXiv.
 
 | Problem | Paper | Lean | Verification |
 | --- | --- | --- | --- |

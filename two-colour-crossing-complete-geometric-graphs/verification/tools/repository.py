@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Check the public file manifest and export public repository/source archives."""
+"""Check the public file manifest and export the verification companion."""
 from __future__ import annotations
 
 import argparse
 import gzip
 import hashlib
-import io
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
-import tarfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "release-manifest.json"
-EPOCH = 1792627200  # 2026-10-22 00:00 UTC; archive timestamps, not a publication date.
 
 
 def digest(data: bytes) -> str:
@@ -97,7 +94,7 @@ def refresh() -> None:
     if names is None:
         raise ValueError("Refreshing requires the curated Git checkout; an exported archive can only be checked.")
     manifest = {"schema_version": 1,
-                "description": "Public artifact only; intermediate exploration is excluded by the paper directory allowlist.",
+                "description": "Lean proofs, finite verification programs, documentation and audit records.",
                 "files": [inspect(name) for name in names]}
     MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     check()
@@ -109,18 +106,6 @@ def export() -> None:
     destination.mkdir(parents=True, exist_ok=True)
     public = {entry["path"]: (ROOT / entry["path"]).read_bytes() for entry in manifest["files"]}
     public[MANIFEST.name] = MANIFEST.read_bytes()
-    tex_prefix = "paper/tex/"
-    tex = {name.removeprefix(tex_prefix): data for name, data in public.items() if name.startswith(tex_prefix)}
-    report = json.loads((ROOT / ".local/build/paper/build-report.json").read_text(encoding="utf-8"))
-    if report.get("edition") != "public":
-        raise ValueError("Public export requires a current public-edition build report.")
-    if report["source_sha256"] != {name: digest(data) for name, data in tex.items()}:
-        raise ValueError("Paper changed since compilation. Run verification/tools/build_paper.py again.")
-    bbl = (ROOT / ".local/build/paper/main.bbl").read_bytes()
-    if digest(bbl) != report["bbl_sha256"] or digest(public["paper/manuscript.pdf"]) != report["pdf_sha256"]:
-        raise ValueError("Paper PDF/bibliography no longer matches the verified compilation.")
-    tex["main.bbl"] = bbl
-    # Validate both archive inputs before replacing either existing archive.
     github = destination / "github.zip"
     with zipfile.ZipFile(github, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, data in sorted(public.items()):
@@ -133,23 +118,11 @@ def export() -> None:
     if restored != public:
         raise ValueError("GitHub archive round-trip mismatch.")
 
-    # This archive uses public metadata. Local submission files are never read here.
-    source_archive = destination / "public-source.tar.gz"
-    with source_archive.open("wb") as output, gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=EPOCH) as compressed:
-        with tarfile.open(fileobj=compressed, mode="w") as archive:
-            for name, data in sorted(tex.items()):
-                info = tarfile.TarInfo(name)
-                info.size, info.mode, info.mtime = len(data), 0o644, EPOCH
-                archive.addfile(info, io.BytesIO(data))
-    with tarfile.open(source_archive, "r:gz") as archive:
-        restored_tex = {entry.name: archive.extractfile(entry).read() for entry in archive.getmembers()}
-    if restored_tex != tex:
-        raise ValueError("Public source archive round-trip mismatch.")
     report = {"schema_version": 1, "archives": [
-        {"path": path.name, "bytes": path.stat().st_size, "sha256": digest(path.read_bytes())}
-        for path in (github, source_archive)], "github_file_count": len(public), "public_source_file_count": len(tex)}
+        {"path": github.name, "bytes": github.stat().st_size, "sha256": digest(github.read_bytes())}
+    ], "github_file_count": len(public)}
     (destination / "archive-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("PASS: .local/build/releases/github.zip and .local/build/releases/public-source.tar.gz; both byte-verified after export.")
+    print("PASS: .local/build/releases/github.zip verified against the release manifest.")
 
 
 def main() -> None:

@@ -2,7 +2,7 @@
 
 The decision version of two-colour crossing minimization for a fixed complete geometric graph is NP-complete. Computing its exact minimum is NP-hard. The reduction is a deterministic polynomial-time many-one reduction from MaxCut on permutation graphs supplied with a permutation representation.
 
-The [manuscript](../paper/manuscript.pdf), the [effective-reduction supplement](effective-reduction.md), and the [Lean development](formalization.md) give the argument. They use the conservative error bounds described below. The [verification summary](../verification/audit/README.md) records the checks and their limits.
+The [arXiv manuscript](https://arxiv.org/abs/2610.31719), the [effective-reduction supplement](effective-reduction.md), and the [Lean development](formalization.md) give the argument. They use the conservative error bounds described below. The [verification summary](../verification/audit/README.md) records the checks and their limits.
 
 ## Problem definition
 

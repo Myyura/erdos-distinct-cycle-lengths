@@ -5,9 +5,7 @@ The Lean development proves the new mathematical construction through its final 
 The public source tree is [lean/](../lean/). Its retained module names include `Q4.Candidate`; this is a stable namespace, not a claim that every informal statement in the earlier manuscript has been formalized verbatim. The [proof guide](proof-guide.md) maps the mathematical obligations to modules.
 
 The coverage described here and in the current [source manifest](../lean/source-manifest.json)
-includes the complexity extension. The unchanged [paper version notes](../paper/formalization-notes.md)
-describe the earlier frozen manuscript package; their list of then-unformalized
-items is historical and does not override this current scope statement.
+includes the complexity extension.
 
 ## Original mathematical declaration
 

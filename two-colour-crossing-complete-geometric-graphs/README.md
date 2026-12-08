@@ -12,7 +12,7 @@ The input consists of distinct rational points with no three collinear, encoded 
 
 | Resource | Contents |
 |---|---|
-| [Manuscript](paper/manuscript.pdf) · [LaTeX source](paper/tex/main.tex) | Mathematical proof and references. |
+| [Manuscript on arXiv](https://arxiv.org/abs/2610.31719) | Mathematical proof and references. |
 | [Theorem and scope](docs/theorem.md) | Exact input, quantifiers, reduction, and external results. |
 | [Proof guide](docs/proof-guide.md) | Argument structure and corresponding Lean modules. |
 | [Effective reduction](docs/effective-reduction.md) | Deterministic construction, binary complexity, and computable threshold. |
@@ -64,7 +64,7 @@ runtime and pinned dependency artifacts; it does not rebuild all of mathlib.
 
 ## Repository layout
 
-The manuscript and its sources are in `paper/`, the Lean project in `lean/`, and finite checks, audit records and release tools in `verification/`. The mathematical guides are in `docs/`.
+The Lean project is in `lean/`. Finite checks, audit records and release tools are in `verification/`. The mathematical guides are in `docs/`.
 
 ## Reproduce and package
 
@@ -78,22 +78,7 @@ python3 lean/verify.py
 
 The first command checks the public package and manifests. The finite diagnostics use only Python's standard library. Lean verification additionally needs elan and the pinned toolchain/dependencies; follow the [Lean setup instructions](lean/README.md). Its default output is available through `lean/build/verification/`; the preserved results are in `lean/verification-summary.json`.
 
-Maintainers rebuilding the paper should use a Git checkout. First run:
-
-```bash
-python3 verification/tools/build_paper.py
-```
-
-This needs a supported LaTeX engine (`latexmk`, `pdflatex`, or `tectonic`). Inspect the regenerated [PDF](paper/manuscript.pdf) before intentionally updating the release record:
-
-```bash
-python3 verification/tools/repository.py refresh
-python3 verification/tools/repository.py export
-```
-
-Rebuilding can change PDF metadata and therefore its hash. `refresh` deliberately records the reviewed public files and requires a Git checkout; it is not part of checking the original release. The export command verifies the recorded files and their compilation binding, then writes `github.zip` and `public-source.tar.gz` under `.local/build/releases/`. It does not upload or submit them.
-
-An optional local submission edition can use separate metadata from the ignored `.local/arxiv/metadata.json`. Running `python3 verification/tools/build_paper.py --edition arxiv` keeps that edition's source, PDF and submission archive under the ignored `.local/arxiv/` directory; those files are excluded from public exports.
+To export the verified companion, run `python3 verification/tools/repository.py export`. It writes `.local/build/releases/github.zip` and checks the archive against the release manifest. Maintainers can run `python3 verification/tools/repository.py refresh` after reviewing changes to the companion.
 
 The [CI workflow](https://github.com/Myyura/math/actions/workflows/two-colour-verify.yml) runs package and finite checks in one job and Lean verification in another. The latter prepares the environment with the [official Lean Action](https://github.com/leanprover/lean-action) and runs the repository's full verifier. It uses the official mathlib cache and disables reuse of GitHub project caches. Live results are listed in [GitHub Actions](https://github.com/Myyura/math/actions/workflows/two-colour-verify.yml); the successful verification recorded above is the latest local run.
 

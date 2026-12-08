@@ -19,20 +19,6 @@
 !/docs/effective-reduction.md
 !/docs/formalization.md
 !/docs/provenance.md
-!/paper/
-/paper/*
-!/paper/README.md
-!/paper/formalization-notes.md
-!/paper/submission-notes.md
-!/paper/manuscript.pdf
-!/paper/tex/
-/paper/tex/*
-!/paper/tex/main.tex
-!/paper/tex/metadata.tex
-!/paper/tex/references.bib
-!/paper/tex/sections/
-/paper/tex/sections/*
-!/paper/tex/sections/*.tex
 !/lean/
 /lean/*
 !/lean/README.md
@@ -67,7 +53,6 @@
 !/verification/tools/
 /verification/tools/*
 !/verification/tools/repository.py
-!/verification/tools/build_paper.py
 # Generated output is never part of the public source artifact.
 **/.DS_Store
 **/__pycache__/

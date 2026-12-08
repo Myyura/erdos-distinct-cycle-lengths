@@ -1,9 +1,16 @@
-"""Verify the five-graph lower bound in baseline-bounds.tex using exact arithmetic."""
+"""Verify the five-graph packing with exact arithmetic and optionally compare the printed table."""
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations
+import json
 from pathlib import Path
+import re
+
+
+HERE = Path(__file__).resolve().parent
+V1_TABLE = HERE / "v1" / "five-graph-table.json"
+V2_TABLE = HERE / "inputs" / "five-graph-table.json"
 
 
 def graphs():
@@ -69,6 +76,15 @@ def printed_rows(tex, templates, spectra):
             assert int(edge_count) == len(templates[name]) and int(rank) == r
             pairs = ",".join(f"({s},{m})" for s, m in sorted(histogram.items()))
             assert counts == f"${pairs}$"
+    else:
+        entries = re.findall(r"\\mathtt\{(\w+)\}&(\d+)&(\d+)&([^\n]+)", tex)
+        if entries:
+            assert sorted(row[0] for row in entries) == sorted(templates)
+            for name, edge_count, rank, counts in entries:
+                r, histogram = spectra[name]
+                assert int(edge_count) == len(templates[name]) and int(rank) == r
+                assert re.findall(r"(\d+):(\d+)", counts) == [
+                    (str(s), str(m)) for s, m in sorted(histogram.items())]
     for cells in rows:
         if current:
             name, left, right, density = cells
@@ -79,26 +95,45 @@ def printed_rows(tex, templates, spectra):
             assert len(cells) == 8
             for i in (0, 4):
                 name, left, right, density = cells[i:i + 4]
+                if not name:
+                    assert not any((left, right, density))
+                    continue
                 yield (name, Fraction(int(left), 80), Fraction(int(right), 80),
                        Fraction(int(density), 10000))
 
 
-def main():
+def data_rows(table_path, templates, spectra):
+    table = json.loads(table_path.read_text(encoding="utf-8"))
+    assert table["columns"] == ["graph", "left", "right", "density"]
+    assert set(table["graphs"]) == set(templates)
+    for name, edges in templates.items():
+        rank, counts = spectra[name]
+        assert table["graphs"][name] == {
+            "edges": len(edges), "rank": rank,
+            "cycles": [list(pair) for pair in sorted(counts.items())],
+        }
+    return [(name, Fraction(u), Fraction(v), Fraction(w))
+            for name, u, v, w in table["rows"]]
+
+
+def main(default_table=V2_TABLE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", nargs="?", type=Path,
-                        default=Path(__file__).resolve().parent / "inputs" / "five-graph-table.tex",
-                        help="file containing the marked five-graph table")
+                        default=default_table,
+                        help="certificate JSON, or a marked manuscript TeX table to compare")
     table_path = parser.parse_args().table
     if not __debug__:
         parser.error("verification requires Python assertions; run without -O")
     templates = graphs()
     spectra = {name: cycles(edges) for name, edges in templates.items()}
-    expected = {
-        "T": {3: 1}, "B": {2: 3}, "K": {3: 4, 4: 3},
-        "Q": {4: 6, 6: 16, 8: 6}, "Pet": {5: 12, 6: 10, 8: 15, 9: 20},
-    }
-    assert all(spectra[name][1] == counts for name, counts in expected.items())
-    rows = list(printed_rows(table_path.read_text(encoding="utf-8"), templates, spectra))
+    if table_path.suffix.lower() == ".json":
+        rows = data_rows(table_path, templates, spectra)
+    else:
+        rows = list(printed_rows(table_path.read_text(encoding="utf-8"), templates, spectra))
+        reference = V1_TABLE if len(rows) == 18 else V2_TABLE
+        assert rows == data_rows(reference, templates, spectra), "printed scaling rows differ"
+    if default_table == V1_TABLE:
+        assert len(rows) == 18, "the v1 certificate has 18 rows"
     rank = cost = Fraction(0)
     changes = defaultdict(Fraction, {Fraction(0): Fraction(0)})
     for name, u, v, w in rows:

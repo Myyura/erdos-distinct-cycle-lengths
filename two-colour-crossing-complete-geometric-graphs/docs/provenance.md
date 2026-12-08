@@ -4,7 +4,7 @@ This repository presents the complete-geometric-graph reduction, its mathematica
 
 ## Manuscript and supported argument
 
-The public [manuscript](../paper/manuscript.pdf), [theorem statement](theorem.md), [proof guide](proof-guide.md), [effective-reduction supplement](effective-reduction.md), and [formalization statement](formalization.md) describe the supported argument and its verification scope. The manuscript is prepared from the mathematical proof and checked formal interfaces; an earlier unpublished draft served as a reference rather than a publication-ready source.
+The public [arXiv manuscript](https://arxiv.org/abs/2610.31719), [theorem statement](theorem.md), [proof guide](proof-guide.md), [effective-reduction supplement](effective-reduction.md), and [formalization statement](formalization.md) describe the supported argument and its verification scope. The manuscript is prepared from the mathematical proof and checked formal interfaces; an earlier unpublished draft served as a reference rather than a publication-ready source.
 
 The supported formal reduction makes these explicit choices:
 

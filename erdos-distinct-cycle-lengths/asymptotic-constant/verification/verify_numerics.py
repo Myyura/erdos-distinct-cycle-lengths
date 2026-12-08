@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--kernel-replay", action="store_true",
                         help="also run all 57 upstream finite checks with one worker")
     args = parser.parse_args()
-    run(HERE / "verify_five_graphs.py", INPUTS / "five-graph-table.tex", cwd=HERE)
+    run(HERE / "verify_five_graphs.py", INPUTS / "five-graph-table.json", cwd=HERE)
     run(HERE / "verify_rescaled_lower.py", cwd=HERE)
     run(HERE / "verify_trapezoid_upper.py", cwd=HERE)
     for name, digest in ARCHIVES.items():

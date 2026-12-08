@@ -2,45 +2,25 @@
 
 Zhe Zhang, Zekun Wang and Renwen Tian. These authors contributed equally to this work.
 
-## Revised manuscript
+## Verification for the arXiv v2 manuscript
 
-The companion gives the Lean statements for Theorems 1.1–1.3, the nine-row five-graph certificate of Section 5, and the rescaled packing and convex price integral of Section 7. The theorem index identifies the hypotheses in the formal deductions of the two numerical bounds. [Theorem index](lean/REVISED.md) · [Verification scripts and inputs](verification/)
+The Lean project and verification scripts accompany the manuscript with the prescribed-order big-O estimate and the interval $1.5752<C<1.5766$. [Paper on arXiv](https://arxiv.org/abs/2611.39523) [Theorem index by v2 number](lean/REVISED.md) · [Lean build instructions](lean/) · [Numerical verification and inputs](verification/)
 
-## Paper and certificates for arXiv v1
+| Result in v2 | Where to check it |
+| --- | --- |
+| Theorems 1.1–1.3. The limit, bounds on $f_s(n)$ and the packing and price characterizations of $C^2$. | [Three main theorems in Lean](lean/DistinctCycleLengths/CurrentPaper.lean) · [Source build and axiom audit](verification/README.md#rebuilding-the-lean-proofs) |
+| Section 5. The nine-row packing on five graphs excludes the Lai–Liu value. | [Lean proof](lean/DistinctCycleLengths/V2FiveGraph.lean) · [Five-graph table data](verification/inputs/five-graph-table.json) · [Exact check](verification/verify_five_graphs.py) |
+| Proposition 7.1. The printed lower bound is $C>1.575237$. | [Appendix A packing replay, 964 fixed rows](verification/verify_rescaled_lower.py) · [Lean deduction and its fixed-layer hypothesis, 969 fixed rows](lean/REVISED.md#numerical-interval) |
+| Corollary 7.2. The two-state price gives $C<1.57659245849$. | [Appendix B price integral](verification/verify_trapezoid_upper.py) · [Lean catalogue check and off-catalogue hypothesis](lean/REVISED.md#numerical-interval) |
 
-The authors submitted version 1 of this preprint to arXiv on 29 November 2026 in Combinatorics (math.CO). [arXiv:2611.39523](https://arxiv.org/abs/2611.39523)
-
-Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bounds on the asymptotic coefficient $C$, and Appendix A gives the full five-graph packing for the lower bound. [Read the paper (PDF)](paper/arxiv-v1.pdf) · [LaTeX source](paper/source/main.tex)
-
-## Lean formalization of arXiv v1
-
-All 23 numbered theorems, lemmas and corollaries in v1 have Lean proofs. The theorem index links each manuscript number to its public declaration. The replay checks the arithmetic certificate and compiles and audits all proof sources under a single-process memory guard. [Theorem index and build instructions](lean/) · [Verification script](verification/verify.sh)
-
-## Verify the five-graph packing
-
-From this directory, run the verifier with Python 3.10 or later. It uses the standard library.
+From this directory, run the following with Python 3.10 or later to reproduce the five-graph table and both numerical bounds.
 
 ```sh
-python3 -I -B verification/v1/verify_certificate.py
+python3 -I -S -B verification/verify_numerics.py
 ```
 
-The script reads the 18 scaling intervals printed in Appendix A, enumerates the cycles of the five graphs and checks the packing density on all 53 intervals between consecutive endpoints. It uses rational arithmetic for the comparison $4(R-M)=15680687/6400000>2.45>22/9$, where $R$ and $M$ are the integrated rank and edge length. A successful run prints
+The verification guide also gives the separate checks for Appendix C. [Numerical output](verification/results/revised-numerics.txt) · [Lean audit record](verification/results/revised-lean-audit.txt)
 
-```text
-18 rows, 53 intervals, maximum density 1
-R = 969991/800000, M = 614361/1024000, 4(R-M) = 15680687/6400000
-```
+## arXiv v1
 
-[Certificate files for arXiv v1 (permanent link)](https://github.com/Myyura/math/tree/9fc379f81651af0f1f41469dabac81a0f961383c/asymptotic-constant/certificates) · [Verification script](verification/v1/verify_certificate.py) · [Certificate input](verification/v1/certificate.tex) · [Appendix in the manuscript source](paper/source/certificate.tex)
-
-## Build the paper
-
-From this directory, with pdfLaTeX, Latin Modern and PGF/TikZ installed, run
-
-```sh
-cd paper/source
-pdflatex main.tex
-pdflatex main.tex
-```
-
-The output is `paper/source/main.pdf`. The references are included in the source.
+The first version uses an 18-row packing certificate and its own theorem numbering. [v1 on arXiv](https://arxiv.org/abs/2611.39523v1) · [v1 theorem index](lean/V1.md) · [v1 packing certificate](verification/v1/)

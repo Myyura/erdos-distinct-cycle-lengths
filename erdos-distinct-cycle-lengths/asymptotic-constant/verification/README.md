@@ -1,14 +1,14 @@
-# Lean 4 companion and verification scripts
+# Verification scripts and certificates for arXiv v2
 
-This directory accompanies the revised article *The asymptotic constant in Erdős’s problem on distinct cycle lengths*, by Zhe Zhang, Zekun Wang and Renwen Tian. The [theorem index](../lean/REVISED.md) uses the numbering of the manuscript with the prescribed-order big-O bound. It lists the hypotheses of the two numerical deductions in Section 7. [Lean sources](../lean/DistinctCycleLengths/) · [Axiom audit](../lean/Audit.lean)
+This directory accompanies the arXiv v2 manuscript *The asymptotic constant in Erdős’s problem on distinct cycle lengths*, by Zhe Zhang, Zekun Wang and Renwen Tian. The [theorem index](../lean/REVISED.md) uses the numbering of the manuscript with the prescribed-order big-O bound. Theorems 1.1–1.3 have Lean proofs. For the Section 7 interval, the Lean lower bound uses a fixed-layer density comparison and the upper bound uses the cycle-weight theorem for off-catalogue kernels. The table below links the finite checks for the printed bounds. [Lean sources](../lean/DistinctCycleLengths/) · [Axiom audit](../lean/Audit.lean)
 
-The [Appendix C offprint](kernel-weights.pdf) and its [standalone TeX source](kernel-weights.tex) give the structural proof used in Corollary 7.2. The identical text is part of Appendix C in the accompanying supplementary material.
+The structural proof for Corollary 7.2 is in Appendix C of the v2 supplementary material. Its kernel estimate is stated in §1, equation (1). [Paper on arXiv](https://arxiv.org/abs/2611.39523)
 
 The first arXiv version has a separate [18-row five-graph packing certificate](v1/).
 
 ## Reproducing the finite computations
 
-Use the repository revision printed in reference [15]. Run the commands below from `erdos-distinct-cycle-lengths/asymptotic-constant/verification/` with Python 3.10 or later. The graph tables, rational parameters and witness distributions are included. [Download the repository](https://github.com/Myyura/math/archive/refs/heads/main.zip) · [All inputs](inputs/)
+Use the repository revision printed in reference [15]. Run the commands below from `erdos-distinct-cycle-lengths/asymptotic-constant/verification/` with Python 3.10 or later. The graph tables, rational parameters and witness distributions are included. [All inputs](inputs/)
 
 ```sh
 python3 -I -S -B verify_numerics.py
@@ -19,7 +19,7 @@ The first command checks the five-graph table and both numerical bounds in Secti
 
 | Article location | Download and source | What is checked |
 |---|---|---|
-| §5, five graphs | [Printed table](inputs/five-graph-table.tex) · [Verifier](verify_five_graphs.py) | Edge subsets forming cycles, the nine scaling intervals, their superposed densities and exact profit. |
+| §5, five graphs | [Five-graph table data](inputs/five-graph-table.json) · [Verifier](verify_five_graphs.py) | Edge subsets forming cycles, the nine scaling intervals, their superposed densities and exact profit. |
 | Proposition 7.1 and Appendix A | [Rescaled witness](verify_rescaled_lower.py) · [Packing inputs](inputs/packing-certificate.zip) | Physical graph laws, the upper cycle density and the rational bounds for capacity, demand, supply and profit. |
 | Corollary 7.2 and Appendix B | [Trapezoid sum](verify_trapezoid_upper.py) · [Two-state inputs](inputs/two-state-certificate.zip) | Unit expected edge loads, mean intercepts, products of the two-state labels and an upper bound on the price integral. |
 | Appendix C, finite kernel catalogue | [Independent census archive](inputs/kernel-census.zip) | Equality of the generated and certified sets of graph isomorphism classes, at each rank and order. |
@@ -33,7 +33,7 @@ Keeping the 896 affine and dilational fixed laws together with all 3,150 moving 
 
 ### Five graphs and the packing lower bound
 
-For the five-graph example, the verifier sums the jumps at all 25 distinct endpoints. The 24 bounded intervals have maximum density one. The first two attain one and the remaining intervals have density at most 1144/1149. The density vanishes above 81/25. The rank and cost give the exact profit 70379887/28725000. [Five-graph verifier](verify_five_graphs.py)
+The default input contains the exact rational table in JSON. To compare it row by row with the v2 arXiv source, pass the extracted source file to `verify_five_graphs.py`, for example `python3 -I -S -B verify_five_graphs.py /path/to/article.tex`. The verifier sums the jumps at all 25 distinct endpoints. The 24 bounded intervals have maximum density one. The first two attain one and the remaining intervals have density at most 1144/1149. The density vanishes above 81/25. The rank and cost give the exact profit 70379887/28725000. [Five-graph verifier](verify_five_graphs.py)
 
 Appendix A retains 964 fixed and 3,150 moving rows. It omits the five-dimensional simplex, tilted-sphere and product-of-spheres distributions and writes each three-dimensional box as six equal tetrahedra. The check integrates the residual density and its first moment on 45,647 intervals, proves that the reservoir covers the short-cycle demand and scales both metric lengths and packing mass by $199949/200000$. The rescaled profit exceeds the appendix's exact $L$ and gives **$C>1.575237740911354$**. [Exact replay](verify_rescaled_lower.py)
 
@@ -58,7 +58,7 @@ python3 -B check_fixed_cycle_histograms.py --all
 python3 -I -S -B verify_fixed_majorants.py
 ```
 
-The Lean declaration combining the numerical endpoints takes the fixed coarse and fine capacity inequalities and the off-catalogue kernel theorem as inputs. The finite fixed-row checks above support the 969-row lower-bound comparison. Appendix A proves its stated bound with the rescaled 964-row witness. Appendix C proves the universal upper-bound input using its finite witnesses. [Lean declaration](../lean/DistinctCycleLengths/CurrentPhysicalInterval.lean) · [Appendix C](kernel-weights.pdf)
+The Lean declaration combining the numerical endpoints takes the fixed coarse and fine capacity inequalities and the off-catalogue kernel theorem as inputs. The finite fixed-row checks above support the 969-row lower-bound comparison. Appendix A proves its stated bound with the rescaled 964-row witness. Appendix C proves the universal upper-bound input using its finite witnesses. [Lean declaration](../lean/DistinctCycleLengths/CurrentPhysicalInterval.lean)
 
 ### Two-state upper bound
 
@@ -136,6 +136,6 @@ The second command replays the numerical certificates, compiles the Lean modules
 
 For the journal verification, `../verification/verify.sh --journal` also runs the original 57 finite checks, the independent fixed-row comparisons, the two-gap families and the character and reserve checks before compiling Lean. The independent isomorphism census uses nauty and has a separate command under “Independent kernel census.”
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 472 audited declarations and gives the SHA-256 digest of the public proof sources.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 481 audited declarations and gives the SHA-256 digest of the public proof sources.
 
-The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.
+The [v1 theorem index](../lean/V1.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

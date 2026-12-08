@@ -2,7 +2,7 @@
 
 The central obligation is to encode the source cut while accounting for **every edge of the complete target graph**. The proof supplies lower and upper bounds with a common, explicitly computable baseline. A strict gap then turns those bounds into one decision instance.
 
-Read the [theorem statement](theorem.md) first. The [manuscript](../paper/manuscript.pdf) develops the mathematical argument. The [effective-reduction supplement](effective-reduction.md) gives the deterministic construction and encoding details used with the formal development.
+Read the [theorem statement](theorem.md) first. The [arXiv manuscript](https://arxiv.org/abs/2610.31719) develops the mathematical argument. The [effective-reduction supplement](effective-reduction.md) gives the deterministic construction and encoding details used with the formal development.
 
 ## Manuscript notation after the 26 October revision
 
