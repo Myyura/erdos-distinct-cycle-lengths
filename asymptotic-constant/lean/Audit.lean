@@ -335,3 +335,7 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14.Ledger.tetra_credit
 #print axioms DistinctCycleLengths.V2K14.Ledger.primitiveAt_real
 #print axioms DistinctCycleLengths.V2K14.Ledger.marginal_fee
+#print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.source_rows
+#print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.count
+#print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.mask_count
+#print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.actual_marginals

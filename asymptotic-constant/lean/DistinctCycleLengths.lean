@@ -61,3 +61,4 @@ public import DistinctCycleLengths.V2K14MovingReservoir
 public import DistinctCycleLengths.CurrentLedgerWindow
 public import DistinctCycleLengths.CurrentQuadrature
 public import DistinctCycleLengths.V2K14BandCredit
+public import DistinctCycleLengths.V2K14MovingMidSpectra
