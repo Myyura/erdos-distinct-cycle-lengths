@@ -25,7 +25,7 @@ Put $r=|E(G)|-|V(G)|+1$. Throughout this note,
  \kappa=1699/2000,\qquad \beta=1557/2000,\qquad
  s=2\kappa/\beta=3398/1557.
 \]
-For $0<w\le1/2$ put $\F(w)=(8/3-\kappa)w-\kappa w\log_2 w$,
+For $w>0$ put $\F(w)=(8/3-\kappa)w-\kappa w\log_2 w$,
 and put $\F(0)=0$. Write $\Cyc(G)$ for the simple cycles of $G$,
 viewed as edge sets.
 
@@ -52,12 +52,21 @@ There are no edges among the last three vertices. The four higher-rank
 members have direct metric labels. As constituents in the induction
 they retain their individual lower bounds.
 
-We impose one more condition for the induction. If $Z$ is the
-binary cycle space, then for every nonzero linear functional
-$\chi:Z\to\mathbb F_2$ it requires
-$\sum_{Q:\chi(Q)=1}w_Q\ge1$. Write $\Psi(G)$ for the maximum of
-$\sum_Q\F(w_Q)$ under this and the edge and weight conditions. A
-witness with $\Psi(G)\ge sr$ will be called strong. For the final price
+For each intermediate bridgeless loopless multigraph $H$, write $Z(H)$ for its
+binary cycle space and $\Psi(H)$ for the maximum of $\sum_Q\F(w_Q)$
+over nonnegative weights with unit edge loads and
+$\sum_{Q:\chi(Q)=1}w_Q\ge1$ for every nonzero character
+$\chi:Z(H)\to\mathbb F_2$. Each cycle contains an edge, so $w_Q\le1$.
+For distinct edges $e,f$ their coordinates differ on $Z(H)$ exactly
+when some simple cycle contains just one of them, since even edge
+sets split into simple cycles. In a 3-edge-connected graph, deleting $f$ leaves $e$
+on a cycle, so the coordinates of every pair differ. Taking $e,f$ on $Q$ in such a graph gives
+\[
+  1\le\sum_{P:\chi_e(P)\ne\chi_f(P)}w_P
+     =2-2\sum_{P:\,e,f\in P}w_P,\qquad w_Q\le\tfrac12.
+\]
+Thus on the physical kernels $\Psi$ is also the maximum with the cap
+$1/2$ imposed. A witness of score at least $sr$ is called strong. For the final price
 the article uses only (1), multiplying its score by $\beta/\kappa$ to
 obtain $2r$. Appendix B of the supplementary material checks metric
 labels directly on all 8,036 catalogue graphs.
@@ -75,8 +84,9 @@ Kernels&1&2&8&49&484&7,488\\
 \bottomrule
 \end{tabular}
 \end{center}
-At rank nine, for every kernel other than $J,W_9$, finite weights
-satisfy the load conditions and have score at least
+At rank nine, every kernel other than $J,W_9$ has weights in
+$[0,1/2]$ with unit load on every edge and odd load at least one
+for every nonzero character. Their score is at least
 $18\kappa_0/\beta+17084222678/10^{12}$ at $\kappa_0=849/1000$.
 For fixed weights and any $u,v>0$ one has
 \[
@@ -101,7 +111,7 @@ triple, so all three-edge cuts are trivial precisely when the number
 of such triples equals the number of cubic vertices. Canonical
 labelling identifies the resulting graphs with the finite witnesses.
 This exhausts all orders in the stated ranks. To test weights on a
-representative, enumerate its binary even edge sets. A nonempty set
+representative, enumerate its binary even edge sets. A nonempty even edge set
 $Q$ is a simple cycle precisely when the subspace of even sets
 supported in $Q$ has dimension one: a nonsimple even set splits
 into at least two edge-disjoint cycles. In cycle-space coordinates
@@ -134,14 +144,20 @@ For an intermediate graph of rank $i$ put
  \end{aligned}
 \]
 The reserve $\Gamma(H)=\Psi(H)-A(i)$ measures the gain in
-the structural gluing lemmas. The remaining shortfall is
+the structural gluing lemmas, using the intermediate score defined in
+Section~\ref{kw:statement}. The remaining shortfall is
 $D(i)-\Gamma(H)$. Proper two- and three-sums and parallel restorations
-transport $A$ and permit the indicated reserves to be added. The
+transport $A$ and add the available reserves. If one factor is strong
+and the other has nonnegative reserve, their sum is strong because
+$D$ decreases with rank. If both are strong, the same conclusion follows from
+$D(i)+D(j)-D(i+j-\ell)=2d-\mu\ell>0$ for each rank loss
+$\ell\in\{1,2\}$. Thus in testing a weak child only constituents
+with their nonnegative catalogue reserves, polygons and bonds remain. The
 rank-three through rank-eight primes supply at least $g(i-2)$, with
 $g=0.046964$; the two exceptional rank-nine primes supply $7g$.
 For $W_{10}$ and $W_{11}$ the deficits below $D(j)$ are at most
 $\delta_{10}=0.006067144039$ and $\delta_{11}=0.000989478627$.
-An additional rigid atom contributes at least $g$, exceeding either
+In such a child an additional rigid atom contributes at least $g$, exceeding either
 deficit even at $D(9)$. If the sole rigid piece is $W_j$, gluing
 preserves its reserve. Since $D(i)=D(j)-\mu(i-j)$, it suffices for
 $i\ge j+\lceil\delta_j/\mu\rceil$. The remaining triangle parents
@@ -153,7 +169,27 @@ a strong witness on each such kernel except the named $W_{11}$.
 
 \paragraph{Gluing witnesses with character constraints.}
 Here are the score identities and the character check used in the
-induction. At a two-sum, the cycles using the distinguished edge of
+induction. A polygon of rank one has a single cycle of weight one,
+with score $\F(1)=8/3-\kappa=A(1)$. In the three-edge parallel bond
+each of its three two-edge cycles has weight $1/2$. Its score is
+$3\F(1/2)=4=A(2)$, and each nonzero character is one on precisely
+two of the three cycles. A bond with more edges follows by successive
+parallel restorations as described below.
+
+To split a simple rigid torso along a proper three-edge cut, replace the
+opposite shore by a cubic cap. Each shore has at least three vertices, since
+two vertices of minimum degree three have at least four outgoing edges.
+The three ends on each shore are distinct, since deleting at most two
+ends cannot separate the remaining vertices from the opposite shore.
+The capped graph is simple and 3-connected. While the cap remains,
+project paths in the torso after any two deletions. If the cap and at
+most one shore vertex are removed and two components remain, some
+component has at most one outgoing cut edge. Removing its opposite end
+when present, along with the deleted shore vertex, separates that
+component in the original torso. Thus both capped factors are rigid
+and smaller, and iteration ends at kernels.
+
+At a two-sum, the cycles using the distinguished edge of
 each factor have total weight $t=1$. Pair these cycles across the
 sum. At a three-edge cut, the cycles through a cubic cap fall into
 three classes according to the pair of ports they use. Their masses
@@ -162,8 +198,8 @@ only within a common class. In a class of mass $t$, give the cycle
 obtained from factors of weights $x,y$ the weight $xy/t$. Splitting a
 crossing cycle at the interface recovers the two factors uniquely.
 The row and column sums are $x$ and $y$, so all edge loads are
-preserved, including those on the three cut edges. Since $y\le t$,
-the new weights satisfy the cap. Write $c=8/3-\kappa$. Summation of
+preserved, including those on the three cut edges. Write $c=8/3-\kappa$.
+Summation of
 $\F(xy/t)$ over one class gives the sum of the two class scores minus
 $t(c-\kappa\log_2 t)$. The loss is $c$ at a two-sum and
 $3(c+\kappa)/2=4$ at a three-edge cut. These are exactly
@@ -199,8 +235,8 @@ odd mass is at least one.
 
 Finally, on restoring a second parallel copy of an edge, split each
 weight $w$ using that edge into two weights $w/2$, one for each copy,
-and give the two-edge cycle weight $1/2$. Edge loads and the cap
-are preserved. A nonzero character even on the new two-edge cycle descends
+and give the two-edge cycle weight $1/2$. Both copies have unit load and all other edge loads are
+preserved. A nonzero character even on the new two-edge cycle descends
 to a nonzero character on the original cycle space. A character odd there gets $1/2$ on
 that cycle and $1/2$ from the split weights. The score increases by
 $\kappa+\F(1/2)=\kappa+4/3=A(r+1)-A(r)$. Suppressing a
@@ -242,8 +278,11 @@ to the cut, since the restored edge would then have a deleted endpoint.
 The same argument applies to every tree edge with a private vertex on
 each side. A leaf with no private vertex must be a parallel bond and
 consumes an edge mark, since two original real parallel edges would
-contradict simplicity of $G$. Thus every tree edge separates the two
-mark owners, including a possible parallel leaf. The tree is a path
+contradict simplicity of $G$. The other mark cannot be a retained
+pole of that leaf, since it was already adjacent to the suppressed
+endpoint in $G-xy$. If both marks lie in the leaf, its two poles separate the
+two restored endpoints from the rest. Thus every tree edge separates
+the two mark owners, including a possible parallel leaf. The tree is a path
 when it has more than one node. An $S$ leaf would have a private
 degree-two vertex, contrary to the minimum degree of $H$.
 
@@ -251,11 +290,8 @@ degree-two vertex, contrary to the minimum degree of $H$.
 Suppose $xyz$ is a triangle. The surviving route $xzy$ forces $z$ into
 every genuine separator between the expanded marks. Each new parallel
 pair meets $z$, since a replacement edge joins $z$ to the other
-remaining neighbour of the suppressed endpoint. Two marks in one
-parallel leaf would require both new edges to join $z$ to the same
-vertex $u$. In $G$ the pair $\{z,u\}$ would then separate $x,y$ from
-the rest, unless $G$ has only these four vertices. Both possibilities
-are excluded. Thus all seams have pole pair $\{z,u\}$ for some $u$.
+remaining neighbour of the suppressed endpoint. Thus all seams have
+pole pair $\{z,u\}$ for some $u$.
 In an inner $S$ the two virtual edges are distinct spokes at $z$.
 The rest of this cycle is one edge, as a longer real path has a private
 degree-two vertex. An internal $P$ has one real edge and two virtual
@@ -713,16 +749,9 @@ coordinate. Each edge coordinate and $\eta$ are then independent
 over $\mathbb F_2$. Every nonzero character takes value one with
 probability $1/2$, except $\eta$ itself, for which that probability
 is one. Convex mixtures of these laws preserve the edge and character
-constraints. In the present 3-edge-connected graph the cap also
-follows. For distinct edges $e,f$ of $Q$, the functional
-$\chi_e+\chi_f$ is nonzero: deleting $f$ leaves $e$ on a cycle.
-Its odd load is the total weight of cycles using exactly one of $e,f$.
-The two unit loads give
-\[
- 1\le 2-2\sum_{P:\,e,f\in P}w_P,\qquad w_Q\le\tfrac12 .
-\]
-The cap therefore applies also to cycles omitted in a lower estimate
-for the score.
+constraints. The cap on every cycle, including those omitted
+from a score estimate, follows from the two-edge character inequality
+in Section~\ref{kw:statement}.
 
 \paragraph{Wheels.}
 For $W_n$ take independent fair bits on its $n$ rim edges. The spokes
@@ -783,11 +812,14 @@ for the boundary contribution. Monotonicity of $\F$ up to $1/2$ and
 \[
             \Psi(G)-sr\ge S_{\rm end}-B_0-sc+k(\sigma-s).
 \]
-Here $\sigma-s=\mu>0$. A uniform positive bound at $k=21$ extends
-to every larger $k$ in the family. For the remaining finite windows
-the one-piece construction uses actual marginals on finite graphs.
-The finite marginal bounds give a strictly positive excess in the bounded
-cases and at the starting length of each long one-piece fan.
+Since $\sigma-s=\mu>0$, the bound is strictly positive for
+\[
+ k\ge k_0=\max\left\{21,1+
+       \left\lfloor\frac{B_0+sc-S_{\rm end}}{\mu}\right\rfloor\right\}.
+\]
+The threshold depends on the rooted core. Below $k_0$, the one-piece
+fans still allowed by the triangle debt bound have actual cycle
+marginals with score greater than $sr$.
 
 \paragraph{Two rim gaps.}
 Let $h\le k$ be the numbers of new vertices in the two gaps, and let
@@ -797,6 +829,7 @@ $h+k+t=p+2$ gives
 \[
                          r=6+h+k+t.
 \]
+Since $r\ge17$ and $t\le4$, at least one gap is positive.
 For $K_{3,3}+W_4$ the remaining ranks satisfy $r\le21$, hence
 $h+k\le15$. For $K_{3,3}+K_{3,3}$ we have $r\le29$. If $h>0$,
 the two cores meet only at the hub. The five nonhub vertices of either
@@ -828,9 +861,10 @@ pattern with multiplicity one. For a full rim use a tagged edge
 between the true terminal vertices and lift it back to the entire
 path. Otherwise use tagged hub edges for the terminal runs. This
 also handles two simultaneous through paths. Sum the weights of
-identical lifted cycles before evaluating $\F$. In the one-gap affine
-distributions the conditioning character is chosen outside the span
-of the two outer bits, preserving their joint uniform law. Thus the
+identical lifted cycles before evaluating $\F$. In the two-piece
+charts with a single positive gap, each conditioning character used
+for a nonuniform law lies outside the span of the two outer bits,
+preserving their joint uniform law. Thus the
 finite comparison uses the actual cycles and supplies the required
 witness on every remaining two-piece fan.
 \section{Local comparisons on a square or a pentagon}
@@ -893,7 +927,7 @@ and the load conditions give the source upper bound
 For the optimal parent it is attained with $w_P=bz(P)h(P)$.
 Indeed the full-character constraints imply the cap in a
 3-edge-connected graph, by the two-edge argument of
-Section~\ref{kw:fan-distributions}. A positive feasible point is
+Section~\ref{kw:statement}. A positive feasible point is
 obtained by sampling uniform even sets and partitioning them into
 simple cycles. The outcome consisting of $P$ alone gives $P$ positive
 weight. Strict positivity at an optimum follows from the infinite
@@ -1202,15 +1236,13 @@ Each actual edge deletion has a witness $w^e$ with full edge loads
 and character constraints. Lift cycles through any suppressed
 degree-two vertices and put $w_Q^e=0$ for cycles using $e$.
 Define $w_Q=N^{-1}\sum_e w_Q^e$. Each edge receives unit load in the
-$N$ deletions that retain it, hence also in $w$. The cap
-also holds: a cycle of length at least three occurs in at most
-$m-3$ deletions. For a nonzero character its restriction can vanish
+$N$ deletions that retain it, hence also in $w$. For a nonzero character its restriction can vanish
 on at most one deletion cycle space: the annihilator of that
 codimension-one space is the span of the deleted edge character,
 and distinct edges have distinct nonzero characters in a
 3-edge-connected graph. Thus the parent character gets load at least
-one. These facts allow the logarithmic comparison to be made on
-actual parent cycles.
+one. The two-edge character inequality in Section~\ref{kw:statement}
+gives the cap on $G$.
 
 \paragraph{The entropy inequality.}
 Write $a=\kappa/\ln 2$. For each $e\notin Q$ choose a reference
@@ -1388,17 +1420,31 @@ positive deficit, at $n=21$, gives
  D\le (21/5)(1-20 A_*)=93867414669/125000000000<33/25 .
 \]
 
-At the parameters of the present assertion the cap and deletion
-analysis gives $S(w^e)\ge s(r-1)$ for every edge in this mixed
-case, including child rank nine. In the two-cap comparison the
-mixed rank-five end has $\Gamma\ge0.1824934567346$, with deletion
-surplus exceeding $0.003201749692$. The marked wheel and other
-rank-nine exceptions have the forbidden triangle or square described
-in the preceding pentagon reduction. For a composite singleton of
-rank nine, the two-leaf argument in Section~\ref{kw:ring-rows}
-applies under the same forbidden triangle and low-square hypotheses.
-It is these exclusions and the
-cap estimates that establish the deletion premise in this case.
+It remains to justify $S(w^e)\ge s(r-1)$ for every deletion. Its
+compressed graph is simple by triangle-freeness. If it has several
+SPQR nodes, both ends are rigid. Apply the end test of
+Section~\ref{kw:ring-rows}, now also excluding any entirely real
+all-cubic pentagon. Ranks three and four give no end. Every remaining
+rank-five end has reserve at least $.1824934567346$. A weak end of
+rank at least six supplies at least $4g$ by adding ordinary atom
+reserves, and each named exception individually supplies more
+than $4g$. The smaller of these two end bounds, counted twice,
+exceeds $D(9)$ by more than $.003201749692$.
+
+For a singleton rigid torso, an ordinary prime is strong by the
+induction or the rank-nine census. The marked restorations of
+$J,W_9,W_{10},W_{11}$ have a forbidden triangle or square. A retained
+mark raises at most one old degree, and an edge mark subdivides one
+old edge. In the triangle $(0,3,14)$ of $J$, one subdivision
+leaves a new cubic vertex and at least one of the two old cubic
+vertices on the resulting square. Two edge marks are disjoint and in a
+wheel can hit at most four triangles. For a composite torso of
+rank nine the two-leaf argument in Section~\ref{kw:ring-rows} applies
+under the same triangle and square exclusions. At rank $i\ge10$ the
+ordinary atom reserves add to at least $g(i-2)\ge8g>D(9)$.
+A strong atom or an exceptional wheel accompanied by another atom
+is covered by Section~\ref{kw:induction}. These cases exhaust the
+deletions in the mixed comparison.
 Since $r=m-n+1$, \eqref{kw:mixed-gain} yields
 \[
  (m-1)\bigl(\Psi(G)-sr\bigr)> s-aD

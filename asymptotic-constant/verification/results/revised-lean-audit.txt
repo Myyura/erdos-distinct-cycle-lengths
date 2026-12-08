@@ -1,12 +1,12 @@
 Lean kernel audit for the revised manuscript
-Proof-source SHA-256: 42e428716a8a1600843ca2b5aa88c0cf428bf5d2c5c9f6ae13bb3c1330e7379b
+Proof-source SHA-256: 699e9dbe47656c88154d5550f49597968db9d2ba460d98d0a8fc8c8166ae2087
 Source-hash input: for each public Lean source in path order, relative UTF-8 path, NUL, raw SHA-256 of its contents.
 Toolchain: leanprover/lean4:v4.34.1
 mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Project Lean sources, including the import root and audit: 2789
-Public declarations in the axiom audit: 449
+Project Lean sources, including the import root and audit: 7948
+Public declarations in the axiom audit: 469
 Transitive axioms: Classical.choice, Quot.sound, propext
-checked Audit.lean (1915 MiB sampled RSS)
+checked Audit.lean (2505 MiB sampled RSS)
 
 The public import root and Audit.lean were compiled against kernel-checked
 project dependencies. The Section 7 declarations retain explicit graph
@@ -628,5 +628,51 @@ Run verification/verify.sh for a clean proof-source build.
  Classical.choice,
  Quot.sound]
 'DistinctCycleLengths.V2.TwoState.Hull.square_separator_hits_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.moving_tree_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.interval_of_fixed_and_off_catalogue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.moving_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.four_decimal_lower_of_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.proposition_7_1_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.GroupChecks.verified_affine_histograms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.bounds_from_source_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.native_maxima' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.capCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.bipartite_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.tetra_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Simplex.centered_quartic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Simplex.quadratic_round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Census.rank_nine_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Census.rank_nine_six_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.polygon_odd_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.three_roads_odd_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.off_catalogue_entropy_of_cubic_short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source114_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source898_marginals' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

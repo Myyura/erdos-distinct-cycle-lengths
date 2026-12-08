@@ -35,6 +35,27 @@ For the five-graph example, the verifier sums the jumps at all 25 distinct endpo
 
 For Appendix A, `fixed.py` reconstructs 969 fixed graph laws. The joint edge lengths determine each cycle marginal, including multiplicities. The quadratic envelopes give 49,052 integration breakpoints and 15,365 capacity cells. The 3,150 additional laws account for 937,833 cycle occurrences. With contributions rounded up to multiples of 10⁻²³, all cells satisfy capacity and the minimum remaining capacity is 19685128160025/10²³. Profit and freed demand are rounded down, and occupation of the supply interval is rounded up. The resulting lower bound is **C > 1.575237708669818346654938**. [Fixed layer](certificates/packing/fixed.py) · [Moving layer](certificates/packing/moving.py) · [Complete packing archive](inputs/packing-certificate.zip)
 
+To check the moving histogram source against the original graph data, run `python3 -B generate_k14_physical_groups.py --words --physical --check`. Lean matches all 3,106 affine rows and 44 prescribed rows to the physical capacity register. [Moving capacity theorem](../lean/DistinctCycleLengths/V2K14MovingConfirmed.lean)
+
+### Fixed graph marginals
+
+Appendix A derives how the edge laws induce the cycle densities. Three checks cover the 969 fixed laws.
+
+| Fixed graph laws | Comparison |
+| --- | --- |
+| 896 affine and dilation laws | Enumerate the binary cycle space on the original graphs, retain the connected two-regular supports and recover the endpoint multiplicities. The 19,007,503 cycles give 81,502 endpoint groups. The published jumps agree at every rational endpoint, including rows with directed rounding. [Independent verifier](check_fixed_cycle_histograms.py) · [Counts and digest](certificates/fixed-affine-histograms.json) |
+| 71 simplex, spherical, tilt, box and product laws | Walk the physical cycles. Use normalized B-splines for the simplices, cut boxes by a half-space for sums of uniform variables, and bracket the spherical radii with rationals. Compare the resulting densities to the published upper polynomials on every common interval by exact Bernstein bounds. This checks 79,930 cycles and 22,542 intervals. [Verifier](verify_fixed_majorants.py) · [Output](results/revised-fixed-majorants.txt) |
+| Two prescribed laws | On the specified $K_{3,3}$ and $K_4$, Lean verifies the complete sets of 15 and seven cycles, their common positive metric laws, and the uniform band of each cycle. [Physical distributions](../lean/DistinctCycleLengths/V2K14FixedPrescribed.lean) · [Native row comparison](../lean/DistinctCycleLengths/V2K14PrescribedSources.lean) |
+
+From this directory run
+
+```sh
+python3 -B check_fixed_cycle_histograms.py --all
+python3 -I -S -B verify_fixed_majorants.py
+```
+
+The Lean declaration combining the numerical endpoints takes the fixed coarse and fine capacity inequalities and the off-catalogue kernel theorem as inputs. The finite fixed-row checks above and the packing completion in Appendix A establish the lower-bound comparison. Appendix C proves the universal upper-bound input using its finite witnesses. [Lean declaration](../lean/DistinctCycleLengths/CurrentPhysicalInterval.lean) · [Appendix C](kernel-weights.pdf)
+
 ### Two-state upper bound
 
 The finite metric catalogue contains the 8,032 kernels at ranks three through eight and four exceptions. The verifier uses diagonal interpolation on 8,000 entries and explicit distributions on actual cycles for 36. The area calculation retains 805 products, including the empty product, and 72 points on the upper hull. It sums the area between each exposed line and the common exponential, adding an upper bound on the discarded small-slope contribution. The resulting bound **∫ q ≤ 2.4856437801652563 < (1.57659245849)²** gives the stated upper bound when combined with the gluing and irreducible-kernel proofs in Appendices B and C of the supplementary material. [Diagonal witnesses](certificates/two-state/diagonal.py) · [Two-state checks](certificates/two-state/two_state.py) · [Directed integration](certificates/two-state/integration.py) · [Parameters](inputs/two-state-parameters.json)
@@ -85,13 +106,20 @@ Several local comparisons in Appendix C can be located directly in the JSON rece
 | Mixed degrees | 19 | The strong and weak comparisons examine 216 and 193 cyclic degree words, respectively, with 16,614 and 4,625 search nodes. The analytic tail bounds start at lengths 33 and 16. |
 | Triangle mean increment | 32–34 | The three directed partitions have 1,714, 287 and 1,742 terminal boxes, respectively. They establish increments greater than 2.1964, 2.2132 and 2.2212 for the unrestricted, one-cubic-corner and two-cubic-corner hypotheses. |
 
-The full-precision residual witness can be regenerated with `python3 -B generate_residual_packing.py` from this directory. Its 49,280 pieces use integer Bernstein controls on a rational mesh. Lean checks the order of the intervals and evaluates the credit, long-chain demand and available supply of the resulting measure. The theorem index records the remaining comparison with the physical cycle laws. [Residual witness](../lean/DistinctCycleLengths/CurrentResidualPacking.lean) · [Theorem index](../lean/REVISED.md)
+The full-precision residual witness can be regenerated with `python3 -B generate_residual_packing.py` from this directory. Its 49,280 pieces use integer Bernstein controls on a rational mesh. Lean checks the order of the intervals and evaluates the credit, long-chain demand and available supply of the resulting measure. The theorem index records the remaining fixed-layer comparison with the physical cycle laws. [Residual witness](../lean/DistinctCycleLengths/CurrentResidualPacking.lean) · [Theorem index](../lean/REVISED.md)
 
 ## Rebuilding the Lean proofs
 
 The supplementary catalogue reserves can be reproduced with `python3 -B check_catalogue_reserves.py`. The calculation checks character loads and rational entropy lower bounds for all 8,036 entries. [Catalogue reserve output](results/revised-catalogue-reserves.txt)
 
 The 567 Lean modules supporting the non-numerical results were rebuilt in an empty project output directory with the pinned dependencies. [Source-build record](results/revised-core-build.txt)
+
+To rebuild only Theorems 1.1–1.3 and print their transitive axioms, run the following from the Lean project. The checker compiles their project dependencies serially in a fresh directory.
+
+```sh
+lake exe cache get $(python3 ../verification/check_lean.py --main-theorems --imports)
+lake env python3 ../verification/check_lean.py --main-theorems
+```
 
 Use the Lean toolchain and mathlib revision pinned in the [Lean project](../lean/). On macOS or Linux, starting in that directory, run
 
@@ -102,6 +130,8 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 449 audited declarations and gives the SHA-256 digest of the public proof sources.
+For the journal verification, `../verification/verify.sh --journal` also runs the original 57 finite checks, the independent fixed-row comparisons, the two-gap families and the character and reserve checks before compiling Lean. The independent isomorphism census uses nauty and has a separate command under “Independent kernel census.”
+
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 469 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

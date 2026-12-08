@@ -20,7 +20,7 @@ AXIOM = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depen
 def imports(path):
     return MODULE.findall(path.read_text())
 
-def proof_order():
+def proof_order(main_only=False):
     files = {".".join(p.relative_to(ROOT).with_suffix("").parts): p
              for p in (ROOT / "DistinctCycleLengths").rglob("*.lean")}
     order = {}
@@ -31,10 +31,22 @@ def proof_order():
             if dep.startswith("DistinctCycleLengths."):
                 visit(dep)
         order[name] = files[name]
+    if main_only:
+        visit("DistinctCycleLengths.CurrentMainAudit")
+        return list(order.values())
     for dep in imports(ROOT / "DistinctCycleLengths.lean"):
         visit(dep)
-    if set(order) != set(files):
-        sys.exit(f"Modules missing from the verification root: {sorted(set(files) - set(order))}")
+    extras = set(files) - set(order)
+    if extras and (ROOT.parents[1] / ".git").exists():
+        # The research checkout can contain unfinished, untracked proof modules.
+        # Every committed module must still be reachable from the public root.
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "DistinctCycleLengths"], cwd=ROOT
+        ).split(b"\0")
+        extras &= {".".join(Path(os.fsdecode(p)).with_suffix("").parts)
+                   for p in tracked if p.endswith(b".lean")}
+    if extras:
+        sys.exit(f"Modules missing from the verification root: {sorted(extras)}")
     return [*order.values(), ROOT / "DistinctCycleLengths.lean", ROOT / "Audit.lean"]
 
 def read_rss(pid):
@@ -79,8 +91,8 @@ def check(path, build, lean, env):
     print(f"checked {rel} ({peak / 1024**2:.0f} MiB sampled RSS)", flush=True)
     return output
 
-def audit(output):
-    expected = re.findall(r"^#print axioms (\S+)$", (ROOT / "Audit.lean").read_text(), re.M)
+def audit(output, source=ROOT / "Audit.lean"):
+    expected = re.findall(r"^#print axioms (\S+)$", source.read_text(), re.M)
     reports = dict(AXIOM.findall(output))
     if not expected or reports.keys() != set(expected):
         sys.exit(f"Incomplete axiom report\n{output}")
@@ -90,12 +102,14 @@ def audit(output):
     print(f"Audited {len(expected)} declarations. Dependencies: {', '.join(sorted(used))}")
 
 if __name__ == "__main__":
-    order = proof_order()
-    if sys.argv[1:] == ["--imports"]:
+    args = sys.argv[1:]
+    if any(arg not in {"--imports", "--main-theorems"} for arg in args):
+        sys.exit("usage: check_lean.py [--main-theorems] [--imports]")
+    main_only = "--main-theorems" in args
+    order = proof_order(main_only)
+    if "--imports" in args:
         print(" ".join(sorted({dep for p in order for dep in imports(p) if dep.startswith("Mathlib.")})))
         sys.exit(0)
-    if sys.argv[1:]:
-        sys.exit("usage: check_lean.py [--imports]")
     if sys.platform not in {"linux", "darwin"}:
         sys.exit("The resident-memory guard supports Linux and macOS.")
     if sys.platform == "darwin":
@@ -108,4 +122,4 @@ if __name__ == "__main__":
         env = dict(os.environ, LEAN_PATH=str(build) + os.pathsep + os.environ["LEAN_PATH"])
         for source in order:
             output = check(source, build, lean, env)
-        audit(output)
+        audit(output, order[-1])
