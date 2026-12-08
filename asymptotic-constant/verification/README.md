@@ -4,7 +4,14 @@ This directory accompanies the revised article *The asymptotic constant in Erdő
 
 ## Reproducing the results
 
-With Python 3.10 or later, run the following from this directory.
+Reference [15] links to a fixed revision on the `lean/revised-paper` branch. To obtain the sources, clone that branch, then check out the revision printed in [15].
+
+```sh
+git clone --branch lean/revised-paper https://github.com/Myyura/erdos-distinct-cycle-lengths.git
+cd erdos-distinct-cycle-lengths
+```
+
+From `asymptotic-constant/verification/`, with Python 3.10 or later, run
 
 ```sh
 python3 -I -S -B verify_numerics.py

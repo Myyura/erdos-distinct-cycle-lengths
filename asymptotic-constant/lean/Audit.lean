@@ -332,3 +332,6 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2Completion.QuadPiece.credit_exact
 #print axioms DistinctCycleLengths.V2Completion.QuadPiece.demand_exact
 #print axioms DistinctCycleLengths.V2Completion.QuadPiece.directed
+#print axioms DistinctCycleLengths.V2K14.Ledger.tetra_credit
+#print axioms DistinctCycleLengths.V2K14.Ledger.primitiveAt_real
+#print axioms DistinctCycleLengths.V2K14.Ledger.marginal_fee
