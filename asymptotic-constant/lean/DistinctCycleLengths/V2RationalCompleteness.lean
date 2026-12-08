@@ -1,7 +1,7 @@
 module
 public import DistinctCycleLengths.V2RationalCapacity
 
-/-! Theorem 5.4. Approximation by feasible finite rational tables, with a
+/-! Theorem 4.4. Approximation by feasible finite rational tables, with a
 common scale interval and with no increase in cost. -/
 @[expose] public section
 namespace DistinctCycleLengths.V2

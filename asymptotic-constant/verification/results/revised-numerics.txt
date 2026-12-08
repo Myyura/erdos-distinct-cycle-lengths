@@ -1,9 +1,16 @@
-Command: python3 -I -S -B verify_numerics.py --kernel-replay
+Command: python3 -I -S -B verify_numerics.py
 Exit status: 0
-Finite upstream commands: 57 passed (one worker)
 
 9 rows, 24 intervals, maximum density 1
 R = 281789/229800, M = 23504871/38300000, 4(R-M) = 70379887/28725000
+964 fixed rows, 3150 moving rows, 45647 integration intervals
+demand <= 11464455680842102187779/100000000000000000000000000, supply >= 999999999999999999999999/100000000000000000000000000
+rank >= 248200622208051462835/10^20
+profit >= 248137377927925659347/10^20
+scale = 199949/200000, rescaled profit > original L
+C > 1.575237740911354
+805 products, 72 hull points, 2162688 trapezoids on [0,33].
+Area <= 2.4856437801253596
 physical fixed 0 104
 physical fixed 250 14803
 physical fixed 500 19437

@@ -37,7 +37,7 @@ theorem lemma_3_6 : ∃ c : ℝ, 0 < c ∧
   linarith only [div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left mono (show (0:ℝ) ≤ 24*256000+58 by norm_num)) kp.le]
 
-/-- The matching conclusion with precisely the floored denominator of Lemma 4.1. -/
+/-- The matching conclusion with precisely the floored denominator of Lemma 6.1. -/
 theorem lemma_4_1 : ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop,
     Paper.deficit n ≤ B * Real.sqrt n / (⌊Paper.logScale n⌋₊ : ℝ) := by
   obtain ⟨n₀,_,bound⟩ := DistinctCycleLengths.theorem_1_2.2 1 zero_lt_one

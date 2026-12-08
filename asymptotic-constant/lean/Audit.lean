@@ -476,3 +476,12 @@ import DistinctCycleLengths.V2C8AllRaw
 #print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.native_signs
 #print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source207_dominated
 #print axioms DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source751_dominated
+#print axioms DistinctCycleLengths.CurrentPaper.proposition_4_1
+#print axioms DistinctCycleLengths.CurrentPaper.lemma_4_3
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_4_4
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_4_5
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_4_6
+#print axioms DistinctCycleLengths.CurrentPaper.corollary_4_7
+#print axioms DistinctCycleLengths.CurrentPaper.lemma_6_1
+#print axioms DistinctCycleLengths.CurrentPaper.proposition_7_1
+#print axioms DistinctCycleLengths.CurrentPaper.prescribed_order_of_packing_and_kernel

@@ -3,7 +3,7 @@ module
 public import DistinctCycleLengths.V2Packing
 public import Mathlib.Algebra.Order.Archimedean.Basic
 
-/-! The geometric bins and capacity estimate in the proof of Theorem 5.4. -/
+/-! The geometric bins and capacity estimate in the proof of Theorem 4.4. -/
 @[expose] public section
 namespace DistinctCycleLengths.V2.Rounding
 open MeasureTheory Set Finset

@@ -13,13 +13,13 @@ python3 -I -S -B verify_numerics.py
 python3 -I -S -B verify_two_gap_fans.py
 ```
 
-The first command checks the five-graph table and both numerical bounds in Section 7. It checks both ZIP digests, extracts each archive to a separate temporary directory and compares the Python files it runs against the published sources. The second command replays the revised two-gap calculation of Appendix C. [Section 6 and Section 7 output](results/revised-numerics.txt) · [Two-gap output](results/revised-two-gap-fans.txt)
+The first command checks the five-graph table and both numerical bounds in Section 7. It runs the rescaled packing and uniform trapezoid computations in Appendices A and B, then replays the alternative certificates used by Lean. Both input ZIP files are SHA-256 pinned. The legacy certificate sources in the archives are checked against their readable copies. The second command replays the revised two-gap calculation of Appendix C. [Section 5 and Section 7 output](results/revised-numerics.txt) · [Two-gap output](results/revised-two-gap-fans.txt)
 
 | Article location | Download and source | What is checked |
 |---|---|---|
-| §6, five graphs | [Printed table](inputs/five-graph-table.tex) · [Verifier](verify_five_graphs.py) | Edge subsets forming cycles, the nine scaling intervals, their superposed densities and exact profit. |
-| Proposition 7.1 and Appendix A | [Packing archive](inputs/packing-certificate.zip) · [Readable Python sources](certificates/packing/) | Physical graph laws, the upper cycle density and the rational bounds for capacity, demand, supply and profit. |
-| Corollary 7.2 and Appendix B | [Two-state archive](inputs/two-state-certificate.zip) · [Readable Python sources](certificates/two-state/) | Unit expected edge loads, mean intercepts, products of the two-state labels and an upper bound on the price integral. |
+| §5, five graphs | [Printed table](inputs/five-graph-table.tex) · [Verifier](verify_five_graphs.py) | Edge subsets forming cycles, the nine scaling intervals, their superposed densities and exact profit. |
+| Proposition 7.1 and Appendix A | [Rescaled witness](verify_rescaled_lower.py) · [Packing inputs](inputs/packing-certificate.zip) | Physical graph laws, the upper cycle density and the rational bounds for capacity, demand, supply and profit. |
+| Corollary 7.2 and Appendix B | [Trapezoid sum](verify_trapezoid_upper.py) · [Two-state inputs](inputs/two-state-certificate.zip) | Unit expected edge loads, mean intercepts, products of the two-state labels and an upper bound on the price integral. |
 | Appendix C, finite kernel catalogue | [Independent census archive](inputs/kernel-census.zip) | Equality of the generated and certified sets of graph isomorphism classes, at each rank and order. |
 | Appendix C, two rigid pieces | [Two-gap verifier](verify_two_gap_fans.py) · [Two-state input](inputs/two-state-certificate.zip) | Feasible weights on actual cycles of each prime fan in the required rank and gap ranges. |
 
@@ -27,19 +27,21 @@ The first two certificate archives can also be run independently. Extract the ch
 
 ### An affine witness for the abstract's lower bound
 
-Keeping the 896 affine and dilational fixed laws together with all 3,150 moving laws gives a second witness for $C>1.5752$. Each fixed cycle is uniform on its interval between the two endpoint lengths. Summing these densities leaves 29,053 constant residual intervals. The long-chain demand is below 0.003277 and the short reservoir supplies more than 0.009999. The resulting rational profit exceeds $1.575202464375549^2$. Proposition 7.1 uses all 969 fixed laws for its stronger endpoint. Run `python3 -I -S -B verify_affine_lower.py` here to reproduce the affine witness. [Exact fractions](results/revised-affine-lower.txt) · [Verifier](verify_affine_lower.py)
+Keeping the 896 affine and dilational fixed laws together with all 3,150 moving laws gives a second witness for $C>1.5752$. Each fixed cycle is uniform on its interval between the two endpoint lengths. Summing these densities leaves 29,053 constant residual intervals. The long-chain demand is below 0.003277 and the short reservoir supplies more than 0.009999. The resulting rational profit exceeds $1.575202464375549^2$. Appendix A uses 964 fixed laws for the stronger printed endpoint. Run `python3 -I -S -B verify_affine_lower.py` here to reproduce the affine witness. [Exact fractions](results/revised-affine-lower.txt) · [Verifier](verify_affine_lower.py)
 
 ### Five graphs and the packing lower bound
 
 For the five-graph example, the verifier sums the jumps at all 25 distinct endpoints. The 24 bounded intervals have maximum density one. The first two attain one and the remaining intervals have density at most 1144/1149. The density vanishes above 81/25. The rank and cost give the exact profit 70379887/28725000. [Five-graph verifier](verify_five_graphs.py)
 
-For Appendix A, `fixed.py` reconstructs 969 fixed graph laws. The joint edge lengths determine each cycle marginal, including multiplicities. The quadratic envelopes give 49,052 integration breakpoints and 15,365 capacity cells. The 3,150 additional laws account for 937,833 cycle occurrences. With contributions rounded up to multiples of 10⁻²³, all cells satisfy capacity and the minimum remaining capacity is 19685128160025/10²³. Profit and freed demand are rounded down, and occupation of the supply interval is rounded up. The resulting lower bound is **C > 1.575237708669818346654938**. [Fixed layer](certificates/packing/fixed.py) · [Moving layer](certificates/packing/moving.py) · [Complete packing archive](inputs/packing-certificate.zip)
+Appendix A retains 964 fixed and 3,150 moving rows. It omits the five-dimensional simplex, tilted-sphere and product-of-spheres distributions and writes each three-dimensional box as six equal tetrahedra. The check integrates the residual density and its first moment on 45,647 intervals, proves that the reservoir covers the short-cycle demand and scales both metric lengths and packing mass by $199949/200000$. The rescaled profit exceeds the appendix's exact $L$ and gives **$C>1.575237740911354$**. [Exact replay](verify_rescaled_lower.py)
+
+The original archive also reproduces the 969-fixed-row witness used by Lean. With its 3,150 moving rows it gives **$C>1.575237708669818346654938$**. The finite fixed graph comparisons for this witness are detailed below. [Fixed layer](certificates/packing/fixed.py) · [Moving layer](certificates/packing/moving.py)
 
 To check the moving histogram source against the original graph data, run `python3 -B generate_k14_physical_groups.py --words --physical --check`. Lean matches all 3,106 affine rows and 44 prescribed rows to the physical capacity register. [Moving capacity theorem](../lean/DistinctCycleLengths/V2K14MovingConfirmed.lean)
 
 ### Fixed graph marginals
 
-Appendix A derives how the edge laws induce the cycle densities. Three checks cover the 969 fixed laws.
+For the Lean deduction from the original 969-row fixed witness, the following checks compare the physical laws to the polynomial envelopes.
 
 | Fixed graph laws | Comparison |
 | --- | --- |
@@ -54,11 +56,11 @@ python3 -B check_fixed_cycle_histograms.py --all
 python3 -I -S -B verify_fixed_majorants.py
 ```
 
-The Lean declaration combining the numerical endpoints takes the fixed coarse and fine capacity inequalities and the off-catalogue kernel theorem as inputs. The finite fixed-row checks above and the packing completion in Appendix A establish the lower-bound comparison. Appendix C proves the universal upper-bound input using its finite witnesses. [Lean declaration](../lean/DistinctCycleLengths/CurrentPhysicalInterval.lean) · [Appendix C](kernel-weights.pdf)
+The Lean declaration combining the numerical endpoints takes the fixed coarse and fine capacity inequalities and the off-catalogue kernel theorem as inputs. The finite fixed-row checks above support the 969-row lower-bound comparison. Appendix A proves its stated bound with the rescaled 964-row witness. Appendix C proves the universal upper-bound input using its finite witnesses. [Lean declaration](../lean/DistinctCycleLengths/CurrentPhysicalInterval.lean) · [Appendix C](kernel-weights.pdf)
 
 ### Two-state upper bound
 
-The finite metric catalogue contains the 8,032 kernels at ranks three through eight and four exceptions. The verifier uses diagonal interpolation on 8,000 entries and explicit distributions on actual cycles for 36. The area calculation retains 805 products, including the empty product, and 72 points on the upper hull. It sums the area between each exposed line and the common exponential, adding an upper bound on the discarded small-slope contribution. The resulting bound **∫ q ≤ 2.4856437801652563 < (1.57659245849)²** gives the stated upper bound when combined with the gluing and irreducible-kernel proofs in Appendices B and C of the supplementary material. [Diagonal witnesses](certificates/two-state/diagonal.py) · [Two-state checks](certificates/two-state/two_state.py) · [Directed integration](certificates/two-state/integration.py) · [Parameters](inputs/two-state-parameters.json)
+The finite metric catalogue contains the 8,032 kernels at ranks three through eight and four exceptions. The verifier uses diagonal interpolation on 8,000 entries and explicit distributions on actual cycles for 36. An integer deficit budget exhausts all 805 products below the exponential threshold, including the empty product. The finite hull has 72 vertices. Appendix B bounds the convex price by its chords on a uniform mesh of width $2^{-16}$ up to 33 and integrates the remaining exponential tail. The directed rational computation gives **$\int q\le 2.4856437801253596 < (1.57659245849)^2$**. The Lean area proof uses adaptive chords and an exponential tail after 40. Combining the price with gluing and the irreducible-kernel theorem gives the upper bound on $C$. [Uniform-mesh replay](verify_trapezoid_upper.py) · [Lean area](../lean/DistinctCycleLengths/V2CertifiedArea.lean) · [Diagonal witnesses](certificates/two-state/diagonal.py) · [Generator parameters](inputs/two-state-parameters.json)
 
 ### Independent kernel census
 

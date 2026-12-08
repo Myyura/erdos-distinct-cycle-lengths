@@ -4,7 +4,7 @@ import all DistinctCycleLengths.Certificate
 import all DistinctCycleLengths.CertificateDensity
 import all DistinctCycleLengths.CertificateFamily
 
-/-! The nine-row packing in Section 6. We use the certified graph templates and
+/-! The nine-row packing in Section 5. We use the certified graph templates and
 their enumerated cycle measures from version 1. The coordinate changes below
 convert its integer row representation to the units in the new table. -/
 @[expose] public section

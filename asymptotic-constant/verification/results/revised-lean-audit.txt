@@ -1,17 +1,22 @@
 Lean kernel audit for the revised manuscript
-Proof-source SHA-256: b9e2086328e13fb6ae2cced2d0f063fa31d83cb3e325935e5081fbf5704b9db7
+Proof-source SHA-256: 5b16793ae9277e137f064ce8298f3caaa50a0ad01f3396153cd5bcc2751a05e7
 Source-hash input: for each public Lean source in path order, relative UTF-8 path, NUL, raw SHA-256 of its contents.
 Toolchain: leanprover/lean4:v4.34.1
 mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Project Lean sources, including the import root and audit: 8048
-Public declarations in the axiom audit: 472
+Project Lean sources, including the import root and audit: 8049
+Public declarations in the axiom audit: 481
 Transitive axioms: Classical.choice, Quot.sound, propext
-checked Audit.lean (2510 MiB sampled RSS)
-
-The public import root and Audit.lean were compiled against kernel-checked
-project dependencies. The Section 7 declarations retain explicit graph
-hypotheses. See lean/REVISED.md for the exact scope of the numerical bounds.
-Run verification/verify.sh for a clean proof-source build.
+Replay: changed modules, the import root and the full axiom audit were recompiled against the checked imports of revision 20fd174.
+checked DistinctCycleLengths/V2FiveGraph.lean (1674 MiB sampled RSS)
+checked DistinctCycleLengths/V2Packing.lean (1628 MiB sampled RSS)
+checked DistinctCycleLengths/V2OptimalPrice.lean (1687 MiB sampled RSS)
+checked DistinctCycleLengths/V2RationalRounding.lean (1620 MiB sampled RSS)
+checked DistinctCycleLengths/V2RationalCompleteness.lean (1642 MiB sampled RSS)
+checked DistinctCycleLengths/V2BlockTruncation.lean (1670 MiB sampled RSS)
+checked DistinctCycleLengths/CurrentCutoffMatching.lean (1708 MiB sampled RSS)
+checked DistinctCycleLengths/CurrentNumbering.lean (2416 MiB sampled RSS)
+checked DistinctCycleLengths.lean (2516 MiB sampled RSS)
+checked Audit.lean (2507 MiB sampled RSS)
 
 'DistinctCycleLengths.extremal_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistinctCycleLengths.rank_le_twice_sqrt_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -681,5 +686,16 @@ Run verification/verify.sh for a clean proof-source build.
  Classical.choice,
  Quot.sound]
 'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source751_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.corollary_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.proposition_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.prescribed_order_of_packing_and_kernel' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

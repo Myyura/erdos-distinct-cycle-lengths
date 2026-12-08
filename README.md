@@ -4,7 +4,7 @@ How many edges can a simple graph on $n$ vertices have if no two cycles have the
 
 ## Revised manuscript
 
-The companion gives the Lean statements for Theorems 1.1–1.3, the nine-row five-graph certificate, and the packing and price calculations in Section 7. The theorem index identifies the hypotheses in the formal deductions of the two numerical bounds. [Theorem index](asymptotic-constant/lean/REVISED.md) · [Verification scripts and inputs](asymptotic-constant/verification/)
+The companion gives the Lean statements for Theorems 1.1–1.3, the nine-row five-graph certificate of Section 5, and the rescaled packing and convex price integral of Section 7. The theorem index identifies the hypotheses in the formal deductions of the two numerical bounds. [Theorem index](asymptotic-constant/lean/REVISED.md) · [Verification scripts and inputs](asymptotic-constant/verification/)
 
 ## Paper and certificates for arXiv v1
 

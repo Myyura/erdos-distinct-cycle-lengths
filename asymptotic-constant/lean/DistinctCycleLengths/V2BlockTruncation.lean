@@ -151,7 +151,7 @@ def tailSeed (B : ℕ) (hB : 1 ≤ B) : TailSeed B :=
 
 def blockGap (B : ℕ) (hB : 1 ≤ B) : ℝ := (tailSeed B hB).gain
 
-/-- Theorem 5.5. Irrespective of the number of distinct graph types, bounding
+/-- Theorem 4.5. Irrespective of the number of distinct graph types, bounding
 the rank of every cyclic block creates a strict uniform profit gap. -/
 theorem theorem_5_5 (B : ℕ) (hB : 1 ≤ B) :
     0 < blockGap B hB ∧ ∀ {I : Type} [Countable I] (F : MetricFamily I), F.Admissible →
@@ -162,7 +162,7 @@ theorem theorem_5_5 (B : ℕ) (hB : 1 ≤ B) :
   intro I _ F adm cap R M rank cost bounded
   exact (tailSeed B hB).countable_gap F adm cap rank cost bounded
 
-/-- Corollary 5.7. Every cycle price has at least the same explicit gain
+/-- Corollary 4.7. Every cycle price has at least the same explicit gain
 beyond 2B. -/
 theorem corollary_5_7 (B : ℕ) (hB : 1 ≤ B) {p : ℝ → ℝ} (price : IsCyclePrice p) :
     blockGap B hB ≤ ∫ t in Ioi (2*(B:ℝ)), p t := (tailSeed B hB).price_tail price

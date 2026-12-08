@@ -66,7 +66,7 @@ private theorem near_packing {a : ℝ} (ha : a < sharpCoefficient^2) :
   rw [cost,eq_div_iff pos.ne']
   ring
 
-/-- Proposition 5.1. Both the profit and the cost-normalized rank have
+/-- Proposition 4.1. Both the profit and the cost-normalized rank have
 least upper bound equal to the square of the discrete graph coefficient. -/
 theorem proposition_5_1 :
     IsLUB packingProfits (sharpCoefficient^2) ∧ IsLUB packingRatios (sharpCoefficient^2) := by
@@ -164,7 +164,7 @@ theorem finite_price_bound {I : Type} [Fintype I] (F : MetricFamily I)
   exact (integral_mono_measure cap (ae_of_all _ fun t => Set.indicator_nonneg
     (fun z _ => price.nonnegative z) t) iq).trans_eq (integral_indicator measurableSet_Ioi)
 
-/-- Lemma 5.3 (weak duality) for every Borel cycle price, including
+/-- Lemma 4.3 (weak duality) for every Borel cycle price, including
 unbounded integrable prices. -/
 theorem lemma_5_3 {p : ℝ → ℝ} (price : IsCyclePrice p) :
     sharpCoefficient^2 ≤ ∫ t in Ioi 0, p t := by

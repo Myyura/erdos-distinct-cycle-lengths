@@ -1,4 +1,4 @@
-"""Replay Sections 6 and 7 of the revised article from the bundled inputs."""
+"""Replay Sections 5 and 7 of the revised article from the bundled inputs."""
 
 import argparse
 from hashlib import sha256
@@ -27,6 +27,8 @@ def main():
                         help="also run all 57 upstream finite checks with one worker")
     args = parser.parse_args()
     run(HERE / "verify_five_graphs.py", INPUTS / "five-graph-table.tex", cwd=HERE)
+    run(HERE / "verify_rescaled_lower.py", cwd=HERE)
+    run(HERE / "verify_trapezoid_upper.py", cwd=HERE)
     for name, digest in ARCHIVES.items():
         archive = INPUTS / (name + ".zip")
         if sha256(archive.read_bytes()).hexdigest() != digest:

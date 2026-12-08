@@ -11,7 +11,7 @@ open Filter Set Finset MeasureTheory MetricFamily Mesh
 open scoped Classical Topology
 noncomputable section
 
-/-- Theorem 5.6. The minimizing Borel representative covers every graph at
+/-- Theorem 4.6. The minimizing Borel representative covers every graph at
 every positive edge vector and lies between zero and two everywhere. -/
 theorem theorem_5_6 :
     ∃ p : ℝ → ℝ, IsCyclePrice p ∧ (∀ t, p t ≤ 2) ∧
