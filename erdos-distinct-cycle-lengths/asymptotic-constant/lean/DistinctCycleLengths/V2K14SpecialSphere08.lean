@@ -1,0 +1,20 @@
+module
+public import DistinctCycleLengths.V2K14SpecialGirth
+
+@[expose] public section
+namespace DistinctCycleLengths.V2K14Fixed
+open V2K14.Girth MeasureTheory Finset Set MetricFamily
+set_option maxRecDepth 16000
+set_option maxHeartbeats 6000000
+
+private def sphereRow32Floor : FloorTable := ⟨[111896,124504,115048,115048,124504,115048,115048,122928,115048,115048,124504,115048,115048,113472,124504,124504,115048,124504,115048,115048,115048],[[146104],[133496,21600],[142952,31056,18448],[31056,142952],[21600,133496,0,0,18448],[0,0,0,0,0,0,142952],[18448,0,142952,0,0,0,27904],[0,0,0,0,0,0,0,0,135072],[0,0,0,0,0,0,0,0,0,142952],[0,27904,0,0,142952],[0,18448,0,0,133496,0,0,0,0,0,18448],[0,0,0,0,0,0,0,0,0,0,0,0,142952],[0,18448,0,0,0,142952,0,0,0,0,0,0,27904],[0,0,0,0,29480,0,0,0,0,0,144528],[0,0,0,0,18448,0,20024,0,0,0,133496],[0,0,18448,0,0,0,133496,0,0,0,20024],[0,0,27904,0,0,0,0,142952],[0,0,18448,0,0,0,0,133496,0,0,0,18448],[0,0,0,0,18448,0,0,27904,0,0,0,142952],[0,0,0,20024,0,0,0,0,142952,0,0,27904],[0,0,0,0,0,27904,0,18448,0,0,0,0,0,142952]]⟩
+private theorem sphereRow32Checks : sphereCheck sphereRow32 sphereRow32Floor := by decide +kernel
+theorem sphereRow32Head : sphereClear sphereRow32 :=
+  sphereCleared (r:=sphereRow32) (c:=sphereRow32Floor) sphereRow32Checks
+
+private def sphereRow33Floor : FloorTable := ⟨[79576000,77546000,77546000,77546000,77546000,77546000,77546000,75516000,77546000,79576000,77546000,75516000],[[81674000],[83704000,4128000],[83704000,4128000,6158000],[4128000,83704000],[4128000,83704000,0,0,6158000],[6158000,0,83704000],[0,0,0,0,0,0,0,83704000],[8188000,0,85734000,0,0,0,8188000],[0,6158000,8188000,0,83704000],[0,0,4128000,0,0,0,81674000],[0,0,6158000,0,0,0,83704000,4128000],[0,8188000,0,0,0,85734000,8188000]]⟩
+private theorem sphereRow33Checks : sphereCheck sphereRow33 sphereRow33Floor := by decide +kernel
+theorem sphereRow33Head : sphereClear sphereRow33 :=
+  sphereCleared (r:=sphereRow33) (c:=sphereRow33Floor) sphereRow33Checks
+
+end DistinctCycleLengths.V2K14Fixed

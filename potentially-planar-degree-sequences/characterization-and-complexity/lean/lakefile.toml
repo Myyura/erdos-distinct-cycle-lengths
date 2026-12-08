@@ -1,0 +1,14 @@
+name = "planarDegreeSequences"
+version = "0.1.0"
+defaultTargets = ["PlanarDegreeSequences"]
+
+[[require]]
+name = "sparseEgBridge"
+path = "packages/sparse"
+
+[[require]]
+name = "wagnerBridge"
+path = "packages/planarity"
+
+[[lean_lib]]
+name = "PlanarDegreeSequences"

@@ -1,0 +1,701 @@
+Lean kernel audit for the revised manuscript
+Proof-source SHA-256: 5b16793ae9277e137f064ce8298f3caaa50a0ad01f3396153cd5bcc2751a05e7
+Source-hash input: for each public Lean source in path order, relative UTF-8 path, NUL, raw SHA-256 of its contents.
+Toolchain: leanprover/lean4:v4.34.1
+mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
+Project Lean sources, including the import root and audit: 8049
+Public declarations in the axiom audit: 481
+Transitive axioms: Classical.choice, Quot.sound, propext
+Replay: changed modules, the import root and the full axiom audit were recompiled against the checked imports of revision 20fd174.
+checked DistinctCycleLengths/V2FiveGraph.lean (1674 MiB sampled RSS)
+checked DistinctCycleLengths/V2Packing.lean (1628 MiB sampled RSS)
+checked DistinctCycleLengths/V2OptimalPrice.lean (1687 MiB sampled RSS)
+checked DistinctCycleLengths/V2RationalRounding.lean (1620 MiB sampled RSS)
+checked DistinctCycleLengths/V2RationalCompleteness.lean (1642 MiB sampled RSS)
+checked DistinctCycleLengths/V2BlockTruncation.lean (1670 MiB sampled RSS)
+checked DistinctCycleLengths/CurrentCutoffMatching.lean (1708 MiB sampled RSS)
+checked DistinctCycleLengths/CurrentNumbering.lean (2416 MiB sampled RSS)
+checked DistinctCycleLengths.lean (2516 MiB sampled RSS)
+checked Audit.lean (2507 MiB sampled RSS)
+
+'DistinctCycleLengths.extremal_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.rank_le_twice_sqrt_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.coefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.eventually_surplus_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.limit_of_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.sum_slotKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.even_slotKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.choose_packing_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.eventual_lower_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.strict_of_augmented_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.rank_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.bounded_edge_error_iff_linear_minimum_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Mesh.meshValue_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.exists_grid_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.erlang_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.loop_profit_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.fourfold_refinement_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Subdivision.cycleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.cycle_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.triangle_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.dipole_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.tetrahedron_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.cube_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.petersen_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.enumerated_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.certificate_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Certificate.packing_efficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.SpanningTree.witnessCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.SpanningTree.sum_fundamentalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TreeBound.weightedTreeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TreeBound.treePrice_integrable_and_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.TreeBound.treeIntegralConstant_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.SpanningTree.sharpCoefficient_le_of_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.SpanningTree.determinantPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.SpanningTree.compressedCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.SpanningTree.sharpCoefficient_tree_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.all_ranks_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.sqrt_two_le_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_6_2_bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.minimum_rate_of_prescribed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.EarCount.cyclic_block_cycle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.EarCount.cyclic_block_path_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.EarCount.fourfold_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TwoTrees.two_tree_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.MetricTrees.weighted_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Subdivision.metric_tree_price_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.SpanningTree.weightedCompressedCoefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.PackingGeom.select_subdivisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.PackingGeom.eventual_surplus_of_selections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.PackingGeom.packingCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.strict_prescribed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.meshValue_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.meshGap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Poisson.rounding_of_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.EarCount.sample_cycle_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.rigid_apex_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.bip_seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.doubled_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.initial_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.near_optimal_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.mesh_tendsto_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.adjacent_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.balanced_rank_of_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.NetworkBudget.terminal_path_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.tight_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateRound.Process.multistage_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Poisson.rounding_rateTest_of_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.grid_cut_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.seed_square_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.meshGap_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.coefficient_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.mesh_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.MetricFamily.exhaustion_small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.MetricFamily.nonnegative_profit_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.prescribed_rate_of_meshes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.rigid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.two_sum_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.near_optimal_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.exhaustion_initial_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.internal_cycles_le_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.terminal_paths_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TwoTrees.occupied_station_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.cycle_projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.projected_path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateOrders.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateOrders.StageSchedule.matched_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateList.Stage.weighted_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateRound.Process.polynomial_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.balanced_tree_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.TwoSplit.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.network_terminal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.centroid_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.background_cost_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.cost_sensitive_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.sample_cycle_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Mesh.Cutoff.cost_cutoff_of_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_3_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.rigid_network_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RateOrders.polynomial_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.block_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.balanced_block_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_3_of_rigid_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.prescribed_matching_of_mesh_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.matching_of_rigid_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.classify_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.packet_low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.PacketPlan.group_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.pieces_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.same_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.route_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.path_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.ThresholdProfile.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Exhaustion.forced_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.four_connected_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.deletionInputs_of_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.separated_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.short_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.mixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.TreeRow.station_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.large_packet_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.Decoration.station_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.sequence_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Stations.finite_packet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_9_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_10_of_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.paper_main_of_graph_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_2_of_rigid_and_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_6_2_of_rigid_and_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.first_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.second_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.rooted_path_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.Realization.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.large_centroid_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.parallel_path_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.bounded_center_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.ParallelClass.balancedPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Structure.assemble_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.finite_openings_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.structure_of_graph_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.LinkModel.last_edge_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.network_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.network_parsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.split_hole_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.NetworkBudget.bundled_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.marked_k4_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.removable_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.two_removable_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.deletionInputs_of_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_3_of_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_3_of_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.main_theorems_of_pair_count_and_graph_openings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Structure.first_centroid_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.EmbeddedTree.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.Retained.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.lovasz_three_edges_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.independent_apex_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_9_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.structure_of_network_openings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Structure.NetworkRoster.network_openings_of_nodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.Structure.NetworkRecursion.Pieces.result_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.RigidApex.independent_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.rigid_deletion_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_2_1_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_2_1_raw_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_3_3_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_3_3_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.subdivided_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.retained_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.RigidApex.omitted_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.Part.surviving_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.Part.separate_cycle_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TwoTrees.zero_contraction_total_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.TwoTrees.zero_contraction_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.Structure.NetworkRecursion.all_node_openings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.graph_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.structural_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_7_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_9_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.exhaustion_meshes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_5_3_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.paper_main_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.corollary_5_3_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.lemma_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2FiveGraph.coefficient_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.exists_bounded_optimal_slot_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.poissonPrice_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.poissonPrice_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.primitivePrice_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.primitivePrice_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.two_sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.three_cut_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.graph_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.coefficient_lt_of_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.rational_table_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.chain_cycle_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.allocated_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.allocated_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.LargeGirth.tail_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.clear_long_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.theorem_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.corollary_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.vertex_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.proposition_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.tilted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.tilted_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.exponential_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.kernel_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.generator_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.affine_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.affine_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.integrated_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.integrated_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Tetra.packing_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Tetra.packing_cycle_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Tetra.packing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.ordinary_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.exhaustive' depends on axioms: [propext]
+'DistinctCycleLengths.V2.TwoState.Hull.all_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.ThreeCut.crossing_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.ThreeCut.Rows.cut_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.ThreeCut.Rows.intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.packing_cycle_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.packing_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.packing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2CutCatalogue.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoSum.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.start_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.end_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.ThreeCut.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.spqr_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.price_of_block_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.certified_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_block_payments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.of_kernel_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.generated_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.mixture_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.star_mixtures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.two_sum_mixtures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.sphere_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.sphere_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.simplex_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.simplex_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2XorCatalogue.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2MaskGraph.mask_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.ThreeCut.kernel_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_kernel_payments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.kernel_payment_of_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.tetra_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.k33_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.price_of_kernel_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.physical_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.physical_profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.physical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.combined_cells' does not depend on any axioms
+'DistinctCycleLengths.V2K14.Ledger.scan_cell' depends on axioms: [propext]
+'DistinctCycleLengths.V2K14.Ledger.certified_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.completion_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.completed_profit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2MaskGraph.Spectrum.checked_band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.Spectra.actual_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.Spectra.mask_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.Spectra.source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2MaskGraph.integer_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2MaskGraph.Spectrum.gaussian_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Clique.complete_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Deletion.dense_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.fixed_sphere_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.cycle_capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.intervalPackingProfits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.corollary_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2FiveGraph.lai_liu_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.residual_profit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.complete_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.complete_from_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.residual_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.proposition_7_1_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.explicitKernel_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_diagonal_rows_and_kernel_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.mixed_reference_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.prescribed_order_of_coefficient_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.numerical_prescribed_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Moving.Spectra.physical_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.ledgerEnvelope_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.ledgerEnvelope_reservoir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.capped_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.proposition_7_1_of_capped_sweep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2Completion.QuadPiece.mass_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.QuadPiece.credit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.QuadPiece.demand_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2Completion.QuadPiece.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.tetra_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.primitiveAt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.marginal_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.MidSpectra.source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.MidSpectra.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.MidSpectra.mask_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.MidSpectra.actual_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.Short.coefficient_gt_15752' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.Short.rounded_profit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.Short.exact_short_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.six_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.corollary_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.headline_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_diagonal_checks_and_kernel_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Kernels.diagonalPrefixPaid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Deletion.mixed_physical_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Moving.MidSpectra.physical_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.actual_affine_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Kernels.wheel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.wheel_or_clique_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_remaining_kernel_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.verifiedDiagonal_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.rank_nine_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.physical_le_ledger_of_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.coefficient_gt_15752_of_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.physical_supply_equals_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.physical_reservoir_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.joint_load_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.KernelDiagram.entropyWeights_of_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.numberedKernel_meets_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.numberedKernel_entropyWeights_of_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.twoSum_character_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_character_load' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_one_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_one_boundary_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_distinct_boundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_equal_boundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.portClass_odd_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.portClass_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Bipartite.quadrangle_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Bipartite.complete_bipartite_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.largeBiclique_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_remaining_nonbiclique_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.scaled_constants' does not depend on any axioms
+'DistinctCycleLengths.V2.TwoGapRank.debtUncovered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.rank_eq' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.two_spokes_of_cut_counts' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.mem_checkedPairs_iff' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.mem_checked_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.checker_loop_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.checked_pair_counts' does not depend on any axioms
+'DistinctCycleLengths.CurrentResidual.valid_certificate' depends on axioms: [propext]
+'DistinctCycleLengths.CurrentResidual.ordered_certificate' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.CurrentResidual.certificate_totals' depends on axioms: [propext]
+'DistinctCycleLengths.CurrentResidual.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentResidual.exact_residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentResidual.total_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentResidual.budget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentResidual.proposition_7_1_of_occupied_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.five_graph_tree_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.section_seven_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Window.fixed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Window.moving_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Window.physical_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Window.coefficient_gt_15752_of_cell_densities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.SphereRow.all_shift_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.SphereRow.fixed_cycle_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.SphereRow.spherical_ledger_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.SphereRow.ledger_denominators' does not depend on any axioms
+'DistinctCycleLengths.V2.TwoState.Hull.EvenPartition.exists_rigid_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.EvenPartition.four_joint_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.EvenPartition.mixture_loads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.wheel_twelve_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.wheel_entropy_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.wheel_strong_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.extend_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_two_sum_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_two_sum_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_two_sum_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_three_cut_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_three_cut_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.cube_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.pair_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.band_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.band_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.convolution_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.interval_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.ProductRow.pair_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.AffineSpectrum.source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.AffineSpectrum.actual_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.LargeSpectra.source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.LargeSpectra.actual_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.occupied_envelope_of_fixed_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.proposition_7_1_of_fixed_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.MovingHistogram.registered_load' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.MovingHistogram.moving_charge_of_spectra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.MovingHistogram.moving_of_histograms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.all_character_load_of_cotree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.physical_three_cut_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.source_leaf_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.biconnected_block_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.high_rank_reference_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.all_high_rank_deletions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.referenceBudget_of_girth_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.off_catalogue_entropy_of_low_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.wheel_baseline_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Wheel.exceptional_wheel_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2C8Raw.every_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.all_diagonal_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.finite_catalogue_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_off_catalogue_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.Sphere.projected_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.TiltedRow.fixed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.TiltedRow.physical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.MovingCompletion.lower_of_moving_register' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.triangle_separator_owns_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.square_separator_hits_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.moving_tree_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.interval_of_fixed_and_off_catalogue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.moving_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.four_decimal_lower_of_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.proposition_7_1_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Moving.GroupChecks.verified_affine_histograms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.bounds_from_source_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.native_maxima' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.capCharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.bipartite_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.tetra_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Simplex.centered_quartic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Simplex.quadratic_round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Census.rank_nine_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Census.rank_nine_six_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.polygon_odd_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.three_roads_odd_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.off_catalogue_entropy_of_cubic_short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source114_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.RefereeChecks.source898_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.Native.native_signs' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source207_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.FixedProfile.PrescribedTrace.source751_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.CurrentPaper.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.theorem_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.corollary_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.proposition_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.CurrentPaper.prescribed_order_of_packing_and_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

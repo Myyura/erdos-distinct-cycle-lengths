@@ -1,0 +1,123 @@
+module
+public import DistinctCycleLengths.V2DiagonalKnotProof00
+public import DistinctCycleLengths.V2DiagonalKnotProof01
+public import DistinctCycleLengths.V2DiagonalKnotProof02
+public import DistinctCycleLengths.V2DiagonalKnotProof03
+public import DistinctCycleLengths.V2DiagonalKnotProof04
+public import DistinctCycleLengths.V2DiagonalKnotProof05
+public import DistinctCycleLengths.V2DiagonalKnotProof06
+public import DistinctCycleLengths.V2DiagonalKnotProof07
+public import DistinctCycleLengths.V2DiagonalKnotProof08
+public import DistinctCycleLengths.V2DiagonalKnotProof09
+public import DistinctCycleLengths.V2DiagonalKnotProof10
+public import DistinctCycleLengths.V2DiagonalKnotProof11
+public import DistinctCycleLengths.V2DiagonalKnotProof12
+
+/-! Generated rational certificates for the diagonal C8 catalogue. -/
+@[expose] public section
+namespace DistinctCycleLengths.V2.TwoState.Hull.Kernels.DiagonalScalar
+noncomputable section
+theorem allKnots (i : Fin 99) : Attains knots[i].w knots[i].h := by
+  fin_cases i
+  · exact knot0
+  · exact knot1
+  · exact knot2
+  · exact knot3
+  · exact knot4
+  · exact knot5
+  · exact knot6
+  · exact knot7
+  · exact knot8
+  · exact knot9
+  · exact knot10
+  · exact knot11
+  · exact knot12
+  · exact knot13
+  · exact knot14
+  · exact knot15
+  · exact knot16
+  · exact knot17
+  · exact knot18
+  · exact knot19
+  · exact knot20
+  · exact knot21
+  · exact knot22
+  · exact knot23
+  · exact knot24
+  · exact knot25
+  · exact knot26
+  · exact knot27
+  · exact knot28
+  · exact knot29
+  · exact knot30
+  · exact knot31
+  · exact knot32
+  · exact knot33
+  · exact knot34
+  · exact knot35
+  · exact knot36
+  · exact knot37
+  · exact knot38
+  · exact knot39
+  · exact knot40
+  · exact knot41
+  · exact knot42
+  · exact knot43
+  · exact knot44
+  · exact knot45
+  · exact knot46
+  · exact knot47
+  · exact knot48
+  · exact knot49
+  · exact knot50
+  · exact knot51
+  · exact knot52
+  · exact knot53
+  · exact knot54
+  · exact knot55
+  · exact knot56
+  · exact knot57
+  · exact knot58
+  · exact knot59
+  · exact knot60
+  · exact knot61
+  · exact knot62
+  · exact knot63
+  · exact knot64
+  · exact knot65
+  · exact knot66
+  · exact knot67
+  · exact knot68
+  · exact knot69
+  · exact knot70
+  · exact knot71
+  · exact knot72
+  · exact knot73
+  · exact knot74
+  · exact knot75
+  · exact knot76
+  · exact knot77
+  · exact knot78
+  · exact knot79
+  · exact knot80
+  · exact knot81
+  · exact knot82
+  · exact knot83
+  · exact knot84
+  · exact knot85
+  · exact knot86
+  · exact knot87
+  · exact knot88
+  · exact knot89
+  · exact knot90
+  · exact knot91
+  · exact knot92
+  · exact knot93
+  · exact knot94
+  · exact knot95
+  · exact knot96
+  · exact knot97
+  · exact knot98
+
+end
+end DistinctCycleLengths.V2.TwoState.Hull.Kernels.DiagonalScalar

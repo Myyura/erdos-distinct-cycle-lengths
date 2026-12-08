@@ -1,0 +1,30 @@
+{
+  "all_fixed_affine_and_dilation": {
+    "connected_noncycle_corrections": {
+      "898": {
+        "discarded_connected_words": 310,
+        "endpoint_groups": 1536,
+        "labelled_cycles": 1828
+      }
+    },
+    "endpoint_groups": 81502,
+    "labelled_cycles": 19007503,
+    "rows": 896,
+    "sha256_of_canonical_counts": "7926775eec9c135140e345b36434eff35c12a6ef8025da17b98a636b6d47b943",
+    "topologies": 168
+  },
+  "large_fixed_through_rank_17": {
+    "connected_noncycle_corrections": {
+      "898": {
+        "discarded_connected_words": 310,
+        "endpoint_groups": 1536,
+        "labelled_cycles": 1828
+      }
+    },
+    "endpoint_groups": 63914,
+    "labelled_cycles": 3185485,
+    "rows": 305,
+    "sha256_of_canonical_counts": "6a8b6614e77d67f0c7b05b2761d3fa8732afe3d55c3299360e50ffe752ad7786",
+    "topologies": 107
+  }
+}

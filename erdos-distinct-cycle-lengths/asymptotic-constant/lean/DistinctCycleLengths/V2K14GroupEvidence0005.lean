@@ -1,0 +1,38 @@
+module
+public import DistinctCycleLengths.V2RawBandGroups
+public import DistinctCycleLengths.V2K14GroupWords0_14
+
+@[expose] public section
+namespace DistinctCycleLengths.V2K14Moving.GroupChecks.R5
+open RawBasis
+set_option maxRecDepth 30000
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 20000
+
+def weights : List (Nat × Nat) := [(283, 284), (283, 284), (307, 308), (283, 284), (307, 308), (283, 284), (307, 308), (307, 308), (307, 308), (283, 284), (283, 284), (283, 284), (283, 284), (283, 284), (283, 284)]
+def word : Nat → Nat := fun i => (masks0_119[i]?).getD 0
+def endpoints (i : Nat) := slots 1 weights (word i)
+
+def part0 : List BandGroup := [
+  ⟨(1180,1184),[0, 3, 6, 12, 28]⟩,
+  ⟨(1415,1420),[25, 26]⟩,
+  ⟨(1746,1752),[7, 15, 18, 29, 32]⟩,
+  ⟨(2029,2036),[1, 2, 4, 5, 9, 11, 16, 17, 21, 24, 27, 30, 34, 35, 40, 42, 46, 47, 49, 50]⟩,
+  ⟨(2312,2320),[19, 22, 33, 36, 44]⟩,
+  ⟨(2643,2652),[8, 10, 13, 14, 20, 31, 37, 38, 41, 43]⟩,
+  ⟨(2878,2888),[23, 39, 45, 48, 51]⟩]
+theorem mark0 : marks (part0.flatMap BandGroup.indices) 0x0 = some 0xfffffffffffff := by decide +kernel
+theorem ends0 : part0.all (groupCheck 52 endpoints) := by decide +kernel
+theorem strict0 : part0.all (fun g => decide (g.ends.1 < g.ends.2)) := by decide +kernel
+
+def groups : List BandGroup := part0
+def tape : Nat := 0xfffffffffffff
+theorem marked : marks (groups.flatMap BandGroup.indices) 0 = some tape := by
+  unfold groups tape
+  exact mark0
+theorem endpoints_ok : groups.all (groupCheck 52 endpoints) := by
+  simp [groups,ends0]
+theorem strict : groups.all (fun g => decide (g.ends.1 < g.ends.2)) := by
+  simp [groups,strict0]
+
+end DistinctCycleLengths.V2K14Moving.GroupChecks.R5

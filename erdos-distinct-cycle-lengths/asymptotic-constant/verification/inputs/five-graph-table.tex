@@ -1,0 +1,70 @@
+\section{A five-graph counterexample to the conjectured value}\label{sec:numeric}
+The value $\sqrt{22}/3$ proposed by Lai and Liu \cite{LaiLiu25}
+would give $P=22/9$. We construct a packing whose profit exceeds
+$49/20>22/9$.
+
+Use the triangle (T), the three-edge dipole (B), the tetrahedron (K),
+the cube (Q) and the Petersen graph (Pet). In a graph $H$ of rank $r_H$
+with $e_H$ edges, give every edge length $r_H/e_H$. Each of its
+$m_{H,s}$ cycles of size $s$ then has length $\lambda_{H,s}=s r_H/e_H$.
+The multiplicities in Table~\ref{tab:packingcertificate} count the
+connected $2$-regular edge subsets of each size.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}[t]{@{}lrrl@{}}
+\toprule
+$H$ & $e_H$ & $r_H$ & $(s,m_{H,s})$ \\
+\midrule
+% BEGIN FIVE-GRAPH MULTIPLICITIES
+T   & 3  & 1 & $(3,1)$ \\
+B   & 3  & 2 & $(2,3)$ \\
+K   & 6  & 3 & $(3,4),(4,3)$ \\
+Q   & 12 & 5 & $(4,6),(6,16),(8,6)$ \\
+Pet & 15 & 6 & $(5,12),(6,10),(8,15),(9,20)$ \\
+% END FIVE-GRAPH MULTIPLICITIES
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}[t]{@{}lrrr@{}}
+\toprule
+$H$ & $2000u$ & $2000v$ & $w$ \\
+\midrule
+% BEGIN FIVE-GRAPH CERTIFICATE
+T   &    0 & 1300 & $1$ \\
+B   &  975 & 1350 & $4/9$ \\
+K   & 1200 & 1600 & $143/383$ \\
+Q   & 1440 & 1530 & $46/383$ \\
+Q   & 1530 & 1600 & $23/383$ \\
+Q   & 1600 & 1836 & $16/383$ \\
+Pet & 1275 & 1350 & $14/383$ \\
+Pet & 1350 & 1600 & $18/383$ \\
+Pet & 1600 & 1800 & $51/383$ \\
+% END FIVE-GRAPH CERTIFICATE
+\bottomrule
+\end{tabular}
+\caption{Cycle multiplicities and scaling intervals for the five-graph packing.}
+\label{tab:packingcertificate}
+\end{table}
+
+Each row on the right assigns mass $w\,dz$ to copies of $H$ whose edge
+lengths are scaled by $z\in(u,v)$. A cycle of unscaled length $\lambda$
+therefore contributes density $w/\lambda$ on $(\lambda u,\lambda v)$.
+To check capacity, add $m_{H,s}w/\lambda_{H,s}$ at each left endpoint
+and subtract it at the corresponding right endpoint, collecting
+coincident endpoints before taking partial sums. The 25 distinct
+endpoints delimit 24 bounded intervals. The first two, $(0,13/20)$
+and $(13/20,9/10)$, have density one. The largest of the remaining
+22 densities is $1144/1149$, and the sum returns to zero at $81/25$.
+The endpoints carry no atoms, so the packing is feasible.
+
+Each row contributes $r_Hw(v-u)$ to the rank $R$ and
+$r_Hw(v^2-u^2)/2$ to the cost $M$. Summing gives
+\[
+ R=\frac{281789}{229800},\qquad M=\frac{23504871}{38300000}.
+\]
+Doubling both the lengths and the mass preserves feasibility and gives
+profit $4(R-M)$. Hence Proposition~\ref{lem:metric-packing} yields
+\[
+ C^2=P\ge 4(R-M)=\frac{49}{20}+\frac{3637}{28725000}>\frac{22}{9}.
+\]

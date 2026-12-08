@@ -1,0 +1,2011 @@
+{
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "status": "all 8000 diagonal payments kernel checked",
+  "conclusions": {
+    "diagonal_rows": 8000,
+    "original_prefix_and_two_wheels": 55,
+    "additional_diagonal_rows": 7945,
+    "separately_proved_exceptional_rows": 36,
+    "total_finite_catalogue_rows": 8036,
+    "diagonal_rows_by_rank": {
+      "5": 4,
+      "6": 49,
+      "7": 484,
+      "8": 7463
+    },
+    "checked_positive_physical_cycle_occurrences": 1006695,
+    "largest_witness_cycles": 213,
+    "largest_witness_archive_id": 8006,
+    "common_slope_knots": 99,
+    "minimum_scalar_surplus": "1294142/10000000000",
+    "minimum_surplus_position": 5577,
+    "minimum_surplus_archive_id": 5593,
+    "remaining_hypothesis_for_coefficient_bound": "OffCatalogueEntropy",
+    "conditional_upper_endpoint": "1.57659245849"
+  },
+  "inputs_sha256": {
+    "two-state-certificate.zip": "b86f10c4c193a4e343824d8bb19abf056c7c7b2f54cb27a73758f49924ad9775",
+    "c8-explicit.json.gz": "4c428a75c797bb5c6dad8f327bfeb25d8e39838cc883035f1757ea1e283f77e8",
+    "two-state-parameters.json": "4bf650cc3e56f1cf21e8c7912b80239e2e3e7f42ae1e51fceecc2a7e8a5840a2"
+  },
+  "source_reproduction": {
+    "aggregate_hash_method": "SHA-256 of concatenated binary SHA-256 digests, files in ascending lexicographic filename order",
+    "generated_module_count": 357,
+    "generated_bytes": 61060738,
+    "generated_sha256": "f34aa45088ff7956bceffa2e29042080b779a139cf7e1e5bbe25c2b6b09920a5",
+    "row_modules": 320,
+    "row_module_bytes": 60976375,
+    "row_module_sha256": "1db6bcad64102b75241e5dc91a69946e2c64462e4425ad4086e812b6aaa4c8fc",
+    "regeneration": "every generated source compared byte for byte with an independent run"
+  },
+  "kernel_replay": {
+    "compile": "lean -j1 -DwarningAsError=true",
+    "concrete_checks": "decide +kernel",
+    "row_modules": 320,
+    "rows_per_module": 25,
+    "maximum_sampled_per_compiler_RSS_MiB_rows": 1302,
+    "maximum_sampled_per_compiler_RSS_MiB_generic_proofs_and_assembly": 1720,
+    "sum_of_row_compiler_wall_seconds": 8830.79,
+    "printed_axioms": {
+      "DistinctCycleLengths.V2C8Raw.every_row": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "DistinctCycleLengths.V2.TwoState.Hull.all_diagonal_paid": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "DistinctCycleLengths.V2.TwoState.Hull.finite_catalogue_paid": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_off_catalogue_entropy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "assembly_modules": {
+      "V2C8RawPayment": {
+        "source_sha256": "f33aa5e0dd776f8172f38225ec7652086d583a5bd16a4585af0825186757f9e6",
+        "seconds": 2.6,
+        "sampled_peak_MiB": 1693
+      },
+      "V2C8AllRaw": {
+        "source_sha256": "265028e2e9acf6e67a2038f287af3cf22a0adae8a01ec92c3a6e2b9e10082ab7",
+        "seconds": 1.37,
+        "sampled_peak_MiB": 704
+      },
+      "V2C8FullCatalogue": {
+        "source_sha256": "6f428c77245b148535ea21702fe450b6e7ce820127ec62a60313669f25287387",
+        "seconds": 2.74,
+        "sampled_peak_MiB": 1720
+      }
+    },
+    "row_replays": [
+      {
+        "module": "V2C8CatalogueGroup000",
+        "source_sha256": "f11d31b761b6c56726e46664c265487d9282d482b6e8543db82850702e1bfd40",
+        "seconds": 6.86,
+        "sampled_peak_MiB": 836
+      },
+      {
+        "module": "V2C8CatalogueGroup001",
+        "source_sha256": "e6c569a4a21f9ed9818c8e05342432ec64caf55dc5d563e0d8c919378e631f71",
+        "seconds": 5.81,
+        "sampled_peak_MiB": 804
+      },
+      {
+        "module": "V2C8CatalogueGroup002",
+        "source_sha256": "d64528c636a15fc6876063e9e45d97abeec4d08ceb9cbe392ddd689d8cd9887a",
+        "seconds": 8.56,
+        "sampled_peak_MiB": 892
+      },
+      {
+        "module": "V2C8CatalogueGroup003",
+        "source_sha256": "ad3be80bd5aa02774bee8cecf18b0ab321d29fe1b3a0ce8687ce47a43d6aeeb8",
+        "seconds": 10.66,
+        "sampled_peak_MiB": 874
+      },
+      {
+        "module": "V2C8CatalogueGroup004",
+        "source_sha256": "17caeb4fabc887f14a944ef9e81a839c55771825c52a30eae037ee0dad2ef847",
+        "seconds": 9.22,
+        "sampled_peak_MiB": 902
+      },
+      {
+        "module": "V2C8CatalogueGroup005",
+        "source_sha256": "a00cd4996202711d155df48d3b4dec6297d1e95309e9d3453c70e7e8fcfda0d8",
+        "seconds": 8.72,
+        "sampled_peak_MiB": 861
+      },
+      {
+        "module": "V2C8CatalogueGroup006",
+        "source_sha256": "4cd66efc88a37265e58a6fdd976c2a71bd583b476f30622e75c53c7c9ad6c670",
+        "seconds": 11.01,
+        "sampled_peak_MiB": 884
+      },
+      {
+        "module": "V2C8CatalogueGroup007",
+        "source_sha256": "deec190b520d7f65d410d7fbbf177f8fd64cab1748485732544927d5e4bcde3c",
+        "seconds": 8.4,
+        "sampled_peak_MiB": 879
+      },
+      {
+        "module": "V2C8CatalogueGroup008",
+        "source_sha256": "9db755eae60c8c774a6cfbd5b90398c3807593a6fc2261e70d60c62b3263128d",
+        "seconds": 9.49,
+        "sampled_peak_MiB": 870
+      },
+      {
+        "module": "V2C8CatalogueGroup009",
+        "source_sha256": "8e83472e67ceca017dad64594cc5c9ab4302b5acd7c91a5330a36c95cc162415",
+        "seconds": 11.55,
+        "sampled_peak_MiB": 911
+      },
+      {
+        "module": "V2C8CatalogueGroup010",
+        "source_sha256": "9d389d4074c4e87755e28820548f78cd91300d4dde02d2868075e4f2d27ac342",
+        "seconds": 11.01,
+        "sampled_peak_MiB": 904
+      },
+      {
+        "module": "V2C8CatalogueGroup011",
+        "source_sha256": "199e9d5e9d8990dc6afa2d9f9c6308a14c1d0e8f23d822d2493dd2250948c6c2",
+        "seconds": 11.49,
+        "sampled_peak_MiB": 910
+      },
+      {
+        "module": "V2C8CatalogueGroup012",
+        "source_sha256": "c40ef2e32ac2bf7cc636c9df88f3f69e5ebc806f3f891e53969db651d5101b27",
+        "seconds": 11.52,
+        "sampled_peak_MiB": 904
+      },
+      {
+        "module": "V2C8CatalogueGroup013",
+        "source_sha256": "19a703551fd9af4dbb4884c829625f4d740ff3be34254c659ecf43bae6494870",
+        "seconds": 10.92,
+        "sampled_peak_MiB": 878
+      },
+      {
+        "module": "V2C8CatalogueGroup014",
+        "source_sha256": "ef7a8f8492d4dcd46a5c79e20bb16c8c37c8061d7b9e4254ced805d4c1497aed",
+        "seconds": 11.55,
+        "sampled_peak_MiB": 898
+      },
+      {
+        "module": "V2C8CatalogueGroup015",
+        "source_sha256": "ec8bb5f2d998628fc6fb9ca8461b6606afc30b52b92ae91eca042a8de2911689",
+        "seconds": 12.94,
+        "sampled_peak_MiB": 936
+      },
+      {
+        "module": "V2C8CatalogueGroup016",
+        "source_sha256": "a51853c1d2079aa7bc6611f2ac98ff908ffdf5f2bfa361cbc6995d87ac4a2b9a",
+        "seconds": 12.73,
+        "sampled_peak_MiB": 905
+      },
+      {
+        "module": "V2C8CatalogueGroup017",
+        "source_sha256": "77a05a5c639bfa4f276d1fc2ed05b301fc4909c5b63fa828cd3dab3e76e748a8",
+        "seconds": 13.51,
+        "sampled_peak_MiB": 908
+      },
+      {
+        "module": "V2C8CatalogueGroup018",
+        "source_sha256": "c8656b3e22ff1ed89029122d4cb5d7510f663885fbe8e4290b8d62a3cec7731b",
+        "seconds": 12.73,
+        "sampled_peak_MiB": 906
+      },
+      {
+        "module": "V2C8CatalogueGroup019",
+        "source_sha256": "83402d5be5894d1156ed689644e2dd509caf01f35cf9565525aea4040020409d",
+        "seconds": 16.03,
+        "sampled_peak_MiB": 940
+      },
+      {
+        "module": "V2C8CatalogueGroup020",
+        "source_sha256": "048abc55d32979cb15b35e51b3b927c3f2c9779ed1183ab233660b878ba31b67",
+        "seconds": 17.59,
+        "sampled_peak_MiB": 977
+      },
+      {
+        "module": "V2C8CatalogueGroup021",
+        "source_sha256": "7556d0adeca617ada657350c6f4224d09a3acbbeaafaec008c362823ccfe24a3",
+        "seconds": 17.81,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup022",
+        "source_sha256": "0a5b90139fb1f908252c6931d333c538a8b42aee60f2f40a9c572dc2216e1885",
+        "seconds": 17.45,
+        "sampled_peak_MiB": 1006
+      },
+      {
+        "module": "V2C8CatalogueGroup023",
+        "source_sha256": "629bcc71fa1f083caaf758a7de29a4dd578a2206617ead05d427c2074ba6c91f",
+        "seconds": 19.27,
+        "sampled_peak_MiB": 990
+      },
+      {
+        "module": "V2C8CatalogueGroup024",
+        "source_sha256": "4e06c8e47a4e40e7e30ac4dca5d738049975704cc6b98fef1859ad752b730ee0",
+        "seconds": 22.55,
+        "sampled_peak_MiB": 1050
+      },
+      {
+        "module": "V2C8CatalogueGroup025",
+        "source_sha256": "8928e16bdf220c6061d93b0b94721efd703c5088da804b7f57cb00e8aaa35735",
+        "seconds": 20.86,
+        "sampled_peak_MiB": 1115
+      },
+      {
+        "module": "V2C8CatalogueGroup026",
+        "source_sha256": "44ab79761ca556ba363ed610b44f8816adc1e10078f2e5a4ad81abcdd4bbf91e",
+        "seconds": 16.88,
+        "sampled_peak_MiB": 974
+      },
+      {
+        "module": "V2C8CatalogueGroup027",
+        "source_sha256": "5aab4a90b2f332e506a5640353f622bcbeda4dfa04475e19d5702ecb0d7196c8",
+        "seconds": 18.35,
+        "sampled_peak_MiB": 1088
+      },
+      {
+        "module": "V2C8CatalogueGroup028",
+        "source_sha256": "617b25134cee6b9a8061db0fc629b30038fed61c1a14710b806481cba79b3069",
+        "seconds": 17.18,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup029",
+        "source_sha256": "e3960bd52cd779817b7b31e5a7482adbffe39f6a9377e9dd283b48cc3de9b236",
+        "seconds": 15.31,
+        "sampled_peak_MiB": 987
+      },
+      {
+        "module": "V2C8CatalogueGroup030",
+        "source_sha256": "2db6a1b85dbb3d52f49b6cfcb8b01eefff3ddba5a62ad5645c5b0f430e591494",
+        "seconds": 19.76,
+        "sampled_peak_MiB": 1011
+      },
+      {
+        "module": "V2C8CatalogueGroup031",
+        "source_sha256": "24b2b54bdae595fc60ad201fe770b9679fd9c6f4e437e6468bdbc81bfa3294ee",
+        "seconds": 19.35,
+        "sampled_peak_MiB": 1012
+      },
+      {
+        "module": "V2C8CatalogueGroup032",
+        "source_sha256": "7085592083f2fd76cf1346c21820edf88ca42f1e26930196abf4b339d878e310",
+        "seconds": 18.0,
+        "sampled_peak_MiB": 979
+      },
+      {
+        "module": "V2C8CatalogueGroup033",
+        "source_sha256": "8770667c7c8a50c3adf2ebc47f7ebb4953ce2bd263c6dfa0b3c5c95591e67ede",
+        "seconds": 19.7,
+        "sampled_peak_MiB": 977
+      },
+      {
+        "module": "V2C8CatalogueGroup034",
+        "source_sha256": "a8a44892f15e60c64efffcef649540171626074402852f418bd7d55a6689784c",
+        "seconds": 22.78,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup035",
+        "source_sha256": "b4cd28080297665af03aa57961202e4dd8d2ab7957ad4f9223159dc1aa56cd6e",
+        "seconds": 24.97,
+        "sampled_peak_MiB": 1049
+      },
+      {
+        "module": "V2C8CatalogueGroup036",
+        "source_sha256": "5b7a1707e5ef09e682405f7c9d8b3c0d12eb98c34f55359978b05ee89c41fc65",
+        "seconds": 24.03,
+        "sampled_peak_MiB": 1088
+      },
+      {
+        "module": "V2C8CatalogueGroup037",
+        "source_sha256": "93aaa6e570eac1c7c15404871895f3d2206d36b642d9b8ef1cc5a12bddb96c19",
+        "seconds": 26.34,
+        "sampled_peak_MiB": 1141
+      },
+      {
+        "module": "V2C8CatalogueGroup038",
+        "source_sha256": "db2a05bdc911d70971f82c6cf7c5c8b4edc2dad1997b602233d299f09ed57529",
+        "seconds": 13.31,
+        "sampled_peak_MiB": 914
+      },
+      {
+        "module": "V2C8CatalogueGroup039",
+        "source_sha256": "245464248a1a5a1dc9ff5bdac1aef177ecfffbf55a1d101100e5ec877c1372d7",
+        "seconds": 16.01,
+        "sampled_peak_MiB": 971
+      },
+      {
+        "module": "V2C8CatalogueGroup040",
+        "source_sha256": "b1384a47bd2b783081c1414215a7ebd206ec380549e376735cf483992c5ef380",
+        "seconds": 20.66,
+        "sampled_peak_MiB": 980
+      },
+      {
+        "module": "V2C8CatalogueGroup041",
+        "source_sha256": "d70e4b6ef9f154e5163d5b4aa5ae5d589150ace36e52f494c264234367fe4b59",
+        "seconds": 13.97,
+        "sampled_peak_MiB": 976
+      },
+      {
+        "module": "V2C8CatalogueGroup042",
+        "source_sha256": "aef5e2c2408bc9ab604323fa5f1d44fb7ac5640282020e0f8bf059b54f9395f4",
+        "seconds": 15.41,
+        "sampled_peak_MiB": 982
+      },
+      {
+        "module": "V2C8CatalogueGroup043",
+        "source_sha256": "6cd2b9cf7bf8149cc4caed622e8310c8ad526e9542bf3efd6fdc894d69f692da",
+        "seconds": 16.46,
+        "sampled_peak_MiB": 974
+      },
+      {
+        "module": "V2C8CatalogueGroup044",
+        "source_sha256": "e19acd6c528ab819fc2135a112147464338eed61f64b72fbe4e7279a2e5081de",
+        "seconds": 15.62,
+        "sampled_peak_MiB": 970
+      },
+      {
+        "module": "V2C8CatalogueGroup045",
+        "source_sha256": "e4251cc3753a963d0735bd774f6d4637108b453cc9d5155edd7f3306b023e6a7",
+        "seconds": 15.2,
+        "sampled_peak_MiB": 970
+      },
+      {
+        "module": "V2C8CatalogueGroup046",
+        "source_sha256": "7429555228ce3b69018d684318dff80ca1578c3b7e43c6dcb3cacf60bc6571ac",
+        "seconds": 15.6,
+        "sampled_peak_MiB": 983
+      },
+      {
+        "module": "V2C8CatalogueGroup047",
+        "source_sha256": "da26add5df8f5e90f7e8b27b236b897a79e4c309790d2c44200d431efe0024b0",
+        "seconds": 15.8,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup048",
+        "source_sha256": "2f3e821eea8c2c513d04d0363ed17a7c736d2c63b8ec192409d0adecaddb9d28",
+        "seconds": 19.03,
+        "sampled_peak_MiB": 1007
+      },
+      {
+        "module": "V2C8CatalogueGroup049",
+        "source_sha256": "1caa0b11c4d7f65e66bb08f2e18621c23a67e7a428cccee52ddd2772dd3109a0",
+        "seconds": 17.1,
+        "sampled_peak_MiB": 1005
+      },
+      {
+        "module": "V2C8CatalogueGroup050",
+        "source_sha256": "6b35119ff8045c3ba85ef154a6981d390352ed4455e08795a0e86f3a66a50c66",
+        "seconds": 19.66,
+        "sampled_peak_MiB": 1020
+      },
+      {
+        "module": "V2C8CatalogueGroup051",
+        "source_sha256": "b5e3522ba0b92fe13ce830b75f6c5f1fea785b86dd4104a3aa650868bb7d1233",
+        "seconds": 16.88,
+        "sampled_peak_MiB": 984
+      },
+      {
+        "module": "V2C8CatalogueGroup052",
+        "source_sha256": "bc67d796dee208e8437c38f1608e8d2b006d3d327fd054c4252a639fb4fed136",
+        "seconds": 20.04,
+        "sampled_peak_MiB": 1008
+      },
+      {
+        "module": "V2C8CatalogueGroup053",
+        "source_sha256": "f8420af27a4944b6bbed41a27af701c879eb6f1df5422087ad5d51660f701d43",
+        "seconds": 22.04,
+        "sampled_peak_MiB": 1047
+      },
+      {
+        "module": "V2C8CatalogueGroup054",
+        "source_sha256": "790229facce5cad7980292b349f6287170f319a1a62af945bc7ed957d6af351d",
+        "seconds": 20.71,
+        "sampled_peak_MiB": 1046
+      },
+      {
+        "module": "V2C8CatalogueGroup055",
+        "source_sha256": "55702c658e60b1a17cf0bb4d35ba055433e07dfd83b904fff2db11e0ca169504",
+        "seconds": 26.15,
+        "sampled_peak_MiB": 1092
+      },
+      {
+        "module": "V2C8CatalogueGroup056",
+        "source_sha256": "c2811dfbf112300ff8fb1565917d1dcf4116f2d83aa4b52dbae9a65371ae47c5",
+        "seconds": 24.99,
+        "sampled_peak_MiB": 1092
+      },
+      {
+        "module": "V2C8CatalogueGroup057",
+        "source_sha256": "707dd89e0b777e6fdc5a0c7865c00d8cef440904da6a8bad5d143fe63cf7f8a5",
+        "seconds": 13.65,
+        "sampled_peak_MiB": 950
+      },
+      {
+        "module": "V2C8CatalogueGroup058",
+        "source_sha256": "92d857dbc3d0bd8fbb7022448a649731a3fb2fad999b376cdc512853182646f2",
+        "seconds": 13.02,
+        "sampled_peak_MiB": 938
+      },
+      {
+        "module": "V2C8CatalogueGroup059",
+        "source_sha256": "208e310e02af63eb93dbe5a8161661eb69be89b21db4107b2e9d342bd2592a6e",
+        "seconds": 15.92,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup060",
+        "source_sha256": "fed40db7a5d8ecc831c660514d8b3146822820cf5525c369e8c808c114da6343",
+        "seconds": 14.35,
+        "sampled_peak_MiB": 942
+      },
+      {
+        "module": "V2C8CatalogueGroup061",
+        "source_sha256": "d040e7aa2035bb5c676da24e769d11e678f3850bab16fc00d4e2188e6c049977",
+        "seconds": 13.83,
+        "sampled_peak_MiB": 938
+      },
+      {
+        "module": "V2C8CatalogueGroup062",
+        "source_sha256": "0d44802edf5798f6dbf0d13ed28e2810f47a3650641ead416e0c2685ab19896e",
+        "seconds": 15.91,
+        "sampled_peak_MiB": 980
+      },
+      {
+        "module": "V2C8CatalogueGroup063",
+        "source_sha256": "c8807189f833fef3081f73f28f01d5cf14ff0f3d4f5ff401753e5bcb6c5db74a",
+        "seconds": 15.7,
+        "sampled_peak_MiB": 1006
+      },
+      {
+        "module": "V2C8CatalogueGroup064",
+        "source_sha256": "94a8e25f690a9587595862c916b4a11c52de31140e259962848446da20bd909b",
+        "seconds": 13.79,
+        "sampled_peak_MiB": 970
+      },
+      {
+        "module": "V2C8CatalogueGroup065",
+        "source_sha256": "683c77eb0c3c2ea113a5fabcfbbd7dbb43a38804c24e7802119ddc03429e7a42",
+        "seconds": 15.32,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup066",
+        "source_sha256": "650eaa5ba3cb3bcbf4f1d4319eb26726fe7b7443c6ab2e79e8e5f87e73a55270",
+        "seconds": 17.41,
+        "sampled_peak_MiB": 1009
+      },
+      {
+        "module": "V2C8CatalogueGroup067",
+        "source_sha256": "dcb17c7396ee92403a8441ba78b1174d315681733ee0e8bc6be2c5aed4b11b2d",
+        "seconds": 21.59,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup068",
+        "source_sha256": "677be58ab7ef38434f85918aa371ecc857bfe2a750d7bc05b0ef7065a5ab7adb",
+        "seconds": 18.32,
+        "sampled_peak_MiB": 975
+      },
+      {
+        "module": "V2C8CatalogueGroup069",
+        "source_sha256": "0d296aa55362ec7cda035775c9400d34f6ef700b5a5d87e296633fe3220e5f48",
+        "seconds": 15.62,
+        "sampled_peak_MiB": 938
+      },
+      {
+        "module": "V2C8CatalogueGroup070",
+        "source_sha256": "044005e75bec2856fc1b248dce611417e939ced40db41e2ad1123d7e716b3e31",
+        "seconds": 17.61,
+        "sampled_peak_MiB": 1009
+      },
+      {
+        "module": "V2C8CatalogueGroup071",
+        "source_sha256": "6d412fc8aad1eb48e405e525732c142871519c924e75ffb8e2ae02c7a6421362",
+        "seconds": 18.5,
+        "sampled_peak_MiB": 975
+      },
+      {
+        "module": "V2C8CatalogueGroup072",
+        "source_sha256": "6574430ef7b794605d95821c8884cf9d52eabd313f887f8291b958933e4b3623",
+        "seconds": 17.24,
+        "sampled_peak_MiB": 974
+      },
+      {
+        "module": "V2C8CatalogueGroup073",
+        "source_sha256": "e6122c8ba905e9125153d9c322d13abee054f88e45f9a1d8fe9e35d40cee3d3e",
+        "seconds": 16.36,
+        "sampled_peak_MiB": 979
+      },
+      {
+        "module": "V2C8CatalogueGroup074",
+        "source_sha256": "8f4a2b924a2d28f90a30db65e2f820a0d3b9ea83917d7c7d69f56adf0fc065c1",
+        "seconds": 18.02,
+        "sampled_peak_MiB": 976
+      },
+      {
+        "module": "V2C8CatalogueGroup075",
+        "source_sha256": "57a67df224f103e5da9da48f4a6e331ede93e86f2136783a559ac731bb148390",
+        "seconds": 17.65,
+        "sampled_peak_MiB": 1003
+      },
+      {
+        "module": "V2C8CatalogueGroup076",
+        "source_sha256": "1a353ef5d5fe5d695be075d02c9a822fa096e045efa70fb963b0ee4949779138",
+        "seconds": 14.25,
+        "sampled_peak_MiB": 980
+      },
+      {
+        "module": "V2C8CatalogueGroup077",
+        "source_sha256": "d7ed768f7dc1b916ca29671769337e092d1741a6af937ad80d66d56bf698b2d7",
+        "seconds": 22.4,
+        "sampled_peak_MiB": 1045
+      },
+      {
+        "module": "V2C8CatalogueGroup078",
+        "source_sha256": "9bec7a9ab69b312502aecb08fc0315b4aa00a9e1b44c69057b6dd119f5ede21c",
+        "seconds": 23.04,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup079",
+        "source_sha256": "e456bccd39c214b11d60a0156c3d5909e3e5ce6ab45ada7b4bfb2d59c100eec4",
+        "seconds": 24.89,
+        "sampled_peak_MiB": 1050
+      },
+      {
+        "module": "V2C8CatalogueGroup080",
+        "source_sha256": "127593dbe1de3e905ea76fc7cccfd8c6a8c7544a62c0ac19e6dfd8dec9ffafe5",
+        "seconds": 23.04,
+        "sampled_peak_MiB": 1061
+      },
+      {
+        "module": "V2C8CatalogueGroup081",
+        "source_sha256": "b0a1373ba33ceceb4447c553a76d2eb5c5c80a738e3ef44c80ee6235bb324a9c",
+        "seconds": 28.21,
+        "sampled_peak_MiB": 1087
+      },
+      {
+        "module": "V2C8CatalogueGroup082",
+        "source_sha256": "4ef9aa0fcd959a0ad02fac1bc7bbe42794c05c65a323a744fc5c86a7741c5c5f",
+        "seconds": 27.21,
+        "sampled_peak_MiB": 1047
+      },
+      {
+        "module": "V2C8CatalogueGroup083",
+        "source_sha256": "46465b3a28839116e0db3dcb3263d78c6c00d24714eedb34dddc559bd7d477a4",
+        "seconds": 21.8,
+        "sampled_peak_MiB": 1012
+      },
+      {
+        "module": "V2C8CatalogueGroup084",
+        "source_sha256": "0da5c8d02a994bf9baf989e363137098fd11ce0af0dcef76fd6b20c6e1b4618a",
+        "seconds": 25.6,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup085",
+        "source_sha256": "ba7311aab0b8d13c464c428a03490f59d120bba0130fda214afa7940bd2d1801",
+        "seconds": 25.03,
+        "sampled_peak_MiB": 1007
+      },
+      {
+        "module": "V2C8CatalogueGroup086",
+        "source_sha256": "9f89f13a28292bea0e1e5932f8637be95df2c0c6e2d34a7d2e9e7ae5da6e763e",
+        "seconds": 25.7,
+        "sampled_peak_MiB": 1033
+      },
+      {
+        "module": "V2C8CatalogueGroup087",
+        "source_sha256": "9cbb9dbcbb2fab95edde2da3bef6e77ff9a6ad307563e29115806b1196b0225b",
+        "seconds": 27.6,
+        "sampled_peak_MiB": 1044
+      },
+      {
+        "module": "V2C8CatalogueGroup088",
+        "source_sha256": "62588730c4b6b06869959dfd9e90d1f7565f072d1b9b55edde9e7f5fbfd9cbed",
+        "seconds": 25.1,
+        "sampled_peak_MiB": 1025
+      },
+      {
+        "module": "V2C8CatalogueGroup089",
+        "source_sha256": "d9276a6ad7d33923b79caa099ce0e1519da1d8d946873038159b000faff8d9bd",
+        "seconds": 21.72,
+        "sampled_peak_MiB": 1009
+      },
+      {
+        "module": "V2C8CatalogueGroup090",
+        "source_sha256": "b7d26ab152ec6baf81832d80d855a905ea92b6701f1db7923900e4e427a27e5f",
+        "seconds": 25.15,
+        "sampled_peak_MiB": 1045
+      },
+      {
+        "module": "V2C8CatalogueGroup091",
+        "source_sha256": "68d373b631b1eb6eaeeda6b49e10973c642ec2eca0b142c42ec7c860c394c1b1",
+        "seconds": 23.81,
+        "sampled_peak_MiB": 1017
+      },
+      {
+        "module": "V2C8CatalogueGroup092",
+        "source_sha256": "8b4e7e38dcdf695523fc2ea0c3c02371d0c3781a4726ed79ade78a1c65f70d84",
+        "seconds": 22.27,
+        "sampled_peak_MiB": 1010
+      },
+      {
+        "module": "V2C8CatalogueGroup093",
+        "source_sha256": "55210320e5bc438a18c810e6630c51131f7bcfc745aa7137d11eea4867046bab",
+        "seconds": 26.19,
+        "sampled_peak_MiB": 1013
+      },
+      {
+        "module": "V2C8CatalogueGroup094",
+        "source_sha256": "ae6f7cff462601b1ffc5f72840edbbe4668d898cb3a4a4e4d092a188790768bf",
+        "seconds": 23.65,
+        "sampled_peak_MiB": 1039
+      },
+      {
+        "module": "V2C8CatalogueGroup095",
+        "source_sha256": "d7081b42c508d9dbbe12ffc35a3850246c64776394590774c34b4114a8ee077c",
+        "seconds": 25.52,
+        "sampled_peak_MiB": 1015
+      },
+      {
+        "module": "V2C8CatalogueGroup096",
+        "source_sha256": "1cf2764235ddfde2912835dda8729a4f2536b4b85db35c35f9f5a5d3c690a6b4",
+        "seconds": 25.82,
+        "sampled_peak_MiB": 1015
+      },
+      {
+        "module": "V2C8CatalogueGroup097",
+        "source_sha256": "eb7f42d59e7927a822b64c56cc4d7ab556e827f863594a9330482860513210dd",
+        "seconds": 24.34,
+        "sampled_peak_MiB": 1026
+      },
+      {
+        "module": "V2C8CatalogueGroup098",
+        "source_sha256": "703e5bf5f65a9795cda2c19922d4e01f17e4204131f13425c0bd281c98945ee4",
+        "seconds": 31.14,
+        "sampled_peak_MiB": 1069
+      },
+      {
+        "module": "V2C8CatalogueGroup099",
+        "source_sha256": "7c83a8b9ca63ceccaf172516981dff4c5996b1fbbdd25a8d2743c4b878de1ef2",
+        "seconds": 26.98,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup100",
+        "source_sha256": "e96c9e69202651fc0f28938c1492ffd1f54105f94d7ce79d298d75d544dcc3cb",
+        "seconds": 26.33,
+        "sampled_peak_MiB": 1050
+      },
+      {
+        "module": "V2C8CatalogueGroup101",
+        "source_sha256": "7328e1eaf4caaf8717b316d36199519064c942c28fd9bc05b06eb08352e31539",
+        "seconds": 32.83,
+        "sampled_peak_MiB": 1117
+      },
+      {
+        "module": "V2C8CatalogueGroup102",
+        "source_sha256": "1bec945a645c0ae22d0facfd8c02693db26fa81aa55094353350a13c77fb8ea5",
+        "seconds": 39.53,
+        "sampled_peak_MiB": 1115
+      },
+      {
+        "module": "V2C8CatalogueGroup103",
+        "source_sha256": "82cf2eff2d18a364567a97b984653ce97f5b35032d57e0d8006d109877bee150",
+        "seconds": 27.97,
+        "sampled_peak_MiB": 1045
+      },
+      {
+        "module": "V2C8CatalogueGroup104",
+        "source_sha256": "c39266003d217eb60b8fa4f7b821a759a5b50b282dc86bcf6a19716eef8b2f1b",
+        "seconds": 22.26,
+        "sampled_peak_MiB": 984
+      },
+      {
+        "module": "V2C8CatalogueGroup105",
+        "source_sha256": "187c540fb8e82b983667057711dab12c21f86f1ea692cd2fde37c2e25fec0bc2",
+        "seconds": 21.96,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup106",
+        "source_sha256": "4fd394bde6c632953c65d934098310656d7d9f55a02e809e879e5cf1f85f9bac",
+        "seconds": 21.72,
+        "sampled_peak_MiB": 977
+      },
+      {
+        "module": "V2C8CatalogueGroup107",
+        "source_sha256": "e057381ee626f6c63e3fecb7e21e15cdbf6470088db2ada36da33f84d8f759bf",
+        "seconds": 21.76,
+        "sampled_peak_MiB": 987
+      },
+      {
+        "module": "V2C8CatalogueGroup108",
+        "source_sha256": "a41bd516a1fcac40f71aca275bb1b53d3b63b290c2e3f1893afc80d76223fa49",
+        "seconds": 24.47,
+        "sampled_peak_MiB": 976
+      },
+      {
+        "module": "V2C8CatalogueGroup109",
+        "source_sha256": "9994517c645c61270366048b9b5f78782c22d8c1cc1632f33bd91febc55c9425",
+        "seconds": 34.93,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup110",
+        "source_sha256": "88eca7dbf514c4973d87e63ffe6daec237a86c1f5ad2d5b86110063e2bb51401",
+        "seconds": 29.61,
+        "sampled_peak_MiB": 977
+      },
+      {
+        "module": "V2C8CatalogueGroup111",
+        "source_sha256": "a6a2dd8b9494ce10bcdf234d14e3e62153690813e62e55f9e596092e8ef85c06",
+        "seconds": 20.56,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup112",
+        "source_sha256": "51425d8e0a2450cd56f25a0f997ad82c6645ab841bbf80bdc96b8580cd3219dd",
+        "seconds": 23.83,
+        "sampled_peak_MiB": 978
+      },
+      {
+        "module": "V2C8CatalogueGroup113",
+        "source_sha256": "478e875c55d120b594181052069ed6e601778f1e03d5788c5377c3bad68f19cd",
+        "seconds": 21.87,
+        "sampled_peak_MiB": 985
+      },
+      {
+        "module": "V2C8CatalogueGroup114",
+        "source_sha256": "76a1baff4e66e53434b1127ce43c8a3265715569ecfc874967a2ebe82bec6c22",
+        "seconds": 20.21,
+        "sampled_peak_MiB": 960
+      },
+      {
+        "module": "V2C8CatalogueGroup115",
+        "source_sha256": "3039e37a7164db64d963da4130c915eaea8818b06071793f45d080c7d686f06d",
+        "seconds": 21.05,
+        "sampled_peak_MiB": 981
+      },
+      {
+        "module": "V2C8CatalogueGroup116",
+        "source_sha256": "f3ce39b23356072e2147d16b76e095329d7e1afdf733d424d681e3ffcbec671e",
+        "seconds": 23.07,
+        "sampled_peak_MiB": 980
+      },
+      {
+        "module": "V2C8CatalogueGroup117",
+        "source_sha256": "163aafef2f77e0d6fdd94f78e2f73ea1b8ba9099cf40f2947c5b5b8d4ad9e4c9",
+        "seconds": 22.59,
+        "sampled_peak_MiB": 983
+      },
+      {
+        "module": "V2C8CatalogueGroup118",
+        "source_sha256": "991d64f2010a405fdf6d1a9042fbdc40e08f5caf9a6b7caeecc8ae8a21408829",
+        "seconds": 20.39,
+        "sampled_peak_MiB": 982
+      },
+      {
+        "module": "V2C8CatalogueGroup119",
+        "source_sha256": "ea2d84e5ea733e13d2b650bbc1a4b4cec0a3d09c92b7412db07dcd7f3031a5d6",
+        "seconds": 19.66,
+        "sampled_peak_MiB": 981
+      },
+      {
+        "module": "V2C8CatalogueGroup120",
+        "source_sha256": "06d958e3c181a01bd45eaf4a69a6623125221d9fbde61f87d12e2957dd006540",
+        "seconds": 20.83,
+        "sampled_peak_MiB": 970
+      },
+      {
+        "module": "V2C8CatalogueGroup121",
+        "source_sha256": "c18908f9f7cdb71626869e3bd380066b85226607a05ff61cff32725b24cac0a2",
+        "seconds": 25.57,
+        "sampled_peak_MiB": 1012
+      },
+      {
+        "module": "V2C8CatalogueGroup122",
+        "source_sha256": "be4a75be323a4a5dcef49bd6633a52b20ce3271ad8aa40436cbb3615abb33be6",
+        "seconds": 22.41,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup123",
+        "source_sha256": "7242557dd0f4e76e50141e26ba10b0e0aa5237cdbfec04c277f915948ac12b08",
+        "seconds": 23.57,
+        "sampled_peak_MiB": 1008
+      },
+      {
+        "module": "V2C8CatalogueGroup124",
+        "source_sha256": "baf2beade1e734eaea012f03ef765da1b1b2dada8e0538b812c93ea041768568",
+        "seconds": 24.36,
+        "sampled_peak_MiB": 1010
+      },
+      {
+        "module": "V2C8CatalogueGroup125",
+        "source_sha256": "47adb6c4cf0026a2f393c8e6c56bb63084b52377a8bfef7d1f3017d255609088",
+        "seconds": 30.07,
+        "sampled_peak_MiB": 1076
+      },
+      {
+        "module": "V2C8CatalogueGroup126",
+        "source_sha256": "5f9db8aa1315b770a79d6e5f72abea864ef8a44fa0a7d3353529e5d52b8f7feb",
+        "seconds": 26.4,
+        "sampled_peak_MiB": 1043
+      },
+      {
+        "module": "V2C8CatalogueGroup127",
+        "source_sha256": "eafa54c9dd9940b694d8b948240f59560aa98fdc91d1ca85fae6642c55515e8c",
+        "seconds": 23.01,
+        "sampled_peak_MiB": 1031
+      },
+      {
+        "module": "V2C8CatalogueGroup128",
+        "source_sha256": "f11558d2243c3f1c6691e2271108904fc25c1e942b80cf9dbeb4e8ea15c21ecb",
+        "seconds": 23.8,
+        "sampled_peak_MiB": 1013
+      },
+      {
+        "module": "V2C8CatalogueGroup129",
+        "source_sha256": "e4b603378de80d93a5cf583cbe7dfa0dc83528417e33e6c92b5de09ce062cd10",
+        "seconds": 21.92,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup130",
+        "source_sha256": "27569b1695c0ef59a48473f542d4723d09159be80700b59831cb3412c03f69f1",
+        "seconds": 21.99,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup131",
+        "source_sha256": "58cb206c9b079c3c655d6519fa7a9e8fb426301f866be9fd2d2eb0beee40cd36",
+        "seconds": 22.19,
+        "sampled_peak_MiB": 1011
+      },
+      {
+        "module": "V2C8CatalogueGroup132",
+        "source_sha256": "21f39fe3f8ee85465ed93071cdc3a8da6e1f492efae0d962c3e23afbf5c75641",
+        "seconds": 23.33,
+        "sampled_peak_MiB": 1006
+      },
+      {
+        "module": "V2C8CatalogueGroup133",
+        "source_sha256": "1698380add8f627917180ead737b396a10409ae5f321935d247c6c5b53d162e0",
+        "seconds": 23.58,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup134",
+        "source_sha256": "9728fad372ac6eba95325cf57b23e3d3e10518bf4c875b58d770fd145af32764",
+        "seconds": 21.62,
+        "sampled_peak_MiB": 1008
+      },
+      {
+        "module": "V2C8CatalogueGroup135",
+        "source_sha256": "cb5a75c66853a2310eb04d9a472ab536997e01cc5573637ac92d6d40c094ae90",
+        "seconds": 21.12,
+        "sampled_peak_MiB": 1007
+      },
+      {
+        "module": "V2C8CatalogueGroup136",
+        "source_sha256": "fe86c921f4c756d385a3193bd20d2b9db992744bd54831e21fc2861009ca2bc2",
+        "seconds": 21.59,
+        "sampled_peak_MiB": 1009
+      },
+      {
+        "module": "V2C8CatalogueGroup137",
+        "source_sha256": "180b1dc9af928f4aec9bb9af8f47c1f47d01bab4e03220e9cb4c700ed4838baf",
+        "seconds": 22.82,
+        "sampled_peak_MiB": 1012
+      },
+      {
+        "module": "V2C8CatalogueGroup138",
+        "source_sha256": "11f6bbce72d27572ebdf0b3e9158e3563658ddddb10b11deb7410131d3ecddc1",
+        "seconds": 23.68,
+        "sampled_peak_MiB": 993
+      },
+      {
+        "module": "V2C8CatalogueGroup139",
+        "source_sha256": "94e9652074073f90c427655099c81c30ad08e4a7299f35f8770a8291ed63556c",
+        "seconds": 20.76,
+        "sampled_peak_MiB": 987
+      },
+      {
+        "module": "V2C8CatalogueGroup140",
+        "source_sha256": "e107da1ef26bf72765e03e44e6c12ba5a8944282ffda83fd931b7468d6016f7e",
+        "seconds": 22.66,
+        "sampled_peak_MiB": 1012
+      },
+      {
+        "module": "V2C8CatalogueGroup141",
+        "source_sha256": "972aca0cee7f90610cfaa8e259274413fb3719701c5f30ac8b7288d7da854c93",
+        "seconds": 22.35,
+        "sampled_peak_MiB": 988
+      },
+      {
+        "module": "V2C8CatalogueGroup142",
+        "source_sha256": "23006cf7125adc15e9915b03c84c23a7a90a14ed5c9f7ca84a878b2127d387c5",
+        "seconds": 22.09,
+        "sampled_peak_MiB": 1007
+      },
+      {
+        "module": "V2C8CatalogueGroup143",
+        "source_sha256": "0f08d2e8974e1d9f6b4a419b9c5d22f00eea23bb11444f66493ff837309e1a7e",
+        "seconds": 22.73,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup144",
+        "source_sha256": "8d630e826d74f2f823cf948818ce71970454de92dd76b6f9aed0a9f8dde46d31",
+        "seconds": 22.43,
+        "sampled_peak_MiB": 984
+      },
+      {
+        "module": "V2C8CatalogueGroup145",
+        "source_sha256": "d9b5f93f6712daed5cbac038b339bbd0c5f6458e05b869e51762bf5b52b13035",
+        "seconds": 22.83,
+        "sampled_peak_MiB": 1009
+      },
+      {
+        "module": "V2C8CatalogueGroup146",
+        "source_sha256": "a22445ede92a302b757919be122d49ae69fe664f7a89cdf10ab3e3d3fce1dad6",
+        "seconds": 23.67,
+        "sampled_peak_MiB": 989
+      },
+      {
+        "module": "V2C8CatalogueGroup147",
+        "source_sha256": "adb64a13544c0ab5a1b8777a5075af04cf2a4bf157e69bb23e7ec95460b6a7a6",
+        "seconds": 25.23,
+        "sampled_peak_MiB": 1056
+      },
+      {
+        "module": "V2C8CatalogueGroup148",
+        "source_sha256": "eb80b2dcd8fabebc5777b73df49581fe2278629eb3e4affff25d3712b5520cb3",
+        "seconds": 27.08,
+        "sampled_peak_MiB": 1054
+      },
+      {
+        "module": "V2C8CatalogueGroup149",
+        "source_sha256": "0bc7c1301b94f9b83e842e94a4bc09e066fa631d4601da4d25fe0029966f9015",
+        "seconds": 27.09,
+        "sampled_peak_MiB": 1076
+      },
+      {
+        "module": "V2C8CatalogueGroup150",
+        "source_sha256": "7fb3b8977125974463e9aedde39c8e43494c332ec673bed1bb56a3fd603ea515",
+        "seconds": 26.8,
+        "sampled_peak_MiB": 1052
+      },
+      {
+        "module": "V2C8CatalogueGroup151",
+        "source_sha256": "dafe89b46efd2b5133bc08a66e2bf2796c7ed8b7baf4f5c8d33e123fbd4ad0a2",
+        "seconds": 27.08,
+        "sampled_peak_MiB": 1065
+      },
+      {
+        "module": "V2C8CatalogueGroup152",
+        "source_sha256": "9331070aa27eb6d175a1e4c7da88dcd165a33e5598d2649a6a4892e5fc99afed",
+        "seconds": 25.73,
+        "sampled_peak_MiB": 1042
+      },
+      {
+        "module": "V2C8CatalogueGroup153",
+        "source_sha256": "7743a4eafb3191cbd956e6c1d22b7466574b3726e9fda631d92cd6cefcc0edbe",
+        "seconds": 27.53,
+        "sampled_peak_MiB": 1059
+      },
+      {
+        "module": "V2C8CatalogueGroup154",
+        "source_sha256": "c65fdcc895403022527ea2c482f05662c02c1a4151919726a31bb5ef2fe4e70e",
+        "seconds": 24.72,
+        "sampled_peak_MiB": 1056
+      },
+      {
+        "module": "V2C8CatalogueGroup155",
+        "source_sha256": "009cf6367859e0f1f26b2524a712799d9a2ef5fd4607c5508e67f56a14323d0e",
+        "seconds": 28.01,
+        "sampled_peak_MiB": 1075
+      },
+      {
+        "module": "V2C8CatalogueGroup156",
+        "source_sha256": "6fc0f38799fcb5d12c6013a066e206ec79f3b1cb76554286e2839d0b519d6080",
+        "seconds": 29.66,
+        "sampled_peak_MiB": 1081
+      },
+      {
+        "module": "V2C8CatalogueGroup157",
+        "source_sha256": "39fafac70b55efcfa8e30f6b40d1279a2eb486b76030ab1f69bb23b5954c35dd",
+        "seconds": 29.59,
+        "sampled_peak_MiB": 1079
+      },
+      {
+        "module": "V2C8CatalogueGroup158",
+        "source_sha256": "f8eac1bda6c5d901cfb75067316fbdb40e9862e91396346d8133cc0039e4a765",
+        "seconds": 27.0,
+        "sampled_peak_MiB": 1074
+      },
+      {
+        "module": "V2C8CatalogueGroup159",
+        "source_sha256": "8aa572a4fcfee4f52ba7eef8989152ee8d6deda8437683f54a3ae535d9bfe9cf",
+        "seconds": 30.65,
+        "sampled_peak_MiB": 1106
+      },
+      {
+        "module": "V2C8CatalogueGroup160",
+        "source_sha256": "11245f0cd0d262a8f35eb81c08fd2b4a6b3b540e13841520c1f808cb0d482ada",
+        "seconds": 31.44,
+        "sampled_peak_MiB": 1114
+      },
+      {
+        "module": "V2C8CatalogueGroup161",
+        "source_sha256": "a80a9e956c82ded4e5eba537b20eeaec2a53847b08fa74cf5e4ccab0b445cee6",
+        "seconds": 32.44,
+        "sampled_peak_MiB": 1096
+      },
+      {
+        "module": "V2C8CatalogueGroup162",
+        "source_sha256": "5644257963514a417d5e7eb21f9268d37d155103e746312233dd0615213943d0",
+        "seconds": 35.14,
+        "sampled_peak_MiB": 1104
+      },
+      {
+        "module": "V2C8CatalogueGroup163",
+        "source_sha256": "0e890f04b7ce837a77fa1f815111bd6c175f8acf30ead38b306bc716a13bb161",
+        "seconds": 35.36,
+        "sampled_peak_MiB": 1104
+      },
+      {
+        "module": "V2C8CatalogueGroup164",
+        "source_sha256": "fe8ae4ac1134138216705075fc25eca1d0ad93506f50b173a771385898f4ec58",
+        "seconds": 32.43,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup165",
+        "source_sha256": "2880b5e5c2c34df5bf25c2c48c1fa68f20d5546e5216e6bdd94a19a2b4f7eaae",
+        "seconds": 25.2,
+        "sampled_peak_MiB": 1051
+      },
+      {
+        "module": "V2C8CatalogueGroup166",
+        "source_sha256": "84c556cabc1eee59fad27de7fb2d9b71f7966ec3809db31b238d9955a6100c59",
+        "seconds": 23.71,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup167",
+        "source_sha256": "cc9931340ef89c4291d78773c5b1060a03d57379ec31772e2b83142dfe13563d",
+        "seconds": 24.82,
+        "sampled_peak_MiB": 985
+      },
+      {
+        "module": "V2C8CatalogueGroup168",
+        "source_sha256": "34d2da94311c001cbc489fd4f058df147198c5385e70f5b1a62cc1e341581efe",
+        "seconds": 26.88,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup169",
+        "source_sha256": "a94356717d10d7e41f9ec7a6705ad8b231c9494a97f45aad2cf9ccfbaf7c07ec",
+        "seconds": 29.4,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup170",
+        "source_sha256": "3045c2f527e527d39edbdb18a96db2ef483f002a5cc7f8dd704e276c344ca027",
+        "seconds": 30.0,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup171",
+        "source_sha256": "f750de3fba09d256cbe897c582023668a226a350ca9850613cb9476632d0b954",
+        "seconds": 32.15,
+        "sampled_peak_MiB": 1052
+      },
+      {
+        "module": "V2C8CatalogueGroup172",
+        "source_sha256": "5a8d1a6f5287ec7c3ac3d2ef47fc0ff49d1abf0590cf3b94a1e943cd2be2aee8",
+        "seconds": 26.15,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup173",
+        "source_sha256": "30ddde877a66a71ee639646ce7e7bf03de0e1dfe294fdff23c994c6b1e3cd367",
+        "seconds": 26.28,
+        "sampled_peak_MiB": 1044
+      },
+      {
+        "module": "V2C8CatalogueGroup174",
+        "source_sha256": "043b0f6bfc67bb0f5522e2f3e5d7ba414a59bfb63bdffbe8904f174791d6db88",
+        "seconds": 24.89,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup175",
+        "source_sha256": "ab18adc5208748b9426e2bf831b4c88b5ff167e67f5a3711b6022ebaa1f6d6ce",
+        "seconds": 25.02,
+        "sampled_peak_MiB": 1048
+      },
+      {
+        "module": "V2C8CatalogueGroup176",
+        "source_sha256": "c989c265ce4187a214fd9e77fed4040c32073d86b1d60891bec0645948d22c53",
+        "seconds": 24.74,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup177",
+        "source_sha256": "6ea1181be63aca5cd98532a43b414620ef34dfc40c2afa23373643662114b0c9",
+        "seconds": 23.09,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup178",
+        "source_sha256": "0b0838e5648c4d1242316224dcaa5462124d88915e36d43108fb6861c43e2a03",
+        "seconds": 22.48,
+        "sampled_peak_MiB": 1019
+      },
+      {
+        "module": "V2C8CatalogueGroup179",
+        "source_sha256": "316daefc9d3412b638192f900db01e454d01fd1ec8897a93c543bcdc7092446c",
+        "seconds": 21.93,
+        "sampled_peak_MiB": 999
+      },
+      {
+        "module": "V2C8CatalogueGroup180",
+        "source_sha256": "ca1bb8e1a4a0854cc6fbededad6ebab4f1f5162266e98f854fc46a1c6f608a8a",
+        "seconds": 23.75,
+        "sampled_peak_MiB": 1015
+      },
+      {
+        "module": "V2C8CatalogueGroup181",
+        "source_sha256": "a35fe42567aeb9de6508f92c79f7d84f00ef231ba65bfa8f1a54432c2b8e8c0d",
+        "seconds": 25.55,
+        "sampled_peak_MiB": 1015
+      },
+      {
+        "module": "V2C8CatalogueGroup182",
+        "source_sha256": "d8613d5ef15f1288b1e5b51c602e52617a0234ed87a014cfabde8881d8f17df0",
+        "seconds": 22.83,
+        "sampled_peak_MiB": 1017
+      },
+      {
+        "module": "V2C8CatalogueGroup183",
+        "source_sha256": "fbcd0d297feb463d9c113bbacf47a74da34e8d70b95e1042d5c2c1daf917d7e6",
+        "seconds": 22.82,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup184",
+        "source_sha256": "48f5a8d906873e1c04614351d81cad5f3bdad8008b9a3b44640e48a254fdf30b",
+        "seconds": 21.46,
+        "sampled_peak_MiB": 1018
+      },
+      {
+        "module": "V2C8CatalogueGroup185",
+        "source_sha256": "af4c0eca9718845246b41cd4e39e7e748a6d6ebd6e6252f71a452809fd145da9",
+        "seconds": 23.17,
+        "sampled_peak_MiB": 1035
+      },
+      {
+        "module": "V2C8CatalogueGroup186",
+        "source_sha256": "43fae3f2303ea1e86e440631754789ffaa17f161488811098694f5f6fcf1e607",
+        "seconds": 25.69,
+        "sampled_peak_MiB": 1017
+      },
+      {
+        "module": "V2C8CatalogueGroup187",
+        "source_sha256": "7a9d800f5b5e7f53d6321ab20d99d4d25d2bc631516abbf269d15caf02238de7",
+        "seconds": 25.99,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup188",
+        "source_sha256": "f363f793660d14fea6f8b2c2aee99c93988484475bb3fe96ffb148a332083682",
+        "seconds": 28.14,
+        "sampled_peak_MiB": 993
+      },
+      {
+        "module": "V2C8CatalogueGroup189",
+        "source_sha256": "e9f3bef024f3549cc1c23f173b12668e274b72d2aa3a2f1f2ce4b5678cf2b95d",
+        "seconds": 34.87,
+        "sampled_peak_MiB": 1069
+      },
+      {
+        "module": "V2C8CatalogueGroup190",
+        "source_sha256": "127649f7f23b46f3f12a3debe6b65e6d0909c3504c20302cbc065b25cd42e28b",
+        "seconds": 31.56,
+        "sampled_peak_MiB": 1051
+      },
+      {
+        "module": "V2C8CatalogueGroup191",
+        "source_sha256": "f7238601fb1baf12f104df81b381e1edc28b206fbd5d09f486447112ab66c3ad",
+        "seconds": 29.4,
+        "sampled_peak_MiB": 1020
+      },
+      {
+        "module": "V2C8CatalogueGroup192",
+        "source_sha256": "8f83b1037954349c840f7c64b3fb3d065ab2698355e9649860a1ddb0ad5d7623",
+        "seconds": 27.43,
+        "sampled_peak_MiB": 1008
+      },
+      {
+        "module": "V2C8CatalogueGroup193",
+        "source_sha256": "d2b41527c87faa8caa6c8451447faf0db55b88a566749ed92aa18abff89e33b8",
+        "seconds": 27.07,
+        "sampled_peak_MiB": 1014
+      },
+      {
+        "module": "V2C8CatalogueGroup194",
+        "source_sha256": "1f11cc6dcdbf03dca6e5d242b0eeca2a3fc5e778cf1fe047c23532f7109b749b",
+        "seconds": 33.05,
+        "sampled_peak_MiB": 1081
+      },
+      {
+        "module": "V2C8CatalogueGroup195",
+        "source_sha256": "e5ddabe77decbd2ce1f5b86269bba8aee12fdef1af95116699e4285527864024",
+        "seconds": 40.55,
+        "sampled_peak_MiB": 1058
+      },
+      {
+        "module": "V2C8CatalogueGroup196",
+        "source_sha256": "7363acd82a8000f7219fee697b9c86ce051ff52820120b965592c7c562f51e6c",
+        "seconds": 35.9,
+        "sampled_peak_MiB": 1075
+      },
+      {
+        "module": "V2C8CatalogueGroup197",
+        "source_sha256": "afabb612662bab506088d1166e16a792b0c2adb461d915bb4f0661ef91b4240b",
+        "seconds": 38.26,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup198",
+        "source_sha256": "1367e68f5522ac496da8eafe25c8783b44a311295bc67137f17cf709d891d126",
+        "seconds": 39.78,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup199",
+        "source_sha256": "aea436f5643d1fd475b2538fae73cf1b2feca8a916373593c9af399bd43d1b0f",
+        "seconds": 37.46,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup200",
+        "source_sha256": "675152cf020207df69f885ca7457e2de93dc2d70dcb423251f980fc8d567e296",
+        "seconds": 36.82,
+        "sampled_peak_MiB": 1082
+      },
+      {
+        "module": "V2C8CatalogueGroup201",
+        "source_sha256": "c04dbbdd476393f6f5bbf9a2a080525251d44b97b501ab62cd8887aa27afefdf",
+        "seconds": 42.21,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup202",
+        "source_sha256": "636f9f7763b98366082f287e6097bf7fd95fd9d740fc14b85bcb0eb914e2a3fe",
+        "seconds": 40.2,
+        "sampled_peak_MiB": 1112
+      },
+      {
+        "module": "V2C8CatalogueGroup203",
+        "source_sha256": "e8519fa8a4a0eda17b6efeb32d35e0c47a4943858029ab9f16638eae9e091fcb",
+        "seconds": 34.68,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup204",
+        "source_sha256": "0f01f4ab1beddd9168f62ca602a91e510e985f5006222d9a74f036d5d3ff7f62",
+        "seconds": 31.33,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup205",
+        "source_sha256": "70c586f6d6db2c12ec84ac0a7b670f39b759ed8cbe0dfbda52d97e8a552978b9",
+        "seconds": 31.46,
+        "sampled_peak_MiB": 1078
+      },
+      {
+        "module": "V2C8CatalogueGroup206",
+        "source_sha256": "01f3a6d23d8b5b457f6de8ac316240ecde6807d2bdca069e22b27b0eea315784",
+        "seconds": 34.08,
+        "sampled_peak_MiB": 1081
+      },
+      {
+        "module": "V2C8CatalogueGroup207",
+        "source_sha256": "b6be6901953146089aff4585e793ebd889c338ffab5d243a7a984207c7eb40db",
+        "seconds": 38.03,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup208",
+        "source_sha256": "b0daab448ff2137e35aab2bb972c8baf12733d5b211ea9a8068897a77238d8d0",
+        "seconds": 34.31,
+        "sampled_peak_MiB": 1077
+      },
+      {
+        "module": "V2C8CatalogueGroup209",
+        "source_sha256": "54abef9f869d8947ce248d5fc8f549350cf616abf035522f0d3cb1bbc6812563",
+        "seconds": 32.66,
+        "sampled_peak_MiB": 1080
+      },
+      {
+        "module": "V2C8CatalogueGroup210",
+        "source_sha256": "c7d74f18ba9976835dc41aa853985577b4eae732101c099522a6fa6a8bfd23b3",
+        "seconds": 28.66,
+        "sampled_peak_MiB": 1077
+      },
+      {
+        "module": "V2C8CatalogueGroup211",
+        "source_sha256": "ea4d138292d65366fd75d421265ef218daa30cd7963885c468e2ad536876416a",
+        "seconds": 31.08,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup212",
+        "source_sha256": "917be19292c08d33eac0dd5bc743363e82c349112b26733d39cb5c27d4ce269b",
+        "seconds": 33.47,
+        "sampled_peak_MiB": 1079
+      },
+      {
+        "module": "V2C8CatalogueGroup213",
+        "source_sha256": "835ed293519ee5069b238b6a9e6e8de7504e7e1c53cd058fab08588ea7677af3",
+        "seconds": 33.78,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup214",
+        "source_sha256": "a439b09b8c8e1eaa253e51405eb25e7300749ba23a34cbc27d1bf0c3e23c96f9",
+        "seconds": 35.37,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup215",
+        "source_sha256": "5ffbb30f8145a4d2c157687230c894c343189ed908300737bb728ffa3bce9e63",
+        "seconds": 35.78,
+        "sampled_peak_MiB": 1081
+      },
+      {
+        "module": "V2C8CatalogueGroup216",
+        "source_sha256": "6132bceac075b107df8e7d585f91aeb3048ea780baccef96edafadd9ebbc0e07",
+        "seconds": 30.39,
+        "sampled_peak_MiB": 1073
+      },
+      {
+        "module": "V2C8CatalogueGroup217",
+        "source_sha256": "afb202512a3739f5843ea7fd68bdaa5e6242b18841e318e442ebf0c07f837b59",
+        "seconds": 34.41,
+        "sampled_peak_MiB": 1081
+      },
+      {
+        "module": "V2C8CatalogueGroup218",
+        "source_sha256": "16df4609a1e6e42640c7fa744c5d2633c6089c28573fedfb38a905ac682eae6b",
+        "seconds": 33.41,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup219",
+        "source_sha256": "62af414c8be554d1bcff121456120a282d80ec3715ffeaa36613ab85658ff520",
+        "seconds": 33.08,
+        "sampled_peak_MiB": 1085
+      },
+      {
+        "module": "V2C8CatalogueGroup220",
+        "source_sha256": "a7c3b20bb20c22e796d74c23ad2314ff7adb50271153462f7c0f29dd3b72f719",
+        "seconds": 35.69,
+        "sampled_peak_MiB": 1088
+      },
+      {
+        "module": "V2C8CatalogueGroup221",
+        "source_sha256": "2065c3d00de1597c8b3df8cfa6e43d28eeb117d0ed48da5ae65b9036111d9591",
+        "seconds": 34.7,
+        "sampled_peak_MiB": 1058
+      },
+      {
+        "module": "V2C8CatalogueGroup222",
+        "source_sha256": "9063b34d7509a2e3050e568398a17ce5c893991dc940e3fa22d242cea9e76fd9",
+        "seconds": 32.36,
+        "sampled_peak_MiB": 1068
+      },
+      {
+        "module": "V2C8CatalogueGroup223",
+        "source_sha256": "aded1561d61a09f04fddc2a51fd51f3dbfb05d37684e10b8d71788c1557601c4",
+        "seconds": 33.47,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup224",
+        "source_sha256": "176dbe1e1f5db744b6e7dbcc5727c67a5603388a96f0b3a9c6c5a65cc75cdb45",
+        "seconds": 35.17,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup225",
+        "source_sha256": "a657e506ade4e70fd821277ee0f181a1f9af9416132cf1b8519eb2b1452a1689",
+        "seconds": 29.47,
+        "sampled_peak_MiB": 1082
+      },
+      {
+        "module": "V2C8CatalogueGroup226",
+        "source_sha256": "96d76a7956c1f03b98fde6b9e959a8de1526cad4a8229cc834219b232def9289",
+        "seconds": 30.43,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup227",
+        "source_sha256": "6308600d89f1ddf9d995d54518d52b92d674e83fc1556bb00dd0fa389b64d39f",
+        "seconds": 30.87,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup228",
+        "source_sha256": "1a0c6ff5323f2f2fed3661c3d721f5bb60c0186918ef95b5a5af362f3f15868e",
+        "seconds": 31.19,
+        "sampled_peak_MiB": 1086
+      },
+      {
+        "module": "V2C8CatalogueGroup229",
+        "source_sha256": "2f0d9d5a39e176dab931a8a55e69e485054ffb17a72542e32fb740b4e26c54bc",
+        "seconds": 46.88,
+        "sampled_peak_MiB": 1066
+      },
+      {
+        "module": "V2C8CatalogueGroup230",
+        "source_sha256": "9121db7790877b73993ff80214bb3311f9d51fdd352387b97aff4e11071493dc",
+        "seconds": 38.93,
+        "sampled_peak_MiB": 1088
+      },
+      {
+        "module": "V2C8CatalogueGroup231",
+        "source_sha256": "d81300164d9d198a9c7295a5807616252894130a749d6040ed3c61cf7ced476d",
+        "seconds": 38.86,
+        "sampled_peak_MiB": 1118
+      },
+      {
+        "module": "V2C8CatalogueGroup232",
+        "source_sha256": "aff39fcdd98cba21e37437f53ec3facf26ea59accec94d0dc8e2b9fbbf34d402",
+        "seconds": 31.07,
+        "sampled_peak_MiB": 1113
+      },
+      {
+        "module": "V2C8CatalogueGroup233",
+        "source_sha256": "dfcb6f96762fa38d89e705c81a8e8129e0738e7f0968ca5485cfc818ae719100",
+        "seconds": 33.7,
+        "sampled_peak_MiB": 1114
+      },
+      {
+        "module": "V2C8CatalogueGroup234",
+        "source_sha256": "23fc609e5794c810fd9a628471af110605df1b92c740d249718b1dba0b3c3634",
+        "seconds": 32.37,
+        "sampled_peak_MiB": 1120
+      },
+      {
+        "module": "V2C8CatalogueGroup235",
+        "source_sha256": "b71f13313ad99444d9f59d3fdb815c318524e3b7afd0f75c9787a7c6779f1368",
+        "seconds": 32.1,
+        "sampled_peak_MiB": 1107
+      },
+      {
+        "module": "V2C8CatalogueGroup236",
+        "source_sha256": "6b01343667407a05092a9a1a7c582a8139024fa53c127c756356ac3c72ea3f62",
+        "seconds": 34.94,
+        "sampled_peak_MiB": 1142
+      },
+      {
+        "module": "V2C8CatalogueGroup237",
+        "source_sha256": "1f4235b3bf4c07fc7d827a712ed6c9a05b60293cee33329629afddb066e94b8c",
+        "seconds": 24.96,
+        "sampled_peak_MiB": 1054
+      },
+      {
+        "module": "V2C8CatalogueGroup238",
+        "source_sha256": "61ff41ded089d38ffbb851abc8cc4f8a9b401125fa26c0c64825b32a11de2cd3",
+        "seconds": 27.73,
+        "sampled_peak_MiB": 970
+      },
+      {
+        "module": "V2C8CatalogueGroup239",
+        "source_sha256": "517fc1a257cc36ba1ee16db4b9c35c45cff164b8637c17e8fdefacceb60eaf76",
+        "seconds": 29.48,
+        "sampled_peak_MiB": 1051
+      },
+      {
+        "module": "V2C8CatalogueGroup240",
+        "source_sha256": "0cdafd82dcf771785bda29fb59110ef885bd4e162a0863f943da1e3ed52d34f0",
+        "seconds": 29.95,
+        "sampled_peak_MiB": 1052
+      },
+      {
+        "module": "V2C8CatalogueGroup241",
+        "source_sha256": "a090f6a90caa550162c8279d20af8ffb8ebd70f5206224143d9603893a260493",
+        "seconds": 38.42,
+        "sampled_peak_MiB": 1052
+      },
+      {
+        "module": "V2C8CatalogueGroup242",
+        "source_sha256": "8f344b771f8ee8c4d6272edfc8320f567badaad95bf193fa105c8723bfe28ee4",
+        "seconds": 28.13,
+        "sampled_peak_MiB": 1038
+      },
+      {
+        "module": "V2C8CatalogueGroup243",
+        "source_sha256": "fc8636900164833e2b5044d8625cf5c9637a9855bd31edb3beb9724da2683c4d",
+        "seconds": 29.04,
+        "sampled_peak_MiB": 1079
+      },
+      {
+        "module": "V2C8CatalogueGroup244",
+        "source_sha256": "7012b0c6bfb03642b989d997cf4dfbcd96b7ef09306ef99fcfeb999681fa4402",
+        "seconds": 28.03,
+        "sampled_peak_MiB": 1050
+      },
+      {
+        "module": "V2C8CatalogueGroup245",
+        "source_sha256": "65129e6c1b63b7c8b59441674870543137a1eadb1c82186a3df926bb6e763b9f",
+        "seconds": 27.14,
+        "sampled_peak_MiB": 1067
+      },
+      {
+        "module": "V2C8CatalogueGroup246",
+        "source_sha256": "427aac7d85dd4e94424e3768297a18d9ea813e855e0d0a7cf7a43c0311ac6dea",
+        "seconds": 29.7,
+        "sampled_peak_MiB": 1076
+      },
+      {
+        "module": "V2C8CatalogueGroup247",
+        "source_sha256": "e36a10d2e72abb07c104b01717410ba1d10a232c6c49a83b1559d5f12e789730",
+        "seconds": 29.48,
+        "sampled_peak_MiB": 1048
+      },
+      {
+        "module": "V2C8CatalogueGroup248",
+        "source_sha256": "6fa8347eedc266f459b75c8eefffce9dd462ab3e8e9e7a8b4772ea32ccc52edc",
+        "seconds": 26.55,
+        "sampled_peak_MiB": 1039
+      },
+      {
+        "module": "V2C8CatalogueGroup249",
+        "source_sha256": "4aa577f881a5a53cf598401484b1d801997c4d918aa7ee25929d02fa7170be53",
+        "seconds": 27.88,
+        "sampled_peak_MiB": 1051
+      },
+      {
+        "module": "V2C8CatalogueGroup250",
+        "source_sha256": "f66185b52883e02e73380fdd090f249eb6ce4e24640b1e081db315256c6e4664",
+        "seconds": 28.77,
+        "sampled_peak_MiB": 1117
+      },
+      {
+        "module": "V2C8CatalogueGroup251",
+        "source_sha256": "4d3fce8e7e210bf9e96d560fa2dd6452f80d6b662ae7f17799ebdec7031dad46",
+        "seconds": 29.36,
+        "sampled_peak_MiB": 1052
+      },
+      {
+        "module": "V2C8CatalogueGroup252",
+        "source_sha256": "a672dd5bbe25fac829f0bdec311655c8243d8dd95eec87121d744615fa3d6d56",
+        "seconds": 27.15,
+        "sampled_peak_MiB": 1076
+      },
+      {
+        "module": "V2C8CatalogueGroup253",
+        "source_sha256": "a12f6cc01e594a36a6102f076f3e4ef7243e0a048c9ec192dfda1941d14ea120",
+        "seconds": 26.7,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup254",
+        "source_sha256": "b29bf15bcd01daf3536996528d6f51e7c9730517dd6946a82bf2e5485d1f0c2d",
+        "seconds": 27.45,
+        "sampled_peak_MiB": 1086
+      },
+      {
+        "module": "V2C8CatalogueGroup255",
+        "source_sha256": "ecc23219aa6c22c1a6331b5747c3a77fffa58f165796c746eaa542550dafa05f",
+        "seconds": 30.08,
+        "sampled_peak_MiB": 1056
+      },
+      {
+        "module": "V2C8CatalogueGroup256",
+        "source_sha256": "e4afa16f42e2a87dba54a62c6bd1c74ba2ce449b02f2734592a171e1cfb8938f",
+        "seconds": 33.51,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup257",
+        "source_sha256": "dec2803543187b8fd568144807f86b2fe28bc754f879142c3babd84682146081",
+        "seconds": 34.32,
+        "sampled_peak_MiB": 1084
+      },
+      {
+        "module": "V2C8CatalogueGroup258",
+        "source_sha256": "3dd47f7a4bcbbc09fecaeab14d2d3542d627fef65256f8228881faef2d5bcf64",
+        "seconds": 34.27,
+        "sampled_peak_MiB": 1122
+      },
+      {
+        "module": "V2C8CatalogueGroup259",
+        "source_sha256": "f25268f2b82228c4c647adf03c80571c5959a47409c77ef5c44a633b7676bd28",
+        "seconds": 31.74,
+        "sampled_peak_MiB": 1083
+      },
+      {
+        "module": "V2C8CatalogueGroup260",
+        "source_sha256": "21593189ec24faf1642eddb557b85684be11915e1561bd82483a7101dc364a97",
+        "seconds": 29.77,
+        "sampled_peak_MiB": 1047
+      },
+      {
+        "module": "V2C8CatalogueGroup261",
+        "source_sha256": "716abbdf25c1b417678b1d33223e29f74cf897ca0c5b09d4e750125d417d0ee6",
+        "seconds": 29.77,
+        "sampled_peak_MiB": 1050
+      },
+      {
+        "module": "V2C8CatalogueGroup262",
+        "source_sha256": "1aabf288c4ab442ad9a673f9875237ef21e37d2b716f8b9b5a283bc03d98c947",
+        "seconds": 34.53,
+        "sampled_peak_MiB": 1127
+      },
+      {
+        "module": "V2C8CatalogueGroup263",
+        "source_sha256": "f3442febb6b9c7f3d924253e492cdc96828b8d321ae7f5fcec09cf4be8d25488",
+        "seconds": 36.89,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup264",
+        "source_sha256": "b21af005d4d774a3f1a9a5e4ceed4caf4188cde4799a3300442c24daf117ddda",
+        "seconds": 37.03,
+        "sampled_peak_MiB": 1123
+      },
+      {
+        "module": "V2C8CatalogueGroup265",
+        "source_sha256": "c22907b19be78625642474e282c922829a99e15926936e7e2585c49ff46150a1",
+        "seconds": 34.0,
+        "sampled_peak_MiB": 1112
+      },
+      {
+        "module": "V2C8CatalogueGroup266",
+        "source_sha256": "5cb175d9624d7440693404f5be18bf0987abe0ff05e68e6cdeec0e73a1c4150c",
+        "seconds": 37.66,
+        "sampled_peak_MiB": 1137
+      },
+      {
+        "module": "V2C8CatalogueGroup267",
+        "source_sha256": "b45164c7edcbe8bc4fd25943d824756e574a9bffbb6690ccb13cb3e2278cebce",
+        "seconds": 37.4,
+        "sampled_peak_MiB": 1117
+      },
+      {
+        "module": "V2C8CatalogueGroup268",
+        "source_sha256": "45cb0a42fa873f372be795cab72059498c503f7d66ed58adbb46ec186f8e4b8b",
+        "seconds": 35.06,
+        "sampled_peak_MiB": 1121
+      },
+      {
+        "module": "V2C8CatalogueGroup269",
+        "source_sha256": "4098ee3e3c17dd126f71a66c70f5c381312a8ad533fd25c3e2e2a0d7836bebae",
+        "seconds": 35.46,
+        "sampled_peak_MiB": 1113
+      },
+      {
+        "module": "V2C8CatalogueGroup270",
+        "source_sha256": "06dd10bcf92b1416d26ec4f247b32b3dc4a04a76928c43fc115a651cec22b51a",
+        "seconds": 34.48,
+        "sampled_peak_MiB": 1118
+      },
+      {
+        "module": "V2C8CatalogueGroup271",
+        "source_sha256": "493b3ad26b8ed42addab9118128a4452a79832edc1c3f8a37fb0fa2374fd8bd1",
+        "seconds": 33.88,
+        "sampled_peak_MiB": 1091
+      },
+      {
+        "module": "V2C8CatalogueGroup272",
+        "source_sha256": "1256253b08db13e0717165ee13957f2a6ad760b77d130eb93c01abf2af941edb",
+        "seconds": 42.8,
+        "sampled_peak_MiB": 1187
+      },
+      {
+        "module": "V2C8CatalogueGroup273",
+        "source_sha256": "3f36e91402e626c76582a7a809ed5e968e5fa3821cbb61a665974b995fa66bd3",
+        "seconds": 37.79,
+        "sampled_peak_MiB": 1114
+      },
+      {
+        "module": "V2C8CatalogueGroup274",
+        "source_sha256": "c97c2e7f458fced28cdb1035576c81f507b08b986a3143a42d043561a90fb43b",
+        "seconds": 40.1,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup275",
+        "source_sha256": "190a5d443b573624c6e146bc4bbdef6a5182ab9949d88c078891bc56913bf786",
+        "seconds": 35.83,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup276",
+        "source_sha256": "d452eb3784cd40581651f4c2695b33b6b97a36f628298c7c602e7a78011fb7a0",
+        "seconds": 30.36,
+        "sampled_peak_MiB": 1087
+      },
+      {
+        "module": "V2C8CatalogueGroup277",
+        "source_sha256": "c0812d371902c452be2d11ad166045692f6fca66f8ef6017e7c729d139d7447f",
+        "seconds": 35.33,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup278",
+        "source_sha256": "f5ba9be114d8ab718e052db8e5c99494e10e965aab0cc890b44fd5287b35464d",
+        "seconds": 46.09,
+        "sampled_peak_MiB": 1121
+      },
+      {
+        "module": "V2C8CatalogueGroup279",
+        "source_sha256": "60061c0d3db37f2be837a75f0efffb205da1916adba53c84ba1091cd4d568f1f",
+        "seconds": 37.28,
+        "sampled_peak_MiB": 1115
+      },
+      {
+        "module": "V2C8CatalogueGroup280",
+        "source_sha256": "aeadbc454f7117cecdc2782be6d4c921f6bfe22a1cf5539ffbb0a21403440192",
+        "seconds": 32.17,
+        "sampled_peak_MiB": 1130
+      },
+      {
+        "module": "V2C8CatalogueGroup281",
+        "source_sha256": "9f3f09ad765fe2f1f71296c74f0435e014963270e312b79be7c990ef25aff07d",
+        "seconds": 34.04,
+        "sampled_peak_MiB": 1130
+      },
+      {
+        "module": "V2C8CatalogueGroup282",
+        "source_sha256": "67265532a1d29600b9458207c0b903d6bb9f7759efec5c0264437984e05bd80a",
+        "seconds": 34.95,
+        "sampled_peak_MiB": 1129
+      },
+      {
+        "module": "V2C8CatalogueGroup283",
+        "source_sha256": "7d9cf7f0868b7d3c4e9f3975091047cd52dd9d5880e5ae2cdcd3095ac370e63d",
+        "seconds": 49.79,
+        "sampled_peak_MiB": 1122
+      },
+      {
+        "module": "V2C8CatalogueGroup284",
+        "source_sha256": "7f3c021ebbe623716f364620965f91c5bd1b322a28ae1930f54f2531dbff85e4",
+        "seconds": 37.41,
+        "sampled_peak_MiB": 1121
+      },
+      {
+        "module": "V2C8CatalogueGroup285",
+        "source_sha256": "8ed3178ca40719e8704321a8766fecea66da15dcf70b8caa75de087479c40950",
+        "seconds": 36.09,
+        "sampled_peak_MiB": 1126
+      },
+      {
+        "module": "V2C8CatalogueGroup286",
+        "source_sha256": "d45e7fe3af7b0cafaacc9686e7d74aa8862f38a3e5135cefe93164ca7535b68c",
+        "seconds": 34.29,
+        "sampled_peak_MiB": 1114
+      },
+      {
+        "module": "V2C8CatalogueGroup287",
+        "source_sha256": "9782cc9bdeffcc4e0d9142a92d0973322182feda2ed80791c0de6f4a3c599432",
+        "seconds": 43.07,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup288",
+        "source_sha256": "c42b773cfe76532e70c9f118a5c56d806acdbd1596681a88b40f8ff7c35c8a3c",
+        "seconds": 38.0,
+        "sampled_peak_MiB": 1123
+      },
+      {
+        "module": "V2C8CatalogueGroup289",
+        "source_sha256": "506aabab06defcadc7e30cebe7d83ef1d357587f4ab0ae075e9eeb923f56756e",
+        "seconds": 42.7,
+        "sampled_peak_MiB": 1119
+      },
+      {
+        "module": "V2C8CatalogueGroup290",
+        "source_sha256": "0edbb002a123eea6ccb3dcd2fd98d05a7ab1373f9636b7c587d5d33560464393",
+        "seconds": 38.36,
+        "sampled_peak_MiB": 1125
+      },
+      {
+        "module": "V2C8CatalogueGroup291",
+        "source_sha256": "65efea611b01a12b730c16e7a3f4f7abf32c0e51825d08e5147f2f51e9e081d4",
+        "seconds": 40.3,
+        "sampled_peak_MiB": 1110
+      },
+      {
+        "module": "V2C8CatalogueGroup292",
+        "source_sha256": "65cf7bee77ec7a8ad550323d3498181b04076eff798a4a0c4008fcb3e76938fc",
+        "seconds": 37.14,
+        "sampled_peak_MiB": 1118
+      },
+      {
+        "module": "V2C8CatalogueGroup293",
+        "source_sha256": "1f11542ab20ed38e6177c11144326fbe7d3cdbbc71b6d595bc3f802c61e08b5d",
+        "seconds": 42.33,
+        "sampled_peak_MiB": 1132
+      },
+      {
+        "module": "V2C8CatalogueGroup294",
+        "source_sha256": "f79b9c792fbfbcb28f152eeb3014a3cd2f19f3350f41f9323692109b81a8ac0a",
+        "seconds": 40.23,
+        "sampled_peak_MiB": 1117
+      },
+      {
+        "module": "V2C8CatalogueGroup295",
+        "source_sha256": "b897da4f456a2cdb476556e724aa3c6dc365842e6851bfcd9384feb03e2ef170",
+        "seconds": 35.38,
+        "sampled_peak_MiB": 1111
+      },
+      {
+        "module": "V2C8CatalogueGroup296",
+        "source_sha256": "d32aaa3718d9e750a62a9da059063ba19030edb43613b85efa0daec8a9027dac",
+        "seconds": 34.51,
+        "sampled_peak_MiB": 1113
+      },
+      {
+        "module": "V2C8CatalogueGroup297",
+        "source_sha256": "32b47364e05cd8e424549a30814ec51defc4a170411682942733d5babab2e203",
+        "seconds": 41.19,
+        "sampled_peak_MiB": 1122
+      },
+      {
+        "module": "V2C8CatalogueGroup298",
+        "source_sha256": "0c5cec079be0071f0660398ca78b729b0be83a4136d0132782a3b770cc77ac64",
+        "seconds": 43.59,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup299",
+        "source_sha256": "64d0aa8a0f42cae54c285c50fd18a195b6338035487042e6cfb0fe82543eb40c",
+        "seconds": 36.75,
+        "sampled_peak_MiB": 1116
+      },
+      {
+        "module": "V2C8CatalogueGroup300",
+        "source_sha256": "6f719fedcef56d30d04bd7d37a4761350ddd54b1295bef5adca93d310a1076e3",
+        "seconds": 35.3,
+        "sampled_peak_MiB": 1120
+      },
+      {
+        "module": "V2C8CatalogueGroup301",
+        "source_sha256": "38e441f1f82e57abc472e50d7875e58c11d32ddb98e970f0a8ed9c60eaeaa1aa",
+        "seconds": 42.57,
+        "sampled_peak_MiB": 1119
+      },
+      {
+        "module": "V2C8CatalogueGroup302",
+        "source_sha256": "435ec9855553724da59d3b7b857a49a2f228d668b740a979f746d1e73a5e4196",
+        "seconds": 55.89,
+        "sampled_peak_MiB": 1175
+      },
+      {
+        "module": "V2C8CatalogueGroup303",
+        "source_sha256": "d06dca84e6129b49183a3e0c0d321fe8b37834aecdeda7846a9e8e6312c3eeef",
+        "seconds": 52.98,
+        "sampled_peak_MiB": 1185
+      },
+      {
+        "module": "V2C8CatalogueGroup304",
+        "source_sha256": "6033cd2107291693ebdab0d249abe8f508a9e1a742b8ec18358236bcb84f94b3",
+        "seconds": 49.84,
+        "sampled_peak_MiB": 1147
+      },
+      {
+        "module": "V2C8CatalogueGroup305",
+        "source_sha256": "f70ef850a222a62742a027ae4bd3e0a4bd4b3d50f83d4b6c3b1a86ce526baf09",
+        "seconds": 56.45,
+        "sampled_peak_MiB": 1215
+      },
+      {
+        "module": "V2C8CatalogueGroup306",
+        "source_sha256": "06d6caf3ea0d281a9929f7e2c049964e2043221d989c845ec507b59e4df8570f",
+        "seconds": 52.41,
+        "sampled_peak_MiB": 1221
+      },
+      {
+        "module": "V2C8CatalogueGroup307",
+        "source_sha256": "e997d858b2607923876d1b0ebb0801f91c94bac0a269f779d93871bb07f71f2a",
+        "seconds": 51.05,
+        "sampled_peak_MiB": 1189
+      },
+      {
+        "module": "V2C8CatalogueGroup308",
+        "source_sha256": "1a94efb5fd33311907ee241676e7d6deb5206ca8d418105579b0620e07c6a39b",
+        "seconds": 47.77,
+        "sampled_peak_MiB": 1158
+      },
+      {
+        "module": "V2C8CatalogueGroup309",
+        "source_sha256": "6d543e4a41e824e634fa357307ecf995c25342e36fea56575fe447b477ab62a9",
+        "seconds": 47.58,
+        "sampled_peak_MiB": 1198
+      },
+      {
+        "module": "V2C8CatalogueGroup310",
+        "source_sha256": "4178a6096e4634c5fa932a073e3e1bde2c83dd0b4c927bb75b48a76de9a4947e",
+        "seconds": 41.95,
+        "sampled_peak_MiB": 1199
+      },
+      {
+        "module": "V2C8CatalogueGroup311",
+        "source_sha256": "42f1adefe3f25b8adace5d778eb86320280662058e13befaa83f840e990fceee",
+        "seconds": 38.57,
+        "sampled_peak_MiB": 1172
+      },
+      {
+        "module": "V2C8CatalogueGroup312",
+        "source_sha256": "206a046efdd97a884a19b2f4a6c652d89dec87945bc5511522b4c8ad60791391",
+        "seconds": 41.13,
+        "sampled_peak_MiB": 1156
+      },
+      {
+        "module": "V2C8CatalogueGroup313",
+        "source_sha256": "1457f7137421c4bdd77a70d534820cb1b3bd414b4ff6db6b0e71271919009b44",
+        "seconds": 40.15,
+        "sampled_peak_MiB": 1196
+      },
+      {
+        "module": "V2C8CatalogueGroup314",
+        "source_sha256": "3a16738a0d0dda6e5e8152b4f565b3c8f31726f9c895364dc39159b8960102ca",
+        "seconds": 41.32,
+        "sampled_peak_MiB": 1196
+      },
+      {
+        "module": "V2C8CatalogueGroup315",
+        "source_sha256": "6359dbe9bcb4c9bcca854971f1611258cd49304f3aea636e5e4b7b32d1032cee",
+        "seconds": 42.26,
+        "sampled_peak_MiB": 1163
+      },
+      {
+        "module": "V2C8CatalogueGroup316",
+        "source_sha256": "ca9bccbf1d81969c1df4943630d690fddc3247f17dc413f1656d168e9e1acaba",
+        "seconds": 52.08,
+        "sampled_peak_MiB": 1258
+      },
+      {
+        "module": "V2C8CatalogueGroup317",
+        "source_sha256": "be4ded3ada78014ebfba5e0e1a5bbf2ff6b71af434523d84d2db742d70a00283",
+        "seconds": 57.17,
+        "sampled_peak_MiB": 1297
+      },
+      {
+        "module": "V2C8CatalogueGroup318",
+        "source_sha256": "1ef3b40a253ef36b5b9f7acc075880680d7abb45f9d9b1d7f4d78494ca6af73e",
+        "seconds": 45.87,
+        "sampled_peak_MiB": 1302
+      },
+      {
+        "module": "V2C8CatalogueGroup319",
+        "source_sha256": "d4c9efc7f09e94f23ab0142dfff25d2d15906c5ff6abd2dc8a812a1bf7dc4712",
+        "seconds": 55.17,
+        "sampled_peak_MiB": 1262
+      }
+    ]
+  }
+}

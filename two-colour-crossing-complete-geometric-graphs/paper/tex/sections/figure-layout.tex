@@ -1,0 +1,48 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\small]
+\fill[gray!10] (-1.7,-2.2)--plot[domain=-2.2:2.2,samples=40] ({-.10*\x*\x},\x)--(-1.7,2.2)--cycle;
+\draw[gray] plot[domain=-2.2:2.2,samples=40] ({-.10*\x*\x},\x);
+\draw[gray] plot[domain=-2.2:2.2,samples=40] ({4+.10*\x*\x},\x);
+\foreach \j/\y in {0/-1.9,1/-1.55,2/-.6,3/0,4/.6,5/1.55,6/1.9}{
+\coordinate (p\j) at ({-.10*\y*\y},\y);\fill (p\j) circle (1.7pt);}
+\foreach \i/\y in {0/2,1/1,2/0,3/-1,4/-2}{
+\coordinate (a\i) at ({4+.10*\y*\y},\y);\fill (a\i) circle (1.7pt);}
+\coordinate (r) at (-1.3,-1.65);\fill (r) rectangle ++(.075,.075);
+\draw[thick] (p0)--(p6) node[pos=.77,left,font=\scriptsize] {$PP$};
+\draw[thin] (p1)--(a0) node[pos=.72,above,sloped,font=\scriptsize] {$AP$};
+\draw[dashed,thick] (r)--(a1) node[pos=.76,below,sloped,font=\scriptsize] {$rA_k$};
+% Exact segment intersections are checked in figures-geometry-check.py.
+\coordinate (gridcross) at (1.291124399,-.378429693);
+\coordinate (corecross) at (-.361,-1.189194444);
+\draw[fill=white] (gridcross) circle (2.4pt) node[below right,font=\scriptsize] {1};
+\draw[fill=white] (corecross) circle (2.4pt) node[left,font=\scriptsize] {2};
+\node[left] at (-.5,-1.9) {early $P$};
+\node[left] at (-.2,0) {dummy $P$};
+\node[left] at (-.5,1.9) {late $P$};
+\node[above left] at (r) {$r\in R$};
+\node[right] at (a0) {$A_0$};\node[right] at (a4) {$A_{B-1}$};
+\node[font=\scriptsize,align=left] at (1.6,-2.45)
+  {1: canonical grid response\\2: frozen fan gives a core unary cost};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.64\linewidth}@{}}
+\toprule
+Edge class & Role in the proof\\\midrule
+$X=AP$ & Stable grid: $A_iP_j\leftrightarrow(i,j)$\\
+$T_f=RA$ & Canonical grid response, then frozen core costs\\
+$C=PP$ & Selected bundles, palette, short and dummy edges\\
+$Y=RP\cup RR$ & Restored within the bound $R_Y$\\
+$I=AA$ & Isolated convex component of value $Z(B)$\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Layout and edge classes (not to scale). The shaded convex region
+contains $P,R$; $AP$ interiors lie outside. The same fan crosses the canonical
+grid at 1; freezing its response gives a core unary cost at 2. Open circles
+mark crossings. Only representative edges are shown; the target is complete
+and all edge colours remain free. Styles indicate roles.}
+\label{fig:layout}
+\end{figure}

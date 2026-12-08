@@ -1,0 +1,2 @@
+Long zero gaps: 29 proposals, 16 prime charts, surplus >= 40280945781917/10^15.
+All two-gap fans: 3967 proposals, 2650 prime charts, surplus >= 32533578794561/10^15.

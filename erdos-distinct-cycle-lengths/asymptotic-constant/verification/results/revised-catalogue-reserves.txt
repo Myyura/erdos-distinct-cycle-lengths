@@ -1,0 +1,11 @@
+rank 3: 1 graphs, odd load >= 1, reserve >= 46964565/1000000000
+rank 4: 2 graphs, odd load >= 1, reserve >= 118579186/1000000000
+rank 5: 8 graphs, odd load >= 1, reserve >= 168882189/1000000000
+rank 6: 49 graphs, odd load >= 1, reserve >= 222674111/1000000000
+rank 7: 484 graphs, odd load >= 1, reserve >= 262363780/1000000000
+rank 8: 7488 graphs, odd load >= 1, reserve >= 285251518/1000000000
+J (8032, second C8 state): odd load >= 1, reserve >= 230108360/1000000000
+J (8032, rank-nine atlas): odd load >= 1, reserve >= 343286659/1000000000
+W9 (8033): odd load >= 1, reserve >= 324423860/1000000000
+W10 (8034): odd load >= 1, reserve >= 322843407/1000000000
+W11 (8035): odd load >= 1, reserve >= 329572501/1000000000

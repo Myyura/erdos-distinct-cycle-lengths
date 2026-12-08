@@ -1,0 +1,26 @@
+\section{A direct-completion obstruction}\label{app:completion}
+
+\begin{proposition}
+Completing a segment family to the complete geometric graph on its
+endpoints can produce an optimum whose restriction to the original
+family is not optimal. The minimum contribution of the added edges can
+also depend on the prescribed source colours.
+\end{proposition}
+\begin{proof}
+Let $p_i=(i,i^2)$, $0\le i<6$, and abbreviate $p_ip_j$ by $ij$.
+The source family $\{01,24,35\}$ has only one crossing, between $24$ and
+$35$, and therefore has optimum zero.
+
+The complete drawing is convex, so its optimum is $Z(6)=3$ by
+\'{A}brego et al.\ \cite[Theorem~7]{Abrego2013}.
+
+Colour $03,04,13,14$ blue and every other edge red. The monochromatic
+pairs are exactly $(02,15),(03,14),(24,35)$, attaining this lower bound.
+Its source restriction has cost one and is not optimal. Conditional on
+$24,35$ having the same colour, the minimum added cost is thus two.
+
+Instead colour $14,15,24,25$ blue and every other edge red. The
+monochromatic pairs are $(02,13),(04,35),(14,25)$, again attaining three.
+Now $24,35$ differ, the source cost is zero, and the minimum added cost is
+three. Hence the optimum added cost depends on the source colours.
+\end{proof}

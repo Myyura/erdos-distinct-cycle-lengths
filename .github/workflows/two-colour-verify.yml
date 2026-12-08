@@ -1,0 +1,60 @@
+name: Verify two-colour crossing
+
+on:
+  push:
+    paths:
+      - "two-colour-crossing-complete-geometric-graphs/**"
+      - ".github/workflows/two-colour-verify.yml"
+  pull_request:
+    paths:
+      - "two-colour-crossing-complete-geometric-graphs/**"
+      - ".github/workflows/two-colour-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: two-colour-crossing-complete-geometric-graphs
+
+jobs:
+  package-and-computations:
+    name: Package integrity and finite diagnostics
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check public files and manifests
+        run: python3 verification/tools/repository.py check
+      - name: Replay finite diagnostics
+        run: python3 verification/run_checks.py
+
+  lean:
+    name: Full Lean source and axiom verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare the pinned Lean environment
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: two-colour-crossing-complete-geometric-graphs/lean
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Build, recheck every source, and audit axiom output
+        run: python3 lean/verify.py
