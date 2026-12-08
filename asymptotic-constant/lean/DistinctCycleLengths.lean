@@ -53,3 +53,6 @@ public import DistinctCycleLengths.V2KernelDeletionLifting
 public import DistinctCycleLengths.V2K14SphereTail
 public import DistinctCycleLengths.V2K14FixedSphereSpectrum
 public import DistinctCycleLengths.CurrentCutoffMatching
+public import DistinctCycleLengths.CurrentCompletion
+public import DistinctCycleLengths.V2C8Upper
+public import DistinctCycleLengths.V2KernelGibbs

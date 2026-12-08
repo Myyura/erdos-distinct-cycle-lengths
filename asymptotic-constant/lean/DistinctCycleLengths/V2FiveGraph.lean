@@ -228,5 +228,12 @@ theorem coefficient_lower_bound :
   rw [integrated_rank, integrated_cost] at h
   exact le_trans (by norm_num) h
 
+/-- The proposed value of Lai and Liu is strictly below the graph coefficient. -/
+theorem lai_liu_strict : Real.sqrt 22 / 3 < sharpCoefficient := by
+  have old := Real.sq_sqrt (show (0:ℝ) ≤ 22 by norm_num)
+  have positive := coefficient_bounds.1
+  have bound := coefficient_lower_bound
+  nlinarith [Real.sqrt_nonneg 22]
+
 end
 end DistinctCycleLengths.V2FiveGraph

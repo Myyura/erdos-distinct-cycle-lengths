@@ -312,3 +312,12 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.CurrentPaper.lemma_3_6
 #print axioms DistinctCycleLengths.CurrentPaper.lemma_4_1
 #print axioms DistinctCycleLengths.CurrentPaper.corollary_8_1
+#print axioms DistinctCycleLengths.V2FiveGraph.lai_liu_strict
+#print axioms DistinctCycleLengths.V2Completion.residual_profit_le
+#print axioms DistinctCycleLengths.V2Completion.complete_residual
+#print axioms DistinctCycleLengths.V2Completion.complete_from_density
+#print axioms DistinctCycleLengths.V2Completion.residual_integrals
+#print axioms DistinctCycleLengths.V2Completion.proposition_7_1_of_sweep
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.explicitKernel_paid
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_diagonal_rows_and_kernel_weights
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.mixed_reference_score
