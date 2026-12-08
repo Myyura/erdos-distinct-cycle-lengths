@@ -64,3 +64,4 @@ public import DistinctCycleLengths.V2K14BandCredit
 public import DistinctCycleLengths.V2K14MovingMidSpectra
 public import DistinctCycleLengths.V2KernelWheelPayment
 public import DistinctCycleLengths.CurrentShortCertificate
+public import DistinctCycleLengths.V2K14SixCredit

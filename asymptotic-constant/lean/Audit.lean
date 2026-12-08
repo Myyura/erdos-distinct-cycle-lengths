@@ -343,3 +343,4 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14.Ledger.Short.coefficient_gt_15752
 #print axioms DistinctCycleLengths.V2K14.Ledger.Short.rounded_profit_bound
 #print axioms DistinctCycleLengths.V2K14.Ledger.Short.exact_short_credit
+#print axioms DistinctCycleLengths.V2K14.Ledger.six_credit
