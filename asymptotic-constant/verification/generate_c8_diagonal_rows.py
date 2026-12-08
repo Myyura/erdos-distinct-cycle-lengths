@@ -1,4 +1,9 @@
-"""Generate rational interpolations and entropy corrections for diagonal catalogue graphs."""
+"""Generate rational interpolations and entropy corrections on physical diagonal catalogue graphs.
+
+The default covers the low-rank prefix and both additional wheel entries.
+--start and --stop select another half-open interval of diagonal positions.
+Each exported row is a proposal until its Lean module builds successfully.
+"""
 import argparse
 from bisect import bisect_left
 from collections import Counter, defaultdict
@@ -195,14 +200,16 @@ def small_wheel_module(out, rows, explicit):
         body += f"theorem wheel{n} : Coverage (Wheel.graph {n}) stateMass kernelPaying := by\n" + setup
         body += f"  let edge (i : Fin {2*n}) : ZMod {n} ⊕ ZMod {n} := #v[" + ",".join(tags) + "][i]\n"
         body += f"  let vertex (v : Fin {n+1}) : Option (ZMod {n}) := #v[" + ",".join(vertices) + "][v]\n"
+        body += "  have edgeBij : Function.Bijective edge := ⟨by decide +kernel,by decide +kernel⟩\n"
+        body += "  have vertBij : Function.Bijective vertex := ⟨by decide +kernel,by decide +kernel⟩\n"
         body += f"  let matchGraph : Relabelling {graph} (Wheel.graph {n}) := {{\n"
-        body += f"    edge := Equiv.ofBijective edge ⟨by decide +kernel,by decide +kernel⟩,\n"
-        body += f"    vert := Equiv.ofBijective vertex ⟨by decide +kernel,by decide +kernel⟩,\n"
+        body += f"    edge := Equiv.ofBijective edge edgeBij,\n"
+        body += f"    vert := Equiv.ofBijective vertex vertBij,\n"
         body += f"    incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex ({graph} e)) (Wheel.graph {n} (edge e)); unfold RigidApex.SameEnds; decide +kernel }}\n"
         body += f"  exact matchGraph.coverage {source}\n\n"
     body += "theorem wheel_all {n : ℕ} [NeZero n] (large : 3 ≤ n) : Coverage (Wheel.graph n) stateMass kernelPaying := by\n"
     body += "  by_cases tail : 12 ≤ n\n  · exact Wheel.covered tail\n"
-    body += "  interval_cases n\n"
+    body += "  have upper : n ≤ 11 := by omega\n  interval_cases n\n"
     body += "".join(f"  · exact wheel{i}\n" for i in range(3,12))
     module(out, "V2SmallWheels", imports, body)
 

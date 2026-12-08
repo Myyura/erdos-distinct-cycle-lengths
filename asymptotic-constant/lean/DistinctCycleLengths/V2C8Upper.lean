@@ -49,6 +49,10 @@ theorem remainingDiagonals_card :
   change (8000 - Kernels.diagonalCheckedCount - 1 - 1) = _
   omega
 
+/-- Exactly 7,945 of the 8,000 diagonal rows remain after the checked prefix and two wheels. -/
+theorem remainingDiagonals_card_value : remainingDiagonals.card = 7945 := by
+  rw [remainingDiagonals_card]; rfl
+
 /-- The structural input applies to the complement of the concrete
 catalogue of 8,036 graphs, up to edge and vertex relabelling. -/
 def OffCatalogueEntropy : Prop :=

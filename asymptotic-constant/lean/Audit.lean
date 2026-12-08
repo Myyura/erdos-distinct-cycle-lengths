@@ -356,3 +356,4 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_remaining_kernel_weights
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.verifiedDiagonal_paid
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card_value
