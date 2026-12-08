@@ -20,15 +20,23 @@ private theorem one_zero {n m} {G : Mesh.Edges m n} {μ : Measure (Fin m → ℝ
     (h : (∑ C ∈ Mesh.cycles G, μ.map (lengthOn C)) B = 0) :
     (one G μ).cycleMeasure B = 0 := by rw [one_measure,h]
 
-theorem fixed_reservoir_zero : fixedFamily.cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0 := by
-  have hk := one_zero (B:=Set.Ioo (4/3) (4/3+1/100)) (G:=Prescribed.k33.graph)
-    (μ:=Prescribed.k33.law) Prescribed.k33_head
-  have ht := one_zero (B:=Set.Ioo (4/3) (4/3+1/100)) (G:=Prescribed.tetra.graph)
-    (μ:=Prescribed.tetra.law) Prescribed.tetra_head
-  have tilted := tiltedRowHead
-  unfold Girth.tiltedClear at tilted
-  simp only [fixedFamily,merge_cycleMeasure,Measure.add_apply,V2K14Fixed.affine_reservoir_zero,
-    sphere_head,simplex_head,product_head,hk,ht,tilted,add_zero]
+private theorem assemble_fixed
+   (a : (family affineRows).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0)
+   (s : (sphereFamily sphereRows).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0)
+   (x : (simplexFamily simplexRows).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0)
+   (pr : (productFamily productRows).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0)
+   (t : (one tiltedRow.base.graph tiltedRow.law).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0) :
+   fixedFamily.cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0 := by
+  have hk := one_zero (B:=Set.Ioo (4/3) (4/3+1/100)) (G:=Prescribed.k33.graph) (μ:=Prescribed.k33.law) Prescribed.k33_head
+  have ht := one_zero (B:=Set.Ioo (4/3) (4/3+1/100)) (G:=Prescribed.tetra.graph) (μ:=Prescribed.tetra.law) Prescribed.tetra_head
+  simp only [fixedFamily,merge_cycleMeasure,Measure.add_apply,a,s,x,pr,hk,ht,t,add_zero]
+
+private theorem tilted_supply (r : TiltedRow) (h : Girth.tiltedClear r) :
+    (one r.base.graph r.law).cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0 := h
+
+theorem fixed_reservoir_zero : fixedFamily.cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0 :=
+  assemble_fixed V2K14Fixed.affine_reservoir_zero sphere_head simplex_head product_head
+    (tilted_supply tiltedRow tiltedRowHead)
 
 theorem physical_reservoir_zero : physical.cycleMeasure (Set.Ioo (4/3) (4/3+1/100)) = 0 := by
   have addOn (μ ν : Measure ℝ) (A : Set ℝ) (h : μ A=0) (k : ν A=0) : (μ+ν) A=0 := by
