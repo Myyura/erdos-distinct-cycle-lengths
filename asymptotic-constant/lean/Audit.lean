@@ -358,3 +358,5 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card_value
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.rank_nine_transfer
+#print axioms DistinctCycleLengths.V2K14.Ledger.physical_le_ledger_of_cells
+#print axioms DistinctCycleLengths.V2K14.Ledger.coefficient_gt_15752_of_cells
