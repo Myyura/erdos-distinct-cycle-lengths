@@ -92,3 +92,7 @@ public import DistinctCycleLengths.V2K14GraphHistogramLayer
 public import DistinctCycleLengths.V2KernelCotreeCharacters
 public import DistinctCycleLengths.V2KernelHighRankDeletion
 public import DistinctCycleLengths.V2KernelWheelReserve
+public import DistinctCycleLengths.V2C8FullCatalogue
+public import DistinctCycleLengths.V2K14TiltedEnvelope
+public import DistinctCycleLengths.V2K14MovingCompletionBound
+public import DistinctCycleLengths.V2KernelMarkedDeletion

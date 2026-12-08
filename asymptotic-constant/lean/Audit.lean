@@ -1,6 +1,7 @@
 module
 
 import DistinctCycleLengths
+import DistinctCycleLengths.V2C8AllRaw
 
 /-! Public declarations linked from the paper coverage table. -/
 #print axioms DistinctCycleLengths.extremal_connected
@@ -442,3 +443,13 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.off_catalogue_entropy_of_low_density
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.Wheel.wheel_baseline_reserve
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.Wheel.exceptional_wheel_reserves
+#print axioms DistinctCycleLengths.V2C8Raw.every_row
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.all_diagonal_paid
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.finite_catalogue_paid
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_off_catalogue_entropy
+#print axioms DistinctCycleLengths.V2K14Fixed.Sphere.projected_tilt
+#print axioms DistinctCycleLengths.V2K14Fixed.TiltedRow.fixed_cycle
+#print axioms DistinctCycleLengths.V2K14Fixed.TiltedRow.physical_upper
+#print axioms DistinctCycleLengths.V2K14.Ledger.MovingCompletion.lower_of_moving_register
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.triangle_separator_owns_vertex
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.square_separator_hits_route

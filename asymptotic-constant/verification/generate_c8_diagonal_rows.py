@@ -197,16 +197,27 @@ def small_wheel_module(out, rows, explicit):
                 start = u if (u+1) % n == v else v
                 assert {start, (start+1)%n} == {u,v}
                 tags.append(f"Sum.inl {start}")
-        body += f"theorem wheel{n} : Coverage (Wheel.graph {n}) stateMass kernelPaying := by\n" + setup
+        payment_statement = f"theorem wheel{n} : Coverage (Wheel.graph {n}) stateMass kernelPaying := by\n"
+        exported_iso = n in (9, 10, 11)
+        if exported_iso:
+            body += f"def wheel{n}Iso : Relabelling {graph} (Wheel.graph {n}) := by\n"
+        else:
+            body += payment_statement + setup
         body += f"  let edge (i : Fin {2*n}) : ZMod {n} ⊕ ZMod {n} := #v[" + ",".join(tags) + "][i]\n"
         body += f"  let vertex (v : Fin {n+1}) : Option (ZMod {n}) := #v[" + ",".join(vertices) + "][v]\n"
         body += "  have edgeBij : Function.Bijective edge := ⟨by decide +kernel,by decide +kernel⟩\n"
         body += "  have vertBij : Function.Bijective vertex := ⟨by decide +kernel,by decide +kernel⟩\n"
-        body += f"  let matchGraph : Relabelling {graph} (Wheel.graph {n}) := {{\n"
+        if exported_iso:
+            body += "  exact {\n"
+        else:
+            body += f"  let matchGraph : Relabelling {graph} (Wheel.graph {n}) := {{\n"
         body += f"    edge := Equiv.ofBijective edge edgeBij,\n"
         body += f"    vert := Equiv.ofBijective vertex vertBij,\n"
         body += f"    incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex ({graph} e)) (Wheel.graph {n} (edge e)); unfold RigidApex.SameEnds; decide +kernel }}\n"
-        body += f"  exact matchGraph.coverage {source}\n\n"
+        if exported_iso:
+            body += "\n" + payment_statement + f"  exact wheel{n}Iso.coverage {source}\n\n"
+        else:
+            body += f"  exact matchGraph.coverage {source}\n\n"
     body += "theorem wheel_all {n : ℕ} [NeZero n] (large : 3 ≤ n) : Coverage (Wheel.graph n) stateMass kernelPaying := by\n"
     body += "  by_cases tail : 12 ≤ n\n  · exact Wheel.covered tail\n"
     body += "  have upper : n ≤ 11 := by omega\n  interval_cases n\n"

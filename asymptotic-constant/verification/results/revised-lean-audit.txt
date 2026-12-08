@@ -1,12 +1,12 @@
 Lean kernel audit for the revised manuscript
-Proof-source SHA-256: 99c1ee6999f9a83283e7050f2dcb6505c186dca683cd8485cf89ec3d06a6b04e
+Proof-source SHA-256: 42e428716a8a1600843ca2b5aa88c0cf428bf5d2c5c9f6ae13bb3c1330e7379b
 Source-hash input: for each public Lean source in path order, relative UTF-8 path, NUL, raw SHA-256 of its contents.
 Toolchain: leanprover/lean4:v4.34.1
 mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Project Lean sources, including the import root and audit: 2413
-Public declarations in the axiom audit: 439
+Project Lean sources, including the import root and audit: 2789
+Public declarations in the axiom audit: 449
 Transitive axioms: Classical.choice, Quot.sound, propext
-checked Audit.lean (1913 MiB sampled RSS)
+checked Audit.lean (1915 MiB sampled RSS)
 
 The public import root and Audit.lean were compiled against kernel-checked
 project dependencies. The Section 7 declarations retain explicit graph
@@ -610,5 +610,23 @@ Run verification/verify.sh for a clean proof-source build.
  Classical.choice,
  Quot.sound]
 'DistinctCycleLengths.V2.TwoState.Hull.Wheel.exceptional_wheel_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2C8Raw.every_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.all_diagonal_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.finite_catalogue_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_off_catalogue_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.Sphere.projected_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.TiltedRow.fixed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14Fixed.TiltedRow.physical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2K14.Ledger.MovingCompletion.lower_of_moving_register' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.triangle_separator_owns_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.square_separator_hits_route' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

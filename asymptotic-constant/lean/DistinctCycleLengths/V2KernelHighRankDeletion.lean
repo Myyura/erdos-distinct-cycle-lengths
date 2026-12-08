@@ -107,10 +107,18 @@ theorem referenceBudget_of_girth_density (hm : 2≤m) (k : ℕ) (positive : 1≤
   have gain := mul_le_mul_of_nonneg_left reserve entropySlope_pos.le
   nlinarith only [cost,gain,entropySlope_pos]
 
-/-- The only input beyond lower-rank kernels for a high-rank mixed
-parent is its geometric reference-charge estimate. -/
-theorem high_rank_reference_step (rigid : VertexConnectivity G 3) (large : 849≤sizeRank G)
-    (leaves : KernelLeaves (sizeRank G-1)) (budget : ReferenceBudget (numberedKernel (ends G)).graph) :
+/-- The endpoint reference may also exploit actual odd character loads
+on each child. -/
+def CharacterReferenceBudget : Prop :=
+  ∀ (v : ∀ d,Child H d → ℝ), (∀ d t,0≤v d t) →
+    (∀ d (e : Survives d),(∑ t,if e∈t.val then v d t else 0)=1) →
+    (∀ d (χ : Finset (Survives d) → ZMod 2), Character (erased H d) χ →
+      NontrivialCharacter (erased H d) χ → 1≤∑ t : Child H d,if χ t.val≠0 then v d t else 0) →
+    ∃ R : Fin m → Actual H → ℝ,(∀ d c,d∉c.val → 0<R d c) ∧
+      (3398/1557:ℝ)*n-entropySlope*(33/25)≤entropySlope*referenceGain H (fun d => extend H d (v d)) R
+
+theorem high_rank_character_reference_step (rigid : VertexConnectivity G 3) (large : 849≤sizeRank G)
+    (leaves : KernelLeaves (sizeRank G-1)) (budget : CharacterReferenceBudget (numberedKernel (ends G)).graph) :
     HasReserve (ends G) (strongCredit (ends G)) := by
   let d := numberedKernel (ends G)
   obtain ⟨L⟩ := numbered_represents (ends G)
@@ -124,7 +132,7 @@ theorem high_rank_reference_step (rigid : VertexConnectivity G 3) (large : 849�
   choose v pos unit odd bd using fun e => all_circuit_odd (child e)
   obtain ⟨up,zero,wp,load⟩ := unit_means d.graph hm v pos unit
   have full := retained_characters d.graph hm v unit odd
-  obtain ⟨R,href,bound⟩ := budget v pos unit
+  obtain ⟨R,href,bound⟩ := budget v pos unit odd
   have children (e : Fin d.m) : (3398/1557:ℝ)*((d.m:ℝ)-d.n)≤∑ c,entropyValue (extend d.graph e (v e) c) := by
     rw [show (∑ c,entropyValue (extend d.graph e (v e) c))=_ from
       total d.graph e (v e) (fun _ x => entropyValue x) (by simp [entropyValue])]
@@ -142,6 +150,12 @@ theorem high_rank_reference_step (rigid : VertexConnectivity G 3) (large : 849�
   refine ⟨_,fun c => ⟨wp c,caps c⟩,load,full,?_⟩
   simp only [d,strongCredit,Fintype.card_fin,add_sub_cancel]
   exact (sub_pos.mp score).le
+
+theorem high_rank_reference_step (rigid : VertexConnectivity G 3) (large : 849≤sizeRank G)
+    (leaves : KernelLeaves (sizeRank G-1)) (budget : ReferenceBudget (numberedKernel (ends G)).graph) :
+    HasReserve (ends G) (strongCredit (ends G)) := by
+  apply high_rank_character_reference_step G rigid large leaves
+  exact fun v pos unit _ => budget v pos unit
 
 /-- Even when triangles occur, `m≥2.7n` suffices at rank 849 and
 above. For girth four the same test only needs `m≥2.4n`. -/

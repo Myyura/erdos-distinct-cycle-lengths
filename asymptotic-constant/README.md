@@ -12,9 +12,9 @@ The authors submitted version 1 of this preprint to arXiv on 29 November 2026 in
 
 Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bounds on the asymptotic coefficient $C$, and Appendix A gives the full five-graph packing for the lower bound. [Read the paper (PDF)](paper.pdf) · [LaTeX source](source/main.tex)
 
-## Lean formalization
+## Lean formalization of arXiv v1
 
-All 23 numbered theorems, lemmas and corollaries have Lean proofs. The theorem index links each manuscript number to its public declaration. The replay checks the arithmetic certificate and compiles and audits all proof sources under a single-process memory guard. [Theorem index and build instructions](lean/) · [Verification script](verification/verify.sh)
+All 23 numbered theorems, lemmas and corollaries in v1 have Lean proofs. The theorem index links each manuscript number to its public declaration. The replay checks the arithmetic certificate and compiles and audits all proof sources under a single-process memory guard. [Theorem index and build instructions](lean/) · [Verification script](verification/verify.sh)
 
 ## Verify the five-graph packing
 

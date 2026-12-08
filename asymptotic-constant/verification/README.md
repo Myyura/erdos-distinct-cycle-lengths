@@ -25,6 +25,10 @@ The first command checks the five-graph table and both numerical bounds in Secti
 
 The first two certificate archives can also be run independently. Extract the chosen ZIP, change to its `packing-certificate/` or `two-state-certificate/` directory, and run `python3 -I -S -B verify.py`. Each contains its own data and entry point.
 
+### An affine witness for the abstract's lower bound
+
+Keeping the 896 affine and dilational fixed laws together with all 3,150 moving laws gives a second witness for $C>1.5752$. Each fixed cycle is uniform on its interval between the two endpoint lengths. Summing these densities leaves 29,053 constant residual intervals. The long-chain demand is below 0.003277 and the short reservoir supplies more than 0.009999. The resulting rational profit exceeds $1.575202464375549^2$. Proposition 7.1 uses all 969 fixed laws for its stronger endpoint. Run `python3 -I -S -B verify_affine_lower.py` here to reproduce the affine witness. [Exact fractions](results/revised-affine-lower.txt) · [Verifier](verify_affine_lower.py)
+
 ### Five graphs and the packing lower bound
 
 For the five-graph example, the verifier sums the jumps at all 25 distinct endpoints. The 24 bounded intervals have maximum density one. The first two attain one and the remaining intervals have density at most 1144/1149. The density vanishes above 81/25. The rank and cost give the exact profit 70379887/28725000. [Five-graph verifier](verify_five_graphs.py)
@@ -98,6 +102,6 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 439 audited declarations and gives the SHA-256 digest of the public proof sources.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 449 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.
