@@ -68,3 +68,5 @@ public import DistinctCycleLengths.V2K14SixCredit
 public import DistinctCycleLengths.CurrentSectionSeven
 public import DistinctCycleLengths.V2K14MovingMidReservoir
 public import DistinctCycleLengths.V2K14AffineCredit
+public import DistinctCycleLengths.V2SmallWheels
+public import DistinctCycleLengths.V2C8WheelReduction

@@ -351,3 +351,8 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.Deletion.mixed_physical_weights
 #print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.physical_ledger
 #print axioms DistinctCycleLengths.V2K14.Ledger.actual_affine_credit
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.Kernels.wheel_all
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.wheel_or_clique_payment
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_remaining_kernel_weights
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.verifiedDiagonal_paid
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.remainingDiagonals_card

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Order.Interval.Finset.Fin
 public import DistinctCycleLengths.V2ExplicitKernels
 public import DistinctCycleLengths.V2DiagonalPrefix
 public import DistinctCycleLengths.V2DiagonalPaid0201
@@ -26,6 +27,27 @@ theorem verifiedDiagonal_paid {j : Fin 8000} (h : verifiedDiagonal j) :
   · exact Kernels.diagonalPrefixPaid j small
   · exact Kernels.diagonalPaid201
   · exact Kernels.diagonalPaid2877
+
+def remainingDiagonals : Finset (Fin 8000) := by
+  classical exact Finset.univ.filter fun j => ¬verifiedDiagonal j
+
+theorem remainingDiagonals_card :
+    remainingDiagonals.card = (8000 - Kernels.diagonalCheckedCount) - 2 := by
+  classical
+  let start : Fin 8000 := ⟨Kernels.diagonalCheckedCount, by decide +kernel⟩
+  have split : remainingDiagonals = ((Finset.Ici start).erase 194).erase 2870 := by
+    ext j
+    simp only [remainingDiagonals,Finset.mem_filter,Finset.mem_univ,true_and,verifiedDiagonal,
+      not_or,not_lt,Finset.mem_erase,Finset.mem_Ici]
+    change (_ ∧ _ ∧ _) ↔ _ ∧ _ ∧ Kernels.diagonalCheckedCount ≤ j.val
+    tauto
+  have first : (194:Fin 8000) ∈ Finset.Ici start := Finset.mem_Ici.mpr (by
+    change Kernels.diagonalCheckedCount ≤ 194; decide +kernel)
+  have second : (2870:Fin 8000) ∈ (Finset.Ici start).erase 194 := Finset.mem_erase.mpr
+    ⟨by decide,Finset.mem_Ici.mpr (by change Kernels.diagonalCheckedCount ≤ 2870; decide +kernel)⟩
+  rw [split,Finset.card_erase_of_mem second,Finset.card_erase_of_mem first,Fin.card_Ici]
+  change (8000 - Kernels.diagonalCheckedCount - 1 - 1) = _
+  omega
 
 /-- The structural input applies to the complement of the concrete
 catalogue of 8,036 graphs, up to edge and vertex relabelling. -/
