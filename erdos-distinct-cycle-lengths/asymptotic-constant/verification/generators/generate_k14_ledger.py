@@ -16,7 +16,7 @@ ARCHIVE_DIGESTS = {
 }
 FIELD_HASH = "3bffe8c0d794a26e727102f21fc7c5724ecce39511581c9bc2d64285c8267499"
 SCALE = 10**23
-OUT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
+OUT = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
 
 
 def balances(archive):

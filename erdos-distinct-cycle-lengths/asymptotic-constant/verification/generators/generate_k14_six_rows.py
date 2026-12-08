@@ -113,7 +113,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--check", action="store_true", help="compare to the committed Lean data")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1] / "lean/DistinctCycleLengths"
+    root = Path(__file__).resolve().parents[2] / "lean/DistinctCycleLengths"
     for name, contents in generate(args.archive).items():
         target = root / f"{name}.lean"
         if args.check:

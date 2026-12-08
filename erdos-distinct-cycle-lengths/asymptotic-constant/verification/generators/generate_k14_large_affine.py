@@ -7,8 +7,8 @@ from zipfile import ZipFile
 
 from generate_k14_moving_spectra import ENTRY, SHA256, literal, ordered_edges
 
-OUT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
-ARCHIVE = Path(__file__).resolve().parent / "inputs" / "packing-certificate.zip"
+OUT = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
+ARCHIVE = Path(__file__).resolve().parents[1] / "inputs" / "packing-certificate.zip"
 NAMESPACE = "DistinctCycleLengths.V2K14Moving.LargeSpectra"
 
 

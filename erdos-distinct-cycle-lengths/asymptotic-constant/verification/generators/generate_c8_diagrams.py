@@ -9,7 +9,7 @@ from pathlib import Path
 import zipfile
 import zlib
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 SOURCE_SHA = "fe6ca3b58ec3e93015f7a37cbf38b4871932cc4fcd244d1c21d4fac8939ec29a"
 COMPACT_SHA = "12a8d6d2a80a11679ea7358042c5181201d193e8c4fa7fa6df18438361b1b83a"
 WIDTH = 49

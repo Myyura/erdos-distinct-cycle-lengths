@@ -21,9 +21,12 @@ import base64
 import gzip
 import json
 import struct
+import sys
+from pathlib import Path
 import zipfile
 import zlib
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "generators"))
 from generate_c8_diagrams import COMPACT_SHA, HERE, low_rank_rows
 
 MESH = 2048

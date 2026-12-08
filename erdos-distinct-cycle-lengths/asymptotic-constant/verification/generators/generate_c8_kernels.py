@@ -16,7 +16,7 @@ ARCHIVE_DIGESTS = {
     "b86f10c4c193a4e343824d8bb19abf056c7c7b2f54cb27a73758f49924ad9775",
     "df7a81cdc21ccfaaf8936e0b0c32b9a3b9d6eb26da4af7b66f82cfd3dd30fa6d",
 }
-OUT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
+OUT = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
 NS = "DistinctCycleLengths.V2.TwoState.Hull.Kernels"
 
 
@@ -218,7 +218,7 @@ def extract(archive):
 
 if __name__ == "__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("source",type=Path,nargs="?",default=Path(__file__).with_name("inputs")/"c8-explicit.json.gz")
+    cli.add_argument("source",type=Path,nargs="?",default=Path(__file__).resolve().parents[1]/"inputs"/"c8-explicit.json.gz")
     cli.add_argument("--out",type=Path,default=OUT)
     cli.add_argument("--freeze",type=Path,help="write the compact inputs from the original archive")
     args=cli.parse_args()

@@ -6,7 +6,7 @@ from math import isqrt
 from pathlib import Path
 import re
 
-OUT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
+OUT = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
 DEN = 10**40
 AL = Q(112313808933205801262, 10**20)
 AH = Q(112313808933205801263, 10**20)

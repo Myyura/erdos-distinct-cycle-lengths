@@ -89,7 +89,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    target = Path(__file__).resolve().parents[1] / "lean/DistinctCycleLengths/V2K14TetraData.lean"
+    target = Path(__file__).resolve().parents[2] / "lean/DistinctCycleLengths/V2K14TetraData.lean"
     contents = generate(args.archive)
     if args.check:
         if target.read_text(encoding="utf-8") != contents:

@@ -3,7 +3,9 @@ import argparse
 import json
 import gzip
 from pathlib import Path
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from check_catalogue_reserves import chord_indices, j_source
 from generate_c8_diagrams import HERE, catalogue_partition, low_rank_rows, encode
 from generate_c8_kernels import walk

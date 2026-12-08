@@ -11,7 +11,7 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 OUT = HERE.parent / "lean" / "DistinctCycleLengths"
 ARCHIVE = HERE / "inputs" / "packing-certificate.zip"
 DIGEST = "5e1a98df2d05ae433db8150a68e04ad32819e843ed70bf8ee92210246bd9be1a"

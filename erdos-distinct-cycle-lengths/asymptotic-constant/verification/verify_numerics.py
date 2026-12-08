@@ -1,4 +1,4 @@
-"""Replay Sections 5 and 7 of the revised article from the bundled inputs."""
+"""Replay Sections 5 and 7 of the article from the bundled inputs."""
 
 import argparse
 from hashlib import sha256

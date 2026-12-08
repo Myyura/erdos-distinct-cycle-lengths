@@ -8,7 +8,7 @@ Project imports were compiled from source in a new output directory. Only extern
 libraries were taken from an existing cache. A missing search path for the external
 mathlib incidence-matrix module was restored before the successful build continued.
 The numerical certificates and their remaining hypotheses are recorded separately
-in lean/REVISED.md and verification/results/revised-lean-audit.txt.
+in lean/README.md and verification/results/lean-audit.txt.
 
 DistinctCycleLengths/MengerLinkage.lean  790 MiB
 DistinctCycleLengths/MengerFlow.lean  790 MiB

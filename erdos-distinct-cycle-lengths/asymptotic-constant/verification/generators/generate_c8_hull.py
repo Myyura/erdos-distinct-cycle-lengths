@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
+ROOT = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
 SHA256 = "4bf650cc3e56f1cf21e8c7912b80239e2e3e7f42ae1e51fceecc2a7e8a5840a2"
 TICKS = (111833, 12735, 8736, 75869, 51971)
 SCALE = 10**16

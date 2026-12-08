@@ -14,7 +14,7 @@ PREFIX = "V2K14MovingHistogram"
 SHARD_SIZE = 128
 GROUPS_PER_WORD = 16
 spec = importlib.util.spec_from_file_location(
-    "moving_verifier", Path(__file__).parent / "certificates/packing/moving.py")
+    "moving_verifier", Path(__file__).resolve().parents[1] / "certificates/packing/moving.py")
 verifier = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verifier)
 

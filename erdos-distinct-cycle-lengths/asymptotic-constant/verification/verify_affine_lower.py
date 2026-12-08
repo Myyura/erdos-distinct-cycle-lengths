@@ -10,7 +10,7 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "generators"))
 from generate_residual_packing import ARCHIVE, DIGEST, SCALE, contribution, moving_loads
 
 LOWER = Fraction("1.575202464375549")

@@ -13,7 +13,7 @@ from zipfile import ZipFile
 ENTRY = "packing-certificate/fixed-rows.json"
 SHA256 = "8a544253e27b6efd07819740ecc79324a8bf365c02ec3e1692128cea9d7d564b"
 SCALE = Fraction(33323, 50000)
-HERE = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
+HERE = Path(__file__).resolve().parents[2] / "lean" / "DistinctCycleLengths"
 
 
 def lean_list(items):

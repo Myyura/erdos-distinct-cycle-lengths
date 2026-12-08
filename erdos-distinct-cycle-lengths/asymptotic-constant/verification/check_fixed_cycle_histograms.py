@@ -16,6 +16,7 @@ from pathlib import Path
 import sys
 from zipfile import ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "generators"))
 from generate_k14_fixed_affine import ENTRY, tree_layout
 from generate_k14_large_affine import basis
 from generate_residual_packing import ARCHIVE, DIGEST
