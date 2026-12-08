@@ -340,3 +340,6 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.mask_count
 #print axioms DistinctCycleLengths.V2K14Moving.MidSpectra.actual_marginals
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.Wheel.covered
+#print axioms DistinctCycleLengths.V2K14.Ledger.Short.coefficient_gt_15752
+#print axioms DistinctCycleLengths.V2K14.Ledger.Short.rounded_profit_bound
+#print axioms DistinctCycleLengths.V2K14.Ledger.Short.exact_short_credit

@@ -78,7 +78,7 @@ private theorem short_partition (μ : Measure ℝ) :
     ← Measure.restrict_union sep' measurableSet_Ioo,join',← compl_Iio]
   exact Measure.restrict_add_restrict_compl measurableSet_Iio
 
-private theorem integrable_value (μ : Measure ℝ) [IsFiniteMeasure μ]
+theorem integrable_value (μ : Measure ℝ) [IsFiniteMeasure μ]
     (supp : ∀ᵐ t ∂μ, 0 < t ∧ t ≤ maxLength) : Integrable completionValue μ := by
   have meas : Measurable completionValue := by
     unfold completionValue binValue

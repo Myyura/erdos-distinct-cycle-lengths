@@ -21,7 +21,7 @@ def ceilingAt (x : ℤ) : List (ℤ × ℤ) → ℕ → ℤ
   | (d,c)::_, 0 => scale+x+d-c
   | (d,_)::cs, i+1 => ceilingAt (x+d) cs i
 
-private theorem ceiling_le {cs : List (ℤ × ℤ)} {x y : ℤ} (ok : Scan x cs y) (i : ℕ) :
+theorem ceiling_le {cs : List (ℤ × ℤ)} {x y : ℤ} (ok : Scan x cs y) (i : ℕ) :
     ceilingAt x cs i ≤ scale := by
   induction cs generalizing x i with
   | nil => norm_num [ceilingAt,scale]
