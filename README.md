@@ -2,7 +2,11 @@
 
 How many edges can a simple graph on $n$ vertices have if no two cycles have the same length? Write $f_s(n)$ for this maximum. This repository collects papers and computational certificates on the problem. Each paper has its own directory with its source and instructions for reproducing its computations.
 
-## [The asymptotic constant in Erdős’s problem on distinct cycle lengths](asymptotic-constant/)
+## Revised manuscript
+
+The companion gives the Lean statements for Theorems 1.1–1.3, the nine-row five-graph certificate, and the packing and price calculations in Section 7. The theorem index identifies the hypotheses in the formal deductions of the two numerical bounds. [Theorem index](asymptotic-constant/lean/REVISED.md) · [Verification scripts and inputs](asymptotic-constant/verification/)
+
+## Paper and certificates for arXiv v1
 
 Zhe Zhang, Zekun Wang and Renwen Tian determine the leading coefficient of the surplus $f_s(n)-n$ in terms of finite graphs. The preprint is available on arXiv. [arXiv:2611.39523](https://arxiv.org/abs/2611.39523) · [Paper (PDF)](asymptotic-constant/paper.pdf) · [LaTeX source](asymptotic-constant/source/main.tex) · [Five-graph certificate](asymptotic-constant/certificates/)
 
@@ -20,5 +24,3 @@ To verify the five-graph certificate from the repository root, run the following
 ```sh
 python3 -I -B asymptotic-constant/certificates/verify_certificate.py
 ```
-
-The [Lean 4 companion and verification scripts](asymptotic-constant/verification/) accompany the revised paper. The [revised manuscript verification record](asymptotic-constant/lean/REVISED.md) gives Lean declarations for Theorems 1.1–1.3 and records the outstanding steps for the numerical interval in Section 7.

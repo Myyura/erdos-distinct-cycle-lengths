@@ -2,6 +2,12 @@
 
 Zhe Zhang, Zekun Wang and Renwen Tian. These authors contributed equally to this work.
 
+## Revised manuscript
+
+The companion gives the Lean statements for Theorems 1.1–1.3, the nine-row five-graph certificate, and the packing and price calculations in Section 7. The theorem index identifies the hypotheses in the formal deductions of the two numerical bounds. [Theorem index](lean/REVISED.md) · [Verification scripts and inputs](verification/)
+
+## Paper and certificates for arXiv v1
+
 The authors submitted version 1 of this preprint to arXiv on 29 November 2026 in Combinatorics (math.CO). [arXiv:2611.39523](https://arxiv.org/abs/2611.39523)
 
 Theorems 1.1–1.4 appear in the introduction. Section 5 proves the numerical bounds on the asymptotic coefficient $C$, and Appendix A gives the full five-graph packing for the lower bound. [Read the paper (PDF)](paper.pdf) · [LaTeX source](source/main.tex)
@@ -38,5 +44,3 @@ pdflatex main.tex
 ```
 
 The output is `source/main.pdf`. The references are included in the source.
-
-The [Lean 4 companion and verification scripts](verification/) accompany the revised paper. The [revised manuscript verification record](lean/REVISED.md) gives Lean declarations for Theorems 1.1–1.3 and records the outstanding steps for the numerical interval in Section 7.

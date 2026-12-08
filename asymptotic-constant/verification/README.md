@@ -18,7 +18,7 @@ The script reads the printed nine-row table, then checks the lower and upper cer
 | Proposition 7.1 | [Packing scripts](certificates/packing/). Reconstruct the metric edge laws, their cycle densities and the integration ledger. The 969 fixed laws and 3,150 further laws give the strict lower bound 1.575237708669818346654938. |
 | Corollary 7.2 | [Two-state scripts](certificates/two-state/). Check 8,036 catalogue entries and the upper area bound 2.4856437801652563. The passage to every irreducible kernel uses the classification and induction described in [Cycle weights on irreducible kernels (PDF)](kernel-weights.pdf). The [source](kernel-weights.tex) and the original case analyses in the two-state archive identify the supporting mathematical arguments. |
 
-To run the 57 upstream finite checks as well, use `python3 -I -S -B verify_numerics.py --kernel-replay`. They run serially. The [Lean data generators](.) produce the finite witnesses consumed by the kernel. The Python results and the hypotheses of the corresponding Lean declarations are reported separately in the theorem index.
+To run the 57 upstream finite checks as well, use `python3 -I -S -B verify_numerics.py --kernel-replay`. They run serially. The [manuscript numerical replay](results/revised-numerics.txt) records the two bounds. The [upstream replay receipt](results/revised-kernel-replay.json) records each of the 57 exit codes and the upstream scope statement. The [Lean data generators](.) produce the finite witnesses consumed by the kernel. The Python results and the hypotheses of the corresponding Lean declarations are reported separately in the theorem index.
 
 ## Rebuilding the Lean proofs
 

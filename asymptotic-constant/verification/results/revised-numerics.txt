@@ -1,0 +1,13 @@
+9 rows, 24 intervals, maximum density 1
+R = 281789/229800, M = 23504871/38300000, 4(R-M) = 70379887/28725000
+physical fixed 0 104
+physical fixed 250 14803
+physical fixed 500 19437
+physical fixed 750 20551
+969 fixed rows, 49052 integration endpoints, 15365 capacity cells.
+3150 moving rows, 937833 cycle roles, 0 overloaded cells.
+Certified lower bound: C > 1.575237708669818346654938
+paired/diagonal 137 23 bad 36 [0, 1, 2, 3, 4, 5, 6, 5544, 5545, 5561, 5571, 5574, 5576, 5580, 5585, 5587, 5595, 5598, 5599, 5712, 5714, 5719, 5725, 5748, 5750, 5755, 5763, 5794, 6119, 6341, 6380, 6417, 8032, 8033, 8034, 8035]
+Verified diagonal 8000 explicit 36 minimum nonprimitive 0.00018153194034298175
+Retained words 805 hull 72 min rolled deficit 0.008736856821726884 uncounted cost <= 6.316612373807137e-11 directed intervals x1e16 24856437801020901 24856437801652563 sqrt upper 157659245849
+Verified 8036 catalog entries and the upper area bound 2.4856437801652563.
