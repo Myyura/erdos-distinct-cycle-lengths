@@ -93,5 +93,61 @@ theorem mixed_reference_score (u R : Fin m → Actual G → ℝ) (hm : 2 ≤ m)
   nlinarith only [scores, charges, deletion_gibbs G u R hm positive zero href,
     mixed_reference_reserve]
 
+namespace Deletion
+
+/-- The mixed step on actual edge-deleted graphs. The local geometric
+charge estimate is supplied for a positive reference on retained pairs. -/
+theorem mixed_physical_weights (hm : 2 ≤ m) (v : ∀ d, Child G d → ℝ)
+    (bounded : ∀ d t, 0 ≤ v d t ∧ v d t ≤ 1/2)
+    (unit : ∀ d (e : Survives d), (∑ t, if e ∈ t.val then v d t else 0) = 1)
+    (characters : ∀ d (χ : Finset (Survives d) → ZMod 2),
+      Character (erased G d) χ → NontrivialCharacter (erased G d) χ →
+      1 ≤ ∑ t : Child G d, if χ t.val ≠ 0 then v d t else 0)
+    (children : ∀ d, (3398/1557 : ℝ) * ((m : ℝ) - n) ≤ ∑ t, entropyValue (v d t))
+    (R : Fin m → Actual G → ℝ) (href : ∀ d c, d ∉ c.val → 0 < R d c)
+    (charges : (3398/1557 : ℝ) * n - entropySlope * (33/25) ≤
+      entropySlope * referenceGain G (fun d => extend G d (v d)) R) :
+    ∃ w : Actual G → ℝ, (∀ c, 0 ≤ w c ∧ w c ≤ 1/2) ∧
+      (∀ e, (∑ c, if e ∈ c.val then w c else 0) = 1) ∧
+      (∀ χ, Character G χ → NontrivialCharacter G χ →
+        1 ≤ ∑ c : Actual G, if χ c.val ≠ 0 then w c else 0) ∧
+      (3398/1557 : ℝ) * ((m : ℝ) - n + 1) < ∑ c, entropyValue (w c) := by
+  let u (d) := extend G d (v d)
+  have pos (d c) : 0 ≤ u d c := by
+    unfold u extend
+    split
+    · exact (bounded ..).1
+    · rfl
+  have cap (d c) : u d c ≤ 1/2 := by
+    unfold u extend
+    split
+    · exact (bounded ..).2
+    · norm_num
+  have zero (d c) (inside : d ∈ c.val) : u d c = 0 := by simp [u,extend,inside]
+  have loads (d e : Fin m) (ne : d ≠ e) : (∑ c, if e ∈ c.val then u d c else 0) = 1 := by
+    have transfer := total G d (v d) (fun c x => if e ∈ c.val then x else 0) (by simp)
+    change (∑ c, if e ∈ c.val then extend G d (v d) c else 0) = 1
+    rw [transfer, ←unit d ⟨e,ne.symm⟩]
+    apply sum_congr rfl
+    intro t _
+    have eq : e ∈ ((map G d t).val).val ↔ (⟨e,ne.symm⟩ : Survives d) ∈ t.val :=
+      mem_map' (f:=Function.Embedding.subtype _) (a:=⟨e,ne.symm⟩)
+    simp [eq]
+  have score (d) : (3398/1557 : ℝ) * ((m : ℝ) - n) ≤ ∑ c, entropyValue (u d c) := by
+    rw [show (∑ c,entropyValue (u d c)) = _ from
+      total G d (v d) (fun _ w => entropyValue w) (by simp [entropyValue])]
+    exact children d
+  have dp : 0 < (m : ℝ) - 1 := by exact_mod_cast (by omega : 0 < (m : ℤ) - 1)
+  refine ⟨deletionMean G u, fun c => ⟨div_nonneg (sum_nonneg fun d _ => pos d c) dp.le,
+    deletion_half G u hm zero cap c⟩, deletion_load G u hm zero loads,
+    retained_characters G hm v unit characters, ?_⟩
+  have reserve := mixed_reference_score G u R hm pos zero href score charges
+  have gain : 0 < (∑ c, entropyValue (deletionMean G u c)) -
+      (3398/1557 : ℝ) * ((m : ℝ) - n + 1) :=
+    pos_of_mul_pos_right (lt_trans (by norm_num) reserve) dp.le
+  linarith only [gain]
+
+end Deletion
+
 end
 end DistinctCycleLengths.V2.TwoState.Hull
