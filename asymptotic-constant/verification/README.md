@@ -85,6 +85,10 @@ The full-precision residual witness can be regenerated with `python3 -B generate
 
 ## Rebuilding the Lean proofs
 
+The supplementary catalogue reserves can be reproduced with `python3 -B check_catalogue_reserves.py`. The calculation checks character loads and rational entropy lower bounds for all 8,036 entries. [Catalogue reserve output](results/revised-catalogue-reserves.txt)
+
+The 567 Lean modules supporting the non-numerical results were rebuilt in an empty project output directory with the pinned dependencies. [Source-build record](results/revised-core-build.txt)
+
 Use the Lean toolchain and mathlib revision pinned in the [Lean project](../lean/). On macOS or Linux, starting in that directory, run
 
 ```sh
@@ -94,6 +98,6 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 413 audited declarations and gives the SHA-256 digest of the public proof sources.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 439 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

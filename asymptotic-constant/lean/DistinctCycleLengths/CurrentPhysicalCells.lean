@@ -88,6 +88,22 @@ private theorem dominated_on_window (σ target : Measure ℝ)
     _ ≤ target.restrict (Set.Icc 0 maxLength) := total
     _ ≤ target := Measure.restrict_le_self
 
+/-- The moving register alone bounds the moving measure on the full line. -/
+theorem moving_le_volume (moving : CoversPhysicalLayer V2K14Moving.packing.cycleMeasure movingCharge) :
+    V2K14Moving.packing.cycleMeasure ≤ volume := by
+  have envelope : V2K14Moving.packing.cycleMeasure ≤ capacityWindow.withDensity ledgerEnvelope := by
+    apply dominated_on_window _ _ moving.1
+    intro i
+    rw [envelope_on_cell,← combined_charge]
+    exact (moving.2 i).trans (by
+      rw [add_smul]
+      exact le_add_of_nonneg_left (Measure.zero_le _))
+  calc
+    _ ≤ capacityWindow.withDensity ledgerEnvelope := envelope
+    _ ≤ capacityWindow.withDensity 1 := withDensity_mono (Filter.Eventually.of_forall ledgerEnvelope_le_one)
+    _ = capacityWindow := withDensity_one
+    _ ≤ volume := Measure.restrict_le_self
+
 theorem physical_le_ledger_of_cells
     (fixed : CoversPhysicalLayer V2K14Fixed.fixedFamily.cycleMeasure fixedCharge)
     (moving : CoversPhysicalLayer V2K14Moving.packing.cycleMeasure movingCharge) :

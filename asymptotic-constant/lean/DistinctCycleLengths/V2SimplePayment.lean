@@ -15,10 +15,18 @@ def graphRelabelling {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (e : G
   ⟨e.mapEdgeSet,e.toEquiv,fun a => Sym2.mk_eq_mk_iff.mp
     ((congrArg (Sym2.map e) a.val.out_eq).trans (e.mapEdgeSet a).val.out_eq.symm)⟩
 
-theorem complete_three {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
+private def composePresentation {E V F U A B : Type} {g : E → V × V} {h : F → U × U} {q : A → B × B}
+    (L : Relabelling g h) (R : Relabelling h q) : Relabelling g q where
+  edge := L.edge.trans R.edge
+  vert := L.vert.trans R.vert
+  incidence e := by
+    have le := Sym2.mk_eq_mk_iff.mpr (L.incidence e)
+    have re := Sym2.mk_eq_mk_iff.mpr (R.incidence (L.edge e))
+    exact Sym2.mk_eq_mk_iff.mp ((congrArg (Sym2.map R.vert) le).trans re)
+
+theorem triangle_presentation {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
     (v : Fintype.card V=3) (nl : ∀ e,(g e).1≠(g e).2) (simple : Function.Injective (edgeTag g))
-    (complete : underlying g=⊤) (μ : Fin 2 → ℝ) (prob : ∑ s,μ s=1) {A : (Fin 2 → Label) → Prop}
-    (allow : A singleLabel) : Coverage g μ A := by
+    (complete : underlying g=⊤) : Nonempty (Relabelling triangle g) := by
   obtain ⟨original⟩ := simple_relabelling nl simple
   have tn : ∀ e,(triangle e).1 ≠ (triangle e).2 := by decide
   have ti : Function.Injective (edgeTag triangle) := by decide
@@ -37,7 +45,14 @@ theorem complete_three {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
       intro a b
       rw [complete]
       exact ⟨fun h => adj _ _ (fun e => h (congrArg vert e)),fun h => vert.injective.ne h.1⟩ }
-  exact original.symm.coverage ((graphRelabelling iso).coverage (tri.coverage (triangle_payment μ prob allow)))
+  exact ⟨composePresentation (composePresentation tri (graphRelabelling iso)) original.symm⟩
+
+theorem complete_three {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
+    (v : Fintype.card V=3) (nl : ∀ e,(g e).1≠(g e).2) (simple : Function.Injective (edgeTag g))
+    (complete : underlying g=⊤) (μ : Fin 2 → ℝ) (prob : ∑ s,μ s=1) {A : (Fin 2 → Label) → Prop}
+    (allow : A singleLabel) : Coverage g μ A := by
+  obtain ⟨L⟩ := triangle_presentation g v nl simple complete
+  exact L.coverage (triangle_payment μ prob allow)
 
 theorem singleton_loop (g : Edges 1 1) (μ : Fin 2 → ℝ) (prob : ∑ s,μ s=1)
     {A : (Fin 2 → Label) → Prop} (allow : A singleLabel) : Coverage g μ A := by

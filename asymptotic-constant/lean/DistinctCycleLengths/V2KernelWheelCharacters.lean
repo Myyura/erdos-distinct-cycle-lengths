@@ -153,7 +153,7 @@ private theorem exits_pos (A : Finset (ZMod n)) (p : A.Nonempty) (proper : A≠u
   simpa using reach (x-a).val
 
 /-- A lower bound using only real arcs of lengths one and two. -/
-private theorem two_layers (t : ℕ) (enough : 10≤t)
+private theorem two_layers (t : ℕ) (enough : 2≤t)
     (χ : Finset (RimEdges (t+2)) → ZMod 2) (lc : Character (graph (t+2)) χ) :
     let A := active (by omega : 1<t+2) χ
     (A.card:ℝ)/4 + ((transitions A).card:ℝ)/8 ≤
@@ -192,7 +192,7 @@ private theorem two_layers (t : ℕ) (enough : 10≤t)
 
 /-- The same arc weights that give the strict entropy score satisfy the
 odd-load bound for every nonzero binary character on the actual wheel. -/
-theorem fullWeight_characters (t : ℕ) (enough : 10≤t)
+theorem fullWeight_characters (t : ℕ) (enough : 2≤t)
     (χ : Finset (RimEdges (t+2)) → ZMod 2) (lc : Character (graph (t+2)) χ)
     (nz : NontrivialCharacter (graph (t+2)) χ) :
     1 ≤ ∑ i : ArcIndex t, if χ (edges (Nat.lt_succ_self (t+1)) i) ≠ 0 then fullWeight t i else 0 := by
@@ -284,7 +284,7 @@ theorem wheel_strong_source (d : KernelDiagram) (t : ℕ) (enough : 10 ≤ t)
   have nz' : NontrivialCharacter (graph (t+2)) ψ :=
     ⟨S,(L.even S).mp (by change Circulation d.graph (push S); rwa [eq]),by simpa [ψ,eq] using odd⟩
   rw [transfer (fun S x => if χ S≠0 then x else 0) (fun _ => by simp)]
-  exact fullWeight_characters t enough ψ linear nz'
+  exact fullWeight_characters t (by omega) ψ linear nz'
 
 
 end

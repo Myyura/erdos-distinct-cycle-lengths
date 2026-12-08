@@ -30,7 +30,7 @@ def moving_loads(path, moving, cell_count):
     return list(accumulate(delta))
 
 
-def pieces(fixed, moving):
+def pieces(fixed, moving, *, with_profiles=False):
     variable_load = moving_loads(fixed.BASE / "moving-rows.json", moving, fixed.JFINAL)
     events = defaultdict(lambda: [0, 0, 0])
     for mass, kind, row in json.loads((fixed.BASE / "fixed-rows.json").read_text()):
@@ -66,7 +66,12 @@ def pieces(fixed, moving):
             yield from subdivide(lo, mid, station, load)
             yield from subdivide(mid, hi, station, load)
         elif max(controls) > 0:
-            yield left, right, *controls, station
+            certificate_row = (left, right, *controls, station)
+            if with_profiles:
+                cell = floor(320*lo)
+                yield certificate_row, (cell, variable_load[cell], a, b, c)
+            else:
+                yield certificate_row
 
     for lo, hi in zip(knots, knots[1:]):
         da, db, dc = events[lo]

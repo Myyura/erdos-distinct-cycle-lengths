@@ -50,6 +50,22 @@ theorem joint_load_le_half (d : KernelDiagram) (w : ↥(cycles d.graph) → ℝ)
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, unit] at total
   linarith
 
+/-- Recover the half cap on the given weights from separated edge coordinates. -/
+theorem KernelDiagram.half_of_characters (d : KernelDiagram)
+    (w : ↥(cycles d.graph) → ℝ) (nonneg : ∀ c, 0 ≤ w c)
+    (unit : ∀ e, (∑ c, if e ∈ c.val then w c else 0) = 1)
+    (full : fullCharacterLoad d w)
+    (edges : ∀ c : ↥(cycles d.graph), ∃ e ∈ c.val, ∃ f ∈ c.val,
+      ∃ S, Circulation d.graph S ∧ e ∈ S ∧ f ∉ S)
+    : ∀ c,w c≤1/2 := by
+  intro c
+  obtain ⟨e, he, f, hf, hsep⟩ := edges c
+  apply le_trans _ (joint_load_le_half d w unit full hsep)
+  have one := Finset.single_le_sum (f := fun P : ↥(cycles d.graph) =>
+    if e ∈ P.val ∧ f ∈ P.val then w P else 0)
+    (fun P _ => by split <;> simp [nonneg]) (Finset.mem_univ c)
+  simpa [he, hf] using one
+
 /-- Build the existing metric-facing witness directly from full character
 loads. The edge separation premise holds on a 3-edge-connected graph:
 after deleting the second edge, the first still lies on a cycle. -/
@@ -61,13 +77,7 @@ theorem KernelDiagram.entropyWeights_of_characters (d : KernelDiagram)
       ∃ S, Circulation d.graph S ∧ e ∈ S ∧ f ∉ S)
     (score : (3398/1557 : ℝ) * (d.m - (d.n : ℝ) + 1) ≤ ∑ c, entropyValue (w c)) :
     d.hasEntropyWeights := by
-  refine ⟨w, fun c => ⟨nonneg c, ?_⟩, unit, score⟩
-  obtain ⟨e, he, f, hf, hsep⟩ := edges c
-  apply le_trans _ (joint_load_le_half d w unit full hsep)
-  have one := Finset.single_le_sum (f := fun P : ↥(cycles d.graph) =>
-    if e ∈ P.val ∧ f ∈ P.val then w P else 0)
-    (fun P _ => by split <;> simp [nonneg]) (Finset.mem_univ c)
-  simpa [he, hf] using one
+  exact ⟨w,fun c => ⟨nonneg c,d.half_of_characters w nonneg unit full edges c⟩,unit,score⟩
 
 /-- In a three-vertex-connected simple kernel every cycle meets a different
 cycle. Indeed, each of its edges lies on at least two physical cycles. -/
@@ -106,15 +116,13 @@ theorem numberedKernel_meets_other {V : Type} [Fintype V] [DecidableEq V]
 
 /-- On the irreducible simple kernels of Corollary 7.2 the half cap is
 a consequence of the full character constraints and unit edge loads. -/
-theorem numberedKernel_entropyWeights_of_characters {V : Type} [Fintype V] [DecidableEq V]
+theorem numberedKernel_half_of_characters {V : Type} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (rigid : VertexConnectivity H 3)
     (w : ↥(cycles (numberedKernel (ends H)).graph) → ℝ) (pos : ∀ c, 0 ≤ w c)
     (unit : ∀ e, (∑ c, if e ∈ c.val then w c else 0) = 1)
     (full : fullCharacterLoad (numberedKernel (ends H)) w)
-    (score : (3398/1557 : ℝ) * ((numberedKernel (ends H)).m -
-      ((numberedKernel (ends H)).n : ℝ) + 1) ≤ ∑ c, entropyValue (w c)) :
-    (numberedKernel (ends H)).hasEntropyWeights := by
-  apply KernelDiagram.entropyWeights_of_characters _ w pos unit full _ score
+    : ∀ c,w c≤1/2 := by
+  apply KernelDiagram.half_of_characters _ w pos unit full
   intro C
   obtain ⟨P, ne, e, he, ep⟩ := numberedKernel_meets_other H rigid C
   have CC := (circuit_iff).mpr ((mem_cycles_iff ..).mp C.property)
@@ -126,6 +134,16 @@ theorem numberedKernel_entropyWeights_of_characters {V : Type} [Fintype V] [Deci
     · exact ne (Subtype.ext eq.symm)
   obtain ⟨f, hf, fp⟩ := Finset.not_subset.mp not_sub
   exact ⟨e, he, f, hf, P.val, PC.2.1, ep, fp⟩
+
+theorem numberedKernel_entropyWeights_of_characters {V : Type} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (rigid : VertexConnectivity H 3)
+    (w : ↥(cycles (numberedKernel (ends H)).graph) → ℝ) (pos : ∀ c, 0 ≤ w c)
+    (unit : ∀ e, (∑ c, if e ∈ c.val then w c else 0) = 1)
+    (full : fullCharacterLoad (numberedKernel (ends H)) w)
+    (score : (3398/1557 : ℝ) * ((numberedKernel (ends H)).m -
+      ((numberedKernel (ends H)).n : ℝ) + 1) ≤ ∑ c, entropyValue (w c)) :
+    (numberedKernel (ends H)).hasEntropyWeights := by
+  exact ⟨w,fun c => ⟨pos c,numberedKernel_half_of_characters H rigid w pos unit full c⟩,unit,score⟩
 
 /-- Conditional probability of odd parity when two independent classes
 with odd probabilities p and q are glued. -/

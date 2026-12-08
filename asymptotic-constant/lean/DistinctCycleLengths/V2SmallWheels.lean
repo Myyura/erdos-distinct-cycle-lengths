@@ -92,38 +92,44 @@ theorem wheel8 : Coverage (Wheel.graph 8) stateMass kernelPaying := by
     incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex ((Kernels.kernelFromPacked 48357105308980249642982391299838180618141225904).graph e)) (Wheel.graph 8 (edge e)); unfold RigidApex.SameEnds; decide +kernel }
   exact matchGraph.coverage rowPaid
 
-theorem wheel9 : Coverage (Wheel.graph 9) stateMass kernelPaying := by
+def wheel9Iso : Relabelling Kernels.g8033 (Wheel.graph 9) := by
   let edge (i : Fin 18) : ZMod 9 ⊕ ZMod 9 := #v[Sum.inl 0,Sum.inl 8,Sum.inr 0,Sum.inl 6,Sum.inl 7,Sum.inr 7,Sum.inl 2,Sum.inl 1,Sum.inr 2,Sum.inl 4,Sum.inl 5,Sum.inr 5,Sum.inl 3,Sum.inr 4,Sum.inr 3,Sum.inr 6,Sum.inr 1,Sum.inr 8][i]
   let vertex (v : Fin 10) : Option (ZMod 9) := #v[some 0,some 7,some 2,some 5,some 4,some 3,some 6,some 1,some 8,none][v]
   have edgeBij : Function.Bijective edge := ⟨by decide +kernel,by decide +kernel⟩
   have vertBij : Function.Bijective vertex := ⟨by decide +kernel,by decide +kernel⟩
-  let matchGraph : Relabelling Kernels.g8033 (Wheel.graph 9) := {
+  exact {
     edge := Equiv.ofBijective edge edgeBij,
     vert := Equiv.ofBijective vertex vertBij,
     incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex (Kernels.g8033 e)) (Wheel.graph 9 (edge e)); unfold RigidApex.SameEnds; decide +kernel }
-  exact matchGraph.coverage Kernels.graph8033_paid
 
-theorem wheel10 : Coverage (Wheel.graph 10) stateMass kernelPaying := by
+theorem wheel9 : Coverage (Wheel.graph 9) stateMass kernelPaying := by
+  exact wheel9Iso.coverage Kernels.graph8033_paid
+
+def wheel10Iso : Relabelling Kernels.g8034 (Wheel.graph 10) := by
   let edge (i : Fin 20) : ZMod 10 ⊕ ZMod 10 := #v[Sum.inl 0,Sum.inl 1,Sum.inl 2,Sum.inl 3,Sum.inl 4,Sum.inl 5,Sum.inl 6,Sum.inl 7,Sum.inl 8,Sum.inl 9,Sum.inr 0,Sum.inr 1,Sum.inr 2,Sum.inr 3,Sum.inr 4,Sum.inr 5,Sum.inr 6,Sum.inr 7,Sum.inr 8,Sum.inr 9][i]
   let vertex (v : Fin 11) : Option (ZMod 10) := #v[some 0,some 1,some 2,some 3,some 4,some 5,some 6,some 7,some 8,some 9,none][v]
   have edgeBij : Function.Bijective edge := ⟨by decide +kernel,by decide +kernel⟩
   have vertBij : Function.Bijective vertex := ⟨by decide +kernel,by decide +kernel⟩
-  let matchGraph : Relabelling Kernels.g8034 (Wheel.graph 10) := {
+  exact {
     edge := Equiv.ofBijective edge edgeBij,
     vert := Equiv.ofBijective vertex vertBij,
     incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex (Kernels.g8034 e)) (Wheel.graph 10 (edge e)); unfold RigidApex.SameEnds; decide +kernel }
-  exact matchGraph.coverage Kernels.graph8034_paid
 
-theorem wheel11 : Coverage (Wheel.graph 11) stateMass kernelPaying := by
+theorem wheel10 : Coverage (Wheel.graph 10) stateMass kernelPaying := by
+  exact wheel10Iso.coverage Kernels.graph8034_paid
+
+def wheel11Iso : Relabelling Kernels.g8035 (Wheel.graph 11) := by
   let edge (i : Fin 22) : ZMod 11 ⊕ ZMod 11 := #v[Sum.inl 0,Sum.inl 1,Sum.inl 2,Sum.inl 3,Sum.inl 4,Sum.inl 5,Sum.inl 6,Sum.inl 7,Sum.inl 8,Sum.inl 9,Sum.inl 10,Sum.inr 0,Sum.inr 1,Sum.inr 2,Sum.inr 3,Sum.inr 4,Sum.inr 5,Sum.inr 6,Sum.inr 7,Sum.inr 8,Sum.inr 9,Sum.inr 10][i]
   let vertex (v : Fin 12) : Option (ZMod 11) := #v[some 0,some 1,some 2,some 3,some 4,some 5,some 6,some 7,some 8,some 9,some 10,none][v]
   have edgeBij : Function.Bijective edge := ⟨by decide +kernel,by decide +kernel⟩
   have vertBij : Function.Bijective vertex := ⟨by decide +kernel,by decide +kernel⟩
-  let matchGraph : Relabelling Kernels.g8035 (Wheel.graph 11) := {
+  exact {
     edge := Equiv.ofBijective edge edgeBij,
     vert := Equiv.ofBijective vertex vertBij,
     incidence := by change ∀ e, RigidApex.SameEnds (TwoTrees.onEnds vertex (Kernels.g8035 e)) (Wheel.graph 11 (edge e)); unfold RigidApex.SameEnds; decide +kernel }
-  exact matchGraph.coverage Kernels.graph8035_paid
+
+theorem wheel11 : Coverage (Wheel.graph 11) stateMass kernelPaying := by
+  exact wheel11Iso.coverage Kernels.graph8035_paid
 
 theorem wheel_all {n : ℕ} [NeZero n] (large : 3 ≤ n) : Coverage (Wheel.graph n) stateMass kernelPaying := by
   by_cases tail : 12 ≤ n

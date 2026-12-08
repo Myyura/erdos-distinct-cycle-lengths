@@ -19,6 +19,17 @@ structure SourceConditions {E V : Type} [DecidableEq E] {g : E → V × V} (P : 
   odd : ∀ s χ,Character g χ → NontrivialCharacter g χ →
     1 ≤ ∑ i,if χ (P.edges i)≠0 then (P.label i s).weight else 0
 
+/-- On intermediate two-sum pieces, including a single polygon, the odd
+loads and nonnegativity make sense before imposing the half cap. -/
+structure OddSource {E V : Type} [DecidableEq E] {g : E → V × V} (P : Payment g) : Prop where
+  unit : P.UnitLoads
+  nonneg : ∀ i s,0 ≤ (P.label i s).weight
+  odd : ∀ s χ,Character g χ → NontrivialCharacter g χ →
+    1 ≤ ∑ i,if χ (P.edges i)≠0 then (P.label i s).weight else 0
+
+theorem SourceConditions.toOdd {E V : Type} [DecidableEq E] {g : E → V × V} {P : Payment g}
+    (h : SourceConditions P) : OddSource P := ⟨h.unit,fun i s => (h.bounds i s).1,h.odd⟩
+
 variable {E V : Type} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
 variable {G : E → V × V} (D : PhysicalSplit G) (L : Payment D.leftEnds) (R : Payment D.rightEnds)
 
@@ -77,7 +88,7 @@ private theorem split_mass (s : Fin 2) {ψ : Finset E → ZMod 2} (ag : GlobalCh
 /-- A child full-load inequality, written in the old and marked classes
 for the additive twist of its character at the virtual edge. -/
 private theorem child_odd {A B : Type} {Z : Finset A} [DecidableEq A]
-    {g : Option ↥Z → B × B} (P : Payment g) (src : SourceConditions P)
+    {g : Option ↥Z → B × B} (P : Payment g) (src : OddSource P)
     (s : Fin 2) {ψ : Finset A → ZMod 2} (ag : GlobalCharacter ψ) (p : ZMod 2)
     (nz : NontrivialCharacter g (shore ψ p)) :
     1 ≤ (∑ i : Old P, if ψ (phys (realEdges P i))≠0 then (P.label i.val s).weight else 0) +
@@ -89,7 +100,7 @@ private theorem child_odd {A B : Type} {Z : Finset A} [DecidableEq A]
   simpa only [old,mark] using hc
 
 
-private theorem joined_odd (srcL : SourceConditions L) (srcR : SourceConditions R)
+private theorem joined_odd (srcL : OddSource L) (srcR : OddSource R)
     (s : Fin 2) (χ : Finset E → ZMod 2) (lc : Character G χ) (nz : NontrivialCharacter G χ) :
     1 ≤ ∑ i : (TwoSum.assemble D L R).I, if χ ((TwoSum.assemble D L R).edges i)≠0
       then ((TwoSum.assemble D L R).label i s).weight else 0 := by
@@ -110,8 +121,8 @@ private theorem joined_odd (srcL : SourceConditions L) (srcR : SourceConditions 
   change 1 ≤ u+v+∑ i,∑ j,z i j
   have xu : (∑ i : Mark L,x i)=1 := (virtual_weight L s).trans (srcL.unit s none)
   have yu : (∑ j : Mark R,y j)=1 := (virtual_weight R s).trans (srcR.unit s none)
-  have x0 := fun i => (srcL.bounds i s).1
-  have y0 := fun j => (srcR.bounds j s).1
+  have x0 := fun i => srcL.nonneg i s
+  have y0 := fun j => srcR.nonneg j s
   have un : 0≤u := sum_nonneg fun i _ => by split <;> first | exact x0 _ | rfl
   have vn : 0≤v := sum_nonneg fun j _ => by split <;> first | exact y0 _ | rfl
   by_cases all : ∀ p : ZMod 2, NontrivialCharacter D.leftEnds (shore ψ p)
@@ -164,14 +175,27 @@ private theorem joined_odd (srcL : SourceConditions L) (srcR : SourceConditions 
     change 1≤ v+∑ j : Mark R,if b j+p≠0 then y j else 0 at qb
     linarith only [qb,un]
 
-theorem physical_two_sum_source (srcL : SourceConditions L) (srcR : SourceConditions R) :
-    SourceConditions (TwoSum.assemble D L R) := by
+theorem physical_two_sum_odd (srcL : OddSource L) (srcR : OddSource R) :
+    OddSource (TwoSum.assemble D L R) := by
   constructor
   · intro s e
     have cover : e∈D.left.edges ∪ D.right.edges := D.edgeCover ▸ mem_univ _
     rcases mem_union.mp cover with le|ri
     · exact (left_load D L R srcR.unit s ⟨e,le⟩).trans (srcL.unit s _)
     · exact (right_load D L R srcL.unit s ⟨e,ri⟩).trans (srcR.unit s _)
+  · rintro (i|j|⟨i,j⟩) s
+    · exact srcL.nonneg _ _
+    · exact srcR.nonneg _ _
+    · change 0 ≤ 1*(L.label i.val s).weight*(R.label j.val s).weight
+      rw [one_mul]
+      exact mul_nonneg (srcL.nonneg _ _) (srcR.nonneg _ _)
+  · exact joined_odd D L R srcL srcR
+
+theorem physical_two_sum_source (srcL : SourceConditions L) (srcR : SourceConditions R) :
+    SourceConditions (TwoSum.assemble D L R) := by
+  have feasible := physical_two_sum_odd D L R srcL.toOdd srcR.toOdd
+  constructor
+  · exact feasible.unit
   · rintro (i|j|⟨i,j⟩) s
     · exact srcL.bounds _ _
     · exact srcR.bounds _ _
@@ -181,7 +205,7 @@ theorem physical_two_sum_source (srcL : SourceConditions L) (srcR : SourceCondit
       rw [one_mul]
       exact ⟨mul_nonneg x0 y0, (mul_le_mul_of_nonneg_left (yh.trans (by norm_num : (1:ℝ)/2≤1)) x0).trans
         (by simpa using xh)⟩
-  · exact joined_odd D L R srcL srcR
+  · exact feasible.odd
 
 end
 end DistinctCycleLengths.V2.TwoState.Hull

@@ -16,7 +16,7 @@ WIDTH = 49
 BLOCK = 100
 
 
-def catalogue_partition(archive, explicit):
+def low_rank_rows(archive):
     with zipfile.ZipFile(archive) as bundle:
         replay = bundle.read("two-state-certificate/kernel-replay.pyz")
     with zipfile.ZipFile(BytesIO(replay)) as inner:
@@ -25,8 +25,15 @@ def catalogue_partition(archive, explicit):
         raise ValueError("unexpected rank-three through rank-eight catalogue source")
     encoded = source.split(b'EMBEDDED=b"""', 1)[1].split(b'"""', 1)[0]
     rows = json.loads(zlib.decompress(base64.b85decode(encoded)))
+    if len(rows) != 8032:
+        raise ValueError("unexpected number of low-rank kernel records")
+    return rows
+
+
+def catalogue_partition(archive, explicit):
+    rows = low_rank_rows(archive)
     compact = gzip.decompress(explicit.read_bytes())
-    if sha256(compact).hexdigest() != COMPACT_SHA or len(rows) != 8032:
+    if sha256(compact).hexdigest() != COMPACT_SHA:
         raise ValueError("unexpected explicit mixtures or number of catalogue rows")
     exceptions = {entry[0] for entry in json.loads(compact)["records"]}
     graphs = [(i, entry) for i, entry in enumerate(rows) if i not in exceptions]

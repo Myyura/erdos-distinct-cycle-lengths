@@ -49,7 +49,8 @@ theorem remainingDiagonals_card :
   change (8000 - Kernels.diagonalCheckedCount - 1 - 1) = _
   omega
 
-/-- Exactly 7,945 of the 8,000 diagonal rows remain after the checked prefix and two wheels. -/
+/-- The complement of the original prefix and the two wheel rows has 7,945 elements.
+The full scalar certificate for these rows is in `V2C8FullCatalogue`. -/
 theorem remainingDiagonals_card_value : remainingDiagonals.card = 7945 := by
   rw [remainingDiagonals_card]; rfl
 

@@ -13,7 +13,7 @@ open scoped Classical
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-private theorem simple_two_bound {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
+theorem simple_two_bound {E V : Type} [Fintype E] [Fintype V] (g : E → V × V)
     (two : Fintype.card V=2) (nl : ∀ e,(g e).1≠(g e).2) (unique : Function.Injective (edgeTag g)) :
     Fintype.card E≤1 := by
   let v := Fintype.equivFinOfCardEq two
@@ -35,13 +35,24 @@ variable (two : ∀ x y, A x → A y → A (fun s => join 1 2 (x s) (y s)))
 variable (three : ∀ x y, A₀ x → A₀ y → A₀ (fun s => join 2 (16/3) (x s) (y s)))
 variable (core : KernelInput μ A₀)
 
-include prob embed single theta two three core in
-theorem biconnected_payment {E V : Type} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
+/-- Decompose a loopless biconnected block into bonds, triangles and
+rigid simple graphs using physical augmented shores at every step. -/
+theorem biconnected_induction
+    (Q : ∀ {B Z : Type} [Fintype B] [Fintype Z] [DecidableEq B] [DecidableEq Z],(B → Z × Z) → Prop)
+    (transfer : ∀ {B Z F U : Type} [Fintype B] [Fintype Z] [Fintype F] [Fintype U]
+      [DecidableEq B] [DecidableEq Z] [DecidableEq F] [DecidableEq U]
+      {g : B → Z × Z} {h : F → U × U}, Relabelling g h → Q g → Q h)
+    (bond₂ : Q (roads 2)) (bond₃ : Q (roads 3)) (tri : Q triangle)
+    (sum : ∀ {B Z : Type} [Fintype B] [Fintype Z] [DecidableEq B] [DecidableEq Z]
+      {g : B → Z × Z} (D : PhysicalSplit g), Q D.leftEnds → Q D.rightEnds → Q g)
+    (prime : ∀ {Z : Type} [Fintype Z] [DecidableEq Z] (H : SimpleGraph Z) [DecidableRel H.Adj],
+      VertexConnectivity H 3 → Q (ends H))
+    {E V : Type} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
     (g : E → V × V) (nl : ∀ e,(g e).1≠(g e).2) (conn : BiconnectedOn g univ univ)
-    (eligible : (Fintype.card V=2 ∧ 2≤Fintype.card E) ∨ 3≤Fintype.card V) : Coverage g μ A := by
+    (eligible : (Fintype.card V=2 ∧ 2≤Fintype.card E) ∨ 3≤Fintype.card V) : Q g := by
   let P (n m : ℕ) := ∀ {B Z : Type} [Fintype B] [Fintype Z] [DecidableEq B] [DecidableEq Z]
     (h : B → Z × Z), Fintype.card Z=n → Fintype.card B=m → (∀ e,(h e).1≠(h e).2) →
-    BiconnectedOn h univ univ → (n=2 ∧ 2≤m) ∨ 3≤n → Coverage h μ A
+    BiconnectedOn h univ univ → (n=2 ∧ 2≤m) ∨ 3≤n → Q h
   suffices rec : ∀ n m, P n m by exact rec _ _ g rfl rfl nl conn eligible
   intro n
   induction n using Nat.strong_induction_on with
@@ -52,7 +63,7 @@ theorem biconnected_payment {E V : Type} [Fintype E] [Fintype V] [DecidableEq E]
       intro B Z _ _ _ _ h nv ne noloop hconn good
       by_cases base : n=2 ∧ m=2
       · obtain ⟨L⟩ := roads_relabelling h 2 (ne.trans base.2) (nv.trans base.1) noloop
-        exact L.symm.coverage (two_roads μ prob single)
+        exact transfer L.symm bond₂
       by_cases distinct : Function.Injective (edgeTag h)
       · have minV : 3≤n := by
           rcases good with ⟨low,enough⟩|large
@@ -69,14 +80,14 @@ theorem biconnected_payment {E V : Type} [Fintype E] [Fintype V] [DecidableEq E]
             have r : Fintype.card ↥T.right.verts<n := by simpa only [Fintype.card_coe,←nv] using T.rightSmall
             have lg : 3≤Fintype.card ↥T.left.verts := by simp only [Fintype.card_coe] at l r ⊢; omega
             have rg : 3≤Fintype.card ↥T.right.verts := by simp only [Fintype.card_coe] at l r ⊢; omega
-            apply TwoSum.coverage D μ prob A two
+            apply sum D
             · exact smaller _ l _ D.leftEnds rfl rfl (D.left_loopless noloop) (D.children hconn).1 (Or.inr lg)
             · exact smaller _ r _ D.rightEnds rfl rfl (D.right_loopless noloop) (D.children hconn).2 (Or.inr rg)
           · obtain ⟨L⟩ := simple_relabelling noloop distinct
-            obtain ⟨D,unit,ok,pay⟩ := L.symm.coverage (ThreeCut.kernel_reduction (underlying h) μ prob A₀ three core rigid)
-            exact ⟨D,unit,fun i => embed _ (ok i),pay⟩
+            exact transfer L.symm (prime _ rigid)
         · have card : Fintype.card Z=3 := by omega
-          exact complete_three h card noloop distinct (small_complete hconn card.le) μ prob single
+          obtain ⟨L⟩ := triangle_presentation h card noloop distinct (small_complete hconn card.le)
+          exact transfer L tri
       · unfold Function.Injective at distinct
         push Not at distinct
         obtain ⟨a,b,equal,diff⟩ := distinct
@@ -88,10 +99,21 @@ theorem biconnected_payment {E V : Type} [Fintype E] [Fintype V] [DecidableEq E]
           rcases good with ⟨h2,hm⟩|hv
           · left; refine ⟨h2,?_⟩; dsimp [D]; omega
           · exact Or.inr hv
-        apply TwoSum.coverage D μ prob A two
+        apply sum D
         · exact fewer _ lower D.leftEnds (verts.trans nv) rfl (D.left_loopless noloop) (D.children hconn).1 ok
         · obtain ⟨L⟩ := roads_relabelling D.rightEnds 3 threeEdges twoVerts (D.right_loopless noloop)
-          exact L.symm.coverage (three_roads μ prob theta)
+          exact transfer L.symm bond₃
+
+include prob embed single theta two three core in
+theorem biconnected_payment {E V : Type} [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
+    (g : E → V × V) (nl : ∀ e,(g e).1≠(g e).2) (conn : BiconnectedOn g univ univ)
+    (eligible : (Fintype.card V=2 ∧ 2≤Fintype.card E) ∨ 3≤Fintype.card V) : Coverage g μ A := by
+  apply biconnected_induction (fun h => Coverage h μ A) (fun L => L.coverage)
+    (two_roads μ prob single) (three_roads μ prob theta) (triangle_payment μ prob single)
+    (fun D => TwoSum.coverage D μ prob A two) _ g nl conn eligible
+  intro Z _ _ H _ rigid
+  obtain ⟨D,unit,ok,pay⟩ := ThreeCut.kernel_reduction H μ prob A₀ three core rigid
+  exact ⟨D,unit,fun i => embed _ (ok i),pay⟩
 
 include prob embed single theta two three core in
 theorem cyclic_block_payment {m n : ℕ} (G : Edges m n) (hg : isCyclicBlock G=true) : Coverage G μ A := by
