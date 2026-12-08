@@ -23,7 +23,7 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 ../verification/verify.sh
 ```
 
-The first command obtains the pinned mathlib dependencies. The replay checks the arithmetic certificate, compiles all project sources in a fresh temporary build directory, and checks the transitive axioms of the audited declarations. The proof build runs one single-threaded Lean process at a time. On Linux and macOS the verifier samples resident memory every 50 ms and stops the compiler if a sample exceeds 2,200 MiB. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. [Verifier](../verification/check_lean.py) · [Axiom audit](Audit.lean) · [Saved replay log](../verification/results/lean-audit.txt) · [Third-party proof sources](THIRD_PARTY.md)
+The first command obtains the pinned mathlib dependencies. The replay checks the arithmetic certificate, compiles all project sources in a fresh temporary build directory, and checks the transitive axioms of the audited declarations. The proof build runs one single-threaded Lean process at a time. On Linux and macOS the verifier samples resident memory every 50 ms and stops the compiler if a sample exceeds 2,800 MiB. The audit allows only `propext`, `Classical.choice` and `Quot.sound`. [Verifier](../verification/check_lean.py) · [Axiom audit](Audit.lean) · [Saved replay log](../verification/results/lean-audit.txt) · [Third-party proof sources](THIRD_PARTY.md)
 
 ## Theorem index
 
