@@ -51,4 +51,4 @@ The [mixed-degree entropy estimate](DistinctCycleLengths/V2KernelGibbs.lean) giv
 
 ## Reproduction
 
-Run the [serial verifier](README.md#reproduce-the-verification) to rebuild the project and audit the transitive axioms. The [numerical inputs](../verification/inputs/) and [generators](../verification/) allow the data declarations to be regenerated. The Lean proofs check the resulting witnesses in the kernel.
+The [published audit](../verification/results/revised-lean-audit.txt) records the transitive axioms of 359 declarations. Run the [serial verifier](README.md#reproduce-the-verification) to rebuild the project and audit the transitive axioms. The [numerical inputs](../verification/inputs/) and [generators](../verification/) allow the data declarations to be regenerated. The Lean proofs check the resulting witnesses in the kernel.

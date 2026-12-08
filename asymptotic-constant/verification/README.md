@@ -38,4 +38,6 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 359 audited declarations and identifies the exact proof-source revision.
+
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.
