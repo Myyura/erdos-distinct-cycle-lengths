@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\src}[1]{\nolinkurl{#1}}
+\newcommand{\locator}[1]{\par\medskip\noindent\textit{Sources.} #1\par}
+\newcommand{\Cyc}{\mathcal C}
+\newcommand{\F}{F_\kappa}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Cycle weights on irreducible kernels}}
+\title{\bfseries Cycle weights on irreducible kernels}
+\author{Structural source notes accompanying the two-state price bound}
+\date{}
+\begin{document}
+\maketitle
+\section{The kernel statement}
+Let $G$ be a finite simple 3-vertex-connected graph. Call it a
+\emph{kernel} if no three-edge cut has at least two vertices on each
+shore. Equivalently, there is no three-edge cut with a cycle on both
+shores. Indeed, in a graph of minimum degree three an acyclic shore on
+$k$ vertices has at least $3k-2(k-1)=k+2$ outgoing edges.
+Put $r=|E(G)|-|V(G)|+1$. Throughout this note,
+\[
+ \kappa=1699/2000,\qquad \beta=1557/2000,\qquad
+ s=2\kappa/\beta=3398/1557.
+\]
+For $0<w\le1/2$ put $\F(w)=(8/3-\kappa)w-\kappa w\log_2 w$,
+and put $\F(0)=0$. Write $\Cyc(G)$ for the simple cycles of $G$,
+viewed as edge sets.
+
+\paragraph{Structural assertion used in the article.}
+Except for the finite catalogue specified below, every kernel admits
+weights $w_Q\in[0,1/2]$ on $Q\in\Cyc(G)$ such that
+\[
+ \sum_{Q\ni e}w_Q=1\quad(e\in E(G)),\qquad
+ \sum_{Q\in\Cyc(G)}\F(w_Q)\ \ge\ sr.                         \tag{1}
+\]
+The catalogue consists of all kernels of ranks three through eight, two
+rank-nine graphs with records $(15,77)$ and $(10,12937)$, and the wheels
+$W_{10},W_{11}$. A record gives the number of vertices and the zero-based
+index in the supplied catalogue for that order. In $W_j$ the rim has
+$j$ vertices. These four higher-rank graphs have direct metric labels;
+the induction retains their individual lower estimates when they occur
+as proper constituents.
+
+The original source maintains an additional condition. If $Z$ is the
+binary cycle space, then for every nonzero linear functional
+$\chi:Z\to\mathbb F_2$ it requires
+$\sum_{Q:\chi(Q)=1}w_Q\ge1$. Write $\Psi(G)$ for the maximum of
+$\sum_Q\F(w_Q)$ under this and the edge and weight conditions. A
+witness with $\Psi(G)\ge sr$ will be called strong. For the final price
+the article uses only (1), multiplying its score by $\beta/\kappa$ to
+obtain $2r$. Appendix B checks metric labels directly on all 8,036
+catalogue graphs.
+
+This note sets out the structural assertion and the arguments as
+recorded in the accompanying English research notes. The original
+censuses, reduction lemmas and finite witness checks are identified at
+the point where each is used.
+\locator{\src{scope/independent_full_compose.md},
+items 1 and 2; \src{lemmas/TRIANGLE_HIGH_B8495.md}, opening paragraphs.
+Paths beginning with \src{scope/}, \src{census/} or \src{lemmas/} are
+relative to \src{kernel-notes/} in the two-state certificate.}
+
+\clearpage
+\section{The finite catalogue}
+\begin{center}
+\begin{tabular}{c*{6}{r}}
+\toprule
+Rank&3&4&5&6&7&8\\
+Kernels&1&2&8&49&484&7,488\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 8,032 graphs in these ranks. At rank nine the atlas has
+156,068 kernels. Strong witnesses on 156,066 of them pass by
+same-weight comparison with the earlier coefficient. In applying this
+comparison one keeps the actual cycles and loads fixed. For any
+$\kappa'>0$, $\rho=\kappa'/\kappa$, the exact identity is
+\[
+ F_{\kappa'}(w)=\rho F_\kappa(w)-(8/3)(\rho-1)w .
+\]
+In a simple graph of minimum degree three,
+$3\sum_Q w_Q\le\sum_Q |Q|w_Q=|E|\le3(r-1)$. The remaining two
+rank-nine graphs have direct metric witnesses, as do the two higher
+wheels. Among the 8,036 metric inputs the two-state verifier treats
+8,000 by diagonal interpolation and 36 by explicit distributions.
+
+\paragraph{Why an augmentation covers rank eight.}
+Delete an edge of a rank-eight kernel and suppress its endpoints when
+their degrees become two. Before suppression the graph is
+2-connected, and each suppressed endpoint has two distinct surviving
+neighbours. This gives a loopless parent, possibly with parallel edges.
+A cut of size at most two in this parent lifts through suppression to
+the edge-deleted graph, retaining an unsuppressed vertex on either
+shore. Restoration of the deleted edge would give a cut of size exactly
+three in the kernel. Its acyclic shore is a single cubic vertex. That
+vertex had to be an endpoint of the restored edge and would have been
+suppressed. Thus the parent is 3-edge-connected and occurs among the
+enumerated rank-seven ear parents.
+
+The search allows both ends of an ear on a single previous edge when
+enumerating multigraphs. It buckets graphs by rooted shell
+fingerprints, then tests actual vertex bijections preserving adjacency
+and multiplicity. At rank eight, a binary cut test rejects zero or
+repeated edge characters in parents and checks that every three-term
+zero sum in a simple child is a cubic star. Vertex separators are
+tested separately. The source reports 7,533 eligible parents and
+293,773 distinct labelled simple children, giving the 7,488
+isomorphism classes in the table.
+
+\paragraph{Rank nine.}
+The rank-nine census starts with all 365 cubic rank-seven graphs, uses
+cubic ear augmentation with both split positions, and applies inverse
+vertex splitting within simple 3-connected graphs to obtain the
+smaller orders. The rank-nine source describes the separate census
+review and the matching of 83 witness packets to canonical atlas rows.
+A row-by-row check tests a given list; completeness uses the generation
+argument as well.
+\locator{\src{census/rank-seven-census.md},
+\src{census/rank-eight-census.md} and \src{census/rank-nine-census.md}.
+The named independent programs include \src{rt_820_rank_shell.py},
+\src{rt_8245_census8.py} and \src{rt_B845_rank9_capsule.py}.}
+
+\clearpage
+\section{Induction and the triangle reduction}
+At rank $r\ge10$ the source takes the following cases in order.
+\begin{enumerate}
+\item There is a triangle. Delete one of its three edges.
+\item There is a square with at least two originally cubic corners.
+Use deletions and contractions at the square.
+\item There is a pentagon all five of whose vertices are originally
+cubic. Use its edge deletions and single contractions.
+\item The remaining graphs enter the mixed degree calculation.
+\end{enumerate}
+Here the specified degrees are those of the parent. A deletion
+decreases the rank. A contraction preserving rank decreases the order.
+Thus both operations can be used in a lexicographic induction. The
+comparison on a child includes suppression of newly created
+degree-two vertices and the decomposition at its actual separators.
+
+For an intermediate graph of rank $i$ the accounts use
+\[
+ \begin{aligned}
+ d&=1097/6000,& \mu&=2+d-s=1343/3114000,\\
+ A(i)&=2i+(i-2)d,& D(i)&=si-A(i)=2d-\mu i.
+ \end{aligned}
+\]
+The reserve $\Gamma(H)=\Psi(H)-A(i)$ measures the gain in
+the structural gluing lemmas. The remaining shortfall is
+$D(i)-\Gamma(H)$. Proper two- and three-sums and parallel restorations
+transport $A$ and permit the indicated reserves to be added. The
+rank-three through rank-eight primes supply at least $g(i-2)$, with
+$g=0.046964$; the two exceptional rank-nine primes supply $7g$.
+For $W_{10}$ and $W_{11}$ the cited deficits below $D(j)$ are at most
+$0.006067144039$ and $0.000989478627$. A sole wheel with series or
+parallel attachments is treated by the wheel-rooted fan charts.
+
+For a triangle $xyz$, deletion of $xy$ leaves the route $xzy$.
+In the triangle-deletion lemma a separating pair that splits the two
+endpoint marks must therefore contain $z$. After suppressing any
+formerly cubic endpoints, the separating pairs lie on a path in the
+SPQR decomposition. Its rigid pieces are denoted $R$; the parallel
+pieces $P$ and the series pieces $S$ record actual attachments. Let
+$q$ count the rigid pieces and $p$ count the parallel pieces. Then
+\[
+ i=r-1=1+p+q+U,\qquad U=\sum_R(r_R-2).
+\]
+The averages of the three deletion increments exceed 2.1964, 2.2132,
+and 2.2212 for an arbitrary triangle, one with a cubic corner, and one
+with two cubic corners, respectively. They are compared to the sum of
+the three actual child shortfalls.
+\locator{\src{scope/independent_triangle.md} and
+\src{lemmas/TRIANGLE_HIGH_B8495.md}, on the deletion means,
+wheel exceptions and common apex. The latter invokes the earlier B849
+triangle-deletion topology.}
+
+\clearpage
+\section{Closing the triangle induction}
+For parent ranks 10--16 the low-rank argument keeps a set $K$ of
+possible sorted degree triples on its triangles. For a triple in $K$,
+maximize each of the three oriented child shortfalls subject to the
+necessary restrictions on the marked ends, the rigid pieces, the apex
+degree, and the triples in $K$. Independent choices can overestimate
+the sum. If even this upper estimate is below the appropriate
+three-deletion budget, discard the triple. An unpaid parent would have
+kept every one of its triangle triples. The fixed-point calculations
+end with the empty set for each $i=9,\dots,15$. For example the
+successive sizes for $i=10$ are $165,28,19,11,9,1,0$. There the
+nine-triple gate requires direct checks of 1,639 one-piece parents and
+462 and 498 two-piece parents. The exceptional whole wheels still use
+their own labels.
+
+For a parent of rank at least 17 with a deficient child, the reserve
+bound gives $U\le7$. The apex $z$ has degree at least $i+1-U$,
+whereas each other vertex has degree at most $U+3$ by its interval of
+occurrences on the separation path. At $i=16$ there can be a tie; the
+source treats the saturated two-piece configurations and the two
+parents built on a single $W_9$ piece directly. Thereafter the apex is
+unique. If some triangle has three strong deletions, its mean suffices.
+Otherwise every triangle contains this apex, so every $R-z$ is
+triangle-free. The reserve restrictions reduce the number of rigid
+pieces to $q\le3$.
+
+A suitably chosen rim edge opens the fan gap; its deletion preserves
+the same rigid pieces. The two spoke deletions are strong by uniqueness
+of the apex. The remaining shortfall is covered for $q=3$. For $q=2$
+only the pairs $(K_{3,3},K_{3,3})$ up to parent rank 29 and
+$(K_{3,3},W_4)$ up to rank 21 require separate charts. Both a direct
+edge and an identification occur as zero-gap cases. For two short gaps,
+3,938 oriented proposals give 2,634 prime charts. In a selected
+through-run the complete rim path is replaced by one tagged edge, so
+its lifted cycle has the actual interior.
+
+For $q=1$ the source uses even edge sets with fair interior rim bits,
+partitions each selected set into edge-disjoint simple cycles, and
+doubles their occurrence probabilities. The edge loads are then one.
+A coset defined by a nonzero core character distinct from every edge
+character keeps every edge fair and pays all nonzero character
+constraints. For a long gap with $k\ge21$ new vertices, retaining only
+interior runs of lengths at most $k-2$ avoids conditioning on both
+exterior bits. Their summed score exceeds
+$k(4/3+\kappa)-(8/3+3\kappa)$ by $4\kappa2^{-k}$. Bounded
+terminal runs and the positive $\mu k$ close the tails; the remaining
+finite modes have direct cycle weights.
+\locator{\src{lemmas/TRIANGLE_LOW_B8495.md} and
+\src{lemmas/TRIANGLE_HIGH_B8495.md}. The latter's final four cases
+index the finite, zero-gap, positive-gap and two-long-gap notes
+in the same directory.}
+
+\clearpage
+\section{Square and cubic pentagon reductions}
+\paragraph{A square with two cubic corners.}
+In a triangle-free parent contract an edge $uv$ at an original cubic
+vertex $u$, and denote the merged vertex by $M$. Any new separating
+pair contains $M$, since a separator avoiding $M$ would survive
+uncontraction. Each component after deleting $M$ and one further
+vertex has an arm at both $u$ and $v$, by 3-connectivity of the
+parent. The two remaining arms at $u$ force exactly two components,
+one arm in each. Thus the separating pairs form the path between the
+two arm carriers. Its leaves are rigid: a parallel leaf would require
+duplicate edges and a series leaf a private degree-two vertex.
+A middle series piece has one actual joining edge and a parallel
+piece one actual pole edge. A parallel--series--parallel strip
+produces a triangle in the original parent. After normalization this
+leaves the gap words
+\[
+ \varnothing,\quad S,\quad P,\quad PS,\quad SP,\quad SPS .
+\]
+Restoring one chosen arm from each leaf and testing the parent for the
+specified square, connectivity and triangle conditions gives the
+finite contraction charts. A whole exceptional wheel cannot be the
+contracted child: its triangles would force $M$ to be the hub, and
+alternation of the arms on the rim contradicts parity for $W_{11}$
+and the $2+8$ arm counts for $W_{10}$.
+
+On deleting a square edge there is still a three-edge route between
+its endpoints. This bounds the lengths of the terminal and
+intermediate marked segments of the separation path. The source
+uses the older ownership and separation lemmas for these marks, and
+recomputes the reserves at the present coefficient. The residual
+multiple-rigid-piece profiles number $12,20,15,7$ at child ranks
+$9,10,11,12$; none remain at higher ranks. It reports 773 additional
+deletion charts and 35 additional contraction charts, with the 4,179
+older rows separately revalued at the same weights. The local
+rational inequalities distinguish adjacent from opposite cubic
+corners (23 and 79 terminal cases).
+
+\paragraph{A pentagon with five cubic corners.}
+Deleting a rim edge leaves an actual four-edge route. The marked
+rank-five caps that survive the reserve test have marked distance
+three. Two such caps cannot both occur. Next to a rank-five cap a
+rank-six cap must therefore have distance at most one. The source
+checks their reserves on all 11 and 76 underlying rank-five and
+rank-six 3-connected graphs. A single contraction of a cubic--cubic
+edge gives a smaller prime at the same rank or a child with two caps
+of ranks at least six. The merged vertex has degree four, which
+excludes the exceptional wheels as sole quotients. A weak wheel from
+a deletion still has a surviving triangle after at most two marked
+subdivisions. The other exceptional rank-nine core has a
+surviving triangle or a square with two originally cubic corners.
+These cases have already been removed in the ordered induction.
+\locator{\src{scope/independent_nontriangle.md}, square and pentagon
+reductions; \src{lemmas/04_true_square_branch.md}, especially lines 59--73, and
+\src{lemmas/05_same_price_p5_and_mixed.md}, on marked caps.}
+
+\clearpage
+\section{The mixed degree case}
+Assume that the parent has no triangle, no square with at least two
+original cubic vertices, and no all-cubic pentagon. There is no upper
+bound on its vertex degrees. The Gibbs calculation compares actual
+weight systems on all $m$ edge deletions. Its geometric estimate is an
+aggregate loss bound over the simple cycles of the parent.
+
+\paragraph{Reduction to three port capacities.}
+Fix a cycle $Q$. At its vertices of degrees three and four there are
+one and two noncycle ports. At each vertex of degree $j\ge5$, choose
+three of its $j-2$ noncycle ports independently of the choices at
+other vertices, uniformly without replacement at that vertex. A chord
+survives if all of its high-degree ends keep its port. Assigning
+$1/10$ at a retained high end recovers the required expected
+coefficient $3/[10(j-2)]$. Cubic and quartic vertices keep all their
+ports. At exterior cubic centres keep the arms to two or three
+such vertices of $Q$. Two centres cannot share two such neighbours:
+they would give a square with two cubic corners. The omitted third
+edge of a two-arm centre can only relax the forbidden-cycle test.
+
+The resulting rim degree words have letters $3,4,H$ of capacities
+$1,2,3$. Charge each selected chord or exterior centre to its incident
+ports. The port inequalities settle the strong estimate for lengths
+at least 33 and the weak estimate for lengths at least 16. For
+shorter lengths the source takes words up to rotation and reflection,
+and lists all possible chords and all two- or three-arm centres on
+eligible neighbours. It adds them in increasing index order. Each
+admissible set has a unique such enumeration; creating a forbidden
+short cycle or exceeding a port capacity permanently rules out that
+extension. Pruning by an upper bound on additional charges allows the
+endpoints to choose independently, which only increases that bound.
+
+The strong search uses an additional condition on every prefix of a
+hypothetical deficient configuration. When its complement contains at
+least two vertices, 3-connectivity forces three different attachment
+vertices in the prefix. If the rim has no $H$ vertex, a cyclic
+complement has at least four outgoing edges; a forest complement of
+$v\ge2$ vertices and $c\ge1$ components has at least $v+2c\ge4$.
+A degree-$H$ vertex is allowed to attach to the complement even when
+its three sampled ports have been used. The finite search has 216
+strong and 193 weak rim degree words, and visits respectively
+16,614 and 4,625 nodes when testing the chord and exterior-centre
+choices. A five-cycle with four cubic vertices and one quartic
+vertex receives a correction. It uses two cubic--quartic rim edges,
+so its total weighted correction can be charged once by unit edge
+loads.
+\locator{\src{lemmas/mixed-degree-source.md}, original CKPT05
+technical appendix, \S\S\,1--2 (the geometry and enumeration are in \S\,2).}
+
+\clearpage
+\section{The mixed estimate and its source parameters}
+Let $S(w)=\sum_Q\F(w_Q)$. Each actual edge deletion has a witness
+$w^e$ with full edge loads and character constraints.
+View it on the parent by assigning zero to cycles that use $e$.
+Then $w=(m-1)^{-1}\sum_e w^e$ has unit load on each edge. The cap
+also holds: a cycle of length at least three occurs in at most
+$m-3$ deletions. For a nonzero character its restriction can vanish
+on at most one deletion cycle space: the annihilator of that
+codimension-one space is the span of the deleted edge character,
+and distinct edges have distinct nonzero characters in a
+3-edge-connected graph. Thus the parent character gets load at least
+one. These facts allow the logarithmic comparison to be made on
+actual parent cycles.
+
+Write $a=\kappa/\ln2$. The source assigns positive reference
+weights to the pairs $(Q,e)$ with $e\notin Q$, including terms for
+actual chords and exterior cubic neighbours. Applying the log-sum
+inequality to the deleted weights and separating the linear part of
+$\F$ gives the averaged gain. With $n$ parent vertices, the cited
+local inequalities give
+\[
+ (m-1)S(w)-\sum_e S(w^e)>sn-aD,                                \tag{2}
+\]
+where $D$ is the total positive shortfall of the sampled cycle
+charges, weighted by $w_Q$. For $n\le20$, the weak per-cycle bound
+and $\sum_{Q\ni v}w_Q=\deg(v)/2$ give
+$D\le(33/500)(n_3+n_4)\le33/25$. For $n\ge21$ a deficient
+sample must cover all vertices or leave at most one exterior
+degree-three vertex. A deficient sample with a high vertex is excluded by the
+port charge at this order. In the remaining case the graph has
+maximum degree four, and every exterior centre uses at least two
+active ports. Hence each potentially deficient cycle has length at
+least $(n-1)/2$. Its total possible weight, summed over such cycles,
+is at most $2m/(n-1)\le 4n/(n-1)\le21/5$.
+With the per-cycle charge in \S\,4 of the mixed source this gives $D\le93867414669/125000000000<33/25$.
+
+At the parameters of the present assertion the cap and deletion
+analysis gives $S(w^e)\ge s(r-1)$ for every edge in this mixed
+case, including child rank nine. In the two-cap comparison the
+mixed rank-five end has $\Gamma\ge0.1824934567346$, with deletion
+surplus exceeding $0.003201749692$. The marked wheel and other
+rank-nine exceptions have the forbidden triangle or square described
+in the preceding pentagon reduction. It is these exclusions and the
+cap estimates that establish the deletion premise in this case.
+Since $r=m-n+1$, (2) yields
+\[
+ (m-1)\bigl(\Psi(G)-sr\bigr)> s-aD
+ \ \ge\frac{3398}{1557}-\frac{1699}{2000\ln2}\frac{33}{25}
+ \ >0.564650398083 .
+\]
+The mixed source first used $\kappa=0.845$. Its port geometry is independent of the structural coefficient, and
+the normalized local comparisons use $s/a=2\ln2/\beta$,
+which has the same value here. The later nontriangle note records the
+revaluation of the unscaled deletion bounds at $\kappa=0.8495$.
+The child scores in (2) use this latter coefficient.
+\locator{\src{lemmas/mixed-degree-source.md}, \S\S\,3--5, from the
+\href{https://docs.google.com/document/d/1SPIWSE3bMjo24Qod8B1yFoVukceaDAL6/edit}{original CKPT05 technical appendix};
+\src{lemmas/05_same_price_p5_and_mixed.md}, on full-strength deletions, the marked cap estimates and the rank-nine exceptions;
+\src{scope/independent_nontriangle.md}, final mixed and pentagon estimates.}
+
+\clearpage
+\section{Reading the source and replaying its finite checks}
+The three synthesis notes in \src{scope/} give the dependency list,
+the triangle argument, and the nontriangle argument. Their original
+working status is preserved in the archive. The seven detailed
+triangle notes in \src{lemmas/} give the low-rank degree elimination,
+the high-rank fans and the two-gap estimates. The excerpts in
+\src{census/} identify the earlier construction of the graph lists.
+For the mixed case, the original geometric section and its entropy
+calculation appear together in \src{lemmas/mixed-degree-source.md}.
+
+\begin{center}
+\begin{tabular}{@{}p{.23\linewidth}p{.69\linewidth}@{}}
+\toprule
+Replay entries & Structural data checked\\
+\midrule
+2--9, 23 & Low-rank labels and reserves, rank-nine same-weight
+transfer, named exceptions and exceptional wheel restorations.\\[3pt]
+10--16, 24--29 & Adjacent and opposite cubic square corners, marked
+deletions, contractions and the remaining small profiles.\\[3pt]
+17--19, 30--31 & Pentagon comparisons, marked caps in the pentagon
+and mixed cases, and the mixed chart computation.\\[3pt]
+20--21, 32--45 & Short- and zero-gap tails, three triangle means,
+apex ties, wheels, one-piece fans and two-gap partition.\\[3pt]
+46--57 & Weak-piece lists, low-rank restored parents, exceptional
+degree triples, bounded two-gap cases and the degree elimination.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From the extracted two-state certificate directory, the first command
+below prints the 57 entry names with their exact scopes. The second
+runs the upstream checks serially. The last checks the article's
+two-state labels on the 8,036 catalogue graphs and the integral bound.
+\begin{verbatim}
+python3 -I -S -B kernel-replay.pyz --manifest
+python3 -I -S -B kernel-replay.pyz --jobs 1
+python3 -I -S -B verify.py
+\end{verbatim}
+
+The numerical replay assumes the supplied graph catalogues. Exhaustion
+of isomorphism classes comes from the census construction in \S\,2.
+Application of the finite inequalities to arbitrary kernels uses the
+separation, restoration and geometric coverage arguments in \S\S\,3--7.
+In particular, the earlier triangle-deletion and marked-square lemmas
+enter at the steps cited there. This companion provides a readable
+account of those dependencies and the recorded checks. The proofs of the earlier structural lemmas are used as cited.
+
+\end{document}

@@ -304,3 +304,11 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_three
 #print axioms DistinctCycleLengths.V2K14Fixed.Sphere.axis_tail_five
 #print axioms DistinctCycleLengths.V2K14Fixed.fixed_sphere_spectrum
+#print axioms DistinctCycleLengths.CurrentPaper.cycle_capacity_iff
+#print axioms DistinctCycleLengths.CurrentPaper.intervalPackingProfits_eq
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_1_1
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_1_2
+#print axioms DistinctCycleLengths.CurrentPaper.theorem_1_3
+#print axioms DistinctCycleLengths.CurrentPaper.lemma_3_6
+#print axioms DistinctCycleLengths.CurrentPaper.lemma_4_1
+#print axioms DistinctCycleLengths.CurrentPaper.corollary_8_1

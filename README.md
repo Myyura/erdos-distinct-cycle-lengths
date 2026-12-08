@@ -21,4 +21,4 @@ To verify the five-graph certificate from the repository root, run the following
 python3 -I -B asymptotic-constant/certificates/verify_certificate.py
 ```
 
-The [revised manuscript verification record](asymptotic-constant/lean/REVISED.md) gives Lean declarations for Theorems 1.1–1.3 and records the outstanding steps for the numerical interval in Section 7.
+The [Lean 4 companion and verification scripts](asymptotic-constant/verification/) accompany the revised paper. The [revised manuscript verification record](asymptotic-constant/lean/REVISED.md) gives Lean declarations for Theorems 1.1–1.3 and records the outstanding steps for the numerical interval in Section 7.

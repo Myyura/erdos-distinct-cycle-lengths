@@ -10,14 +10,17 @@ import sys
 import tempfile
 import zipfile
 
-SHA = "3f437f3de27fa3d4232268dfbc14360d0df9e55908fe528a341a195db72f4b14"
+ARCHIVE_DIGESTS = {
+    "5e1a98df2d05ae433db8150a68e04ad32819e843ed70bf8ee92210246bd9be1a",
+    "3f437f3de27fa3d4232268dfbc14360d0df9e55908fe528a341a195db72f4b14",
+}
 FIELD_HASH = "3bffe8c0d794a26e727102f21fc7c5724ecce39511581c9bc2d64285c8267499"
 SCALE = 10**23
 OUT = Path(__file__).resolve().parents[1] / "lean" / "DistinctCycleLengths"
 
 
 def balances(archive):
-    if hashlib.sha256(archive.read_bytes()).hexdigest()!=SHA:
+    if hashlib.sha256(archive.read_bytes()).hexdigest() not in ARCHIVE_DIGESTS:
         raise ValueError("unrecognized packing archive")
     with tempfile.TemporaryDirectory() as temp:
         with zipfile.ZipFile(archive) as z:

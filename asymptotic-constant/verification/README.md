@@ -1,14 +1,34 @@
-# Replaying the paper
+# Lean 4 companion and verification scripts
 
-From the paper’s `lean` directory, fetch the pinned mathlib cache once and run
+This directory accompanies the revised article *The asymptotic constant in Erdős’s problem on distinct cycle lengths*, by Zhe Zhang, Zekun Wang and Renwen Tian. The [theorem index](../lean/REVISED.md) uses the numbering of the manuscript with the prescribed-order big-O bound. It lists the hypotheses of the two numerical deductions in Section 7. [Lean sources](../lean/DistinctCycleLengths/) · [Axiom audit](../lean/Audit.lean)
+
+## Reproducing the results
+
+With Python 3.10 or later, run the following from this directory.
+
+```sh
+python3 -I -S -B verify_numerics.py
+```
+
+The script reads the printed nine-row table, then checks the lower and upper certificates in separate temporary directories. The graph data, exact parameters, source notes, and upstream replay are in [inputs/](inputs/). The entry point checks the archive digests and compares the readable Python sources below against the copies that run.
+
+| Result | Reproduction and scope |
+|---|---|
+| §6, five graphs | [Verifier](verify_five_graphs.py) and [article table](inputs/five-graph-table.tex). All 24 length intervals satisfy capacity, and the rational profit is 70379887/28725000. |
+| Proposition 7.1 | [Packing scripts](certificates/packing/). Reconstruct the metric edge laws, their cycle densities and the integration ledger. The 969 fixed laws and 3,150 further laws give the strict lower bound 1.575237708669818346654938. |
+| Corollary 7.2 | [Two-state scripts](certificates/two-state/). Check 8,036 catalogue entries and the upper area bound 2.4856437801652563. The passage to every irreducible kernel uses the classification and induction described in [Cycle weights on irreducible kernels (PDF)](kernel-weights.pdf). The [source](kernel-weights.tex) and the original case analyses in the two-state archive identify the supporting mathematical arguments. |
+
+To run the 57 upstream finite checks as well, use `python3 -I -S -B verify_numerics.py --kernel-replay`. They run serially. The [Lean data generators](.) produce the finite witnesses consumed by the kernel. The Python results and the hypotheses of the corresponding Lean declarations are reported separately in the theorem index.
+
+## Rebuilding the Lean proofs
+
+Use the Lean toolchain and mathlib revision pinned in the [Lean project](../lean/). On macOS or Linux, starting in that directory, run
 
 ```sh
 lake exe cache get $(python3 ../verification/check_lean.py --imports)
 ../verification/verify.sh
 ```
 
-[verify.sh](verify.sh) first checks the 18-row packing certificate using exact rational arithmetic. It then invokes [check_lean.py](check_lean.py) in the pinned Lake environment. The verifier compiles every project module in dependency order into a fresh temporary directory, checks that the public import root includes all source modules, and reads the transitive axiom report produced by [Audit.lean](../lean/Audit.lean).
+The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The Linux and macOS replay runs one Lean compiler at a time. Each process uses one thread and is stopped if sampled resident memory exceeds 2,200 MiB. Memory figures in the [saved replay log](results/lean-audit.txt) are for individual compiler processes, sampled every 50 ms. The [theorem index](../lean/README.md) maps the manuscript numbering to Lean declarations.
-
-The recorded replay used Lean 4.34.1 on macOS arm64. It checked 554 Lean files and audited 207 declarations. The largest sampled resident set was 1,907 MiB.
+The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.
