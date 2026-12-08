@@ -1,3 +1,7 @@
+Command: python3 -I -S -B verify_numerics.py --kernel-replay
+Exit status: 0
+Finite upstream commands: 57 passed (one worker)
+
 9 rows, 24 intervals, maximum density 1
 R = 281789/229800, M = 23504871/38300000, 4(R-M) = 70379887/28725000
 physical fixed 0 104
