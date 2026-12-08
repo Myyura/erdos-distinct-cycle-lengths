@@ -324,3 +324,7 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.CurrentPaper.prescribed_order_of_coefficient_bounds
 #print axioms DistinctCycleLengths.CurrentPaper.numerical_prescribed_order
 #print axioms DistinctCycleLengths.V2K14Moving.Spectra.physical_ledger
+#print axioms DistinctCycleLengths.V2K14.Ledger.ledgerEnvelope_le_one
+#print axioms DistinctCycleLengths.V2K14.Ledger.ledgerEnvelope_reservoir
+#print axioms DistinctCycleLengths.V2K14.Ledger.capped_supply
+#print axioms DistinctCycleLengths.V2K14.Ledger.proposition_7_1_of_capped_sweep
