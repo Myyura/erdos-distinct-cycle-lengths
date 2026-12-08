@@ -16,7 +16,7 @@ WIDTH = 49
 BLOCK = 100
 
 
-def physical_graphs(archive, explicit):
+def catalogue_partition(archive, explicit):
     with zipfile.ZipFile(archive) as bundle:
         replay = bundle.read("two-state-certificate/kernel-replay.pyz")
     with zipfile.ZipFile(BytesIO(replay)) as inner:
@@ -29,7 +29,7 @@ def physical_graphs(archive, explicit):
     if sha256(compact).hexdigest() != COMPACT_SHA or len(rows) != 8032:
         raise ValueError("unexpected explicit mixtures or number of catalogue rows")
     exceptions = {entry[0] for entry in json.loads(compact)["records"]}
-    graphs = [(i, entry[0]) for i, entry in enumerate(rows) if i not in exceptions]
+    graphs = [(i, entry) for i, entry in enumerate(rows) if i not in exceptions]
     if len(exceptions) != 36 or len(graphs) != 8000:
         raise ValueError("incorrect partition of rows")
     return graphs
@@ -56,17 +56,25 @@ def main():
     parser.add_argument("archive", type=Path, nargs="?", default=HERE / "inputs/two-state-certificate.zip")
     parser.add_argument("--out", type=Path, default=HERE.parent / "lean/DistinctCycleLengths/V2DiagonalDiagramData.lean")
     args = parser.parse_args()
-    graphs = physical_graphs(args.archive, HERE / "inputs/c8-explicit.json.gz")
-    rows = [encode(i, edges) for i, edges in graphs]
-    blocks = [f'  "{"".join(rows[i:i + BLOCK])}"' for i in range(0, len(rows), BLOCK)]
+    graphs = catalogue_partition(args.archive, HERE / "inputs/c8-explicit.json.gz")
+    rows = [encode(i, entry[0]) for i, entry in graphs]
+    blocks = []
+    names = []
+    for start in range(0, len(rows), BLOCK):
+        name = f"diagonalBlock{start // BLOCK:02d}"
+        names.append(name)
+        numbers = [str(int(row[::-1], 16)) for row in rows[start:start + BLOCK]]
+        blocks.append(f"def {name} : Vector ℕ 100 := #v[\n  " + ",\n  ".join(numbers) + "]\n")
     args.out.write_text(
         "module\npublic import Mathlib.Data.Vector.Basic\n\n"
         "/-! Fixed-width hexadecimal records of the diagonal C8 graphs. "
         "Each record stores the\noriginal row index, order minus one, size, and ordered endpoint pairs. -/\n"
         "@[expose] public section\nnamespace DistinctCycleLengths.V2.TwoState.Hull.Kernels\n"
-        "def diagonalBlocks : Vector String 80 := #v[\n"
-        + ",\n".join(blocks)
-        + "]\nend DistinctCycleLengths.V2.TwoState.Hull.Kernels\n"
+        + "\n".join(blocks)
+        + "\ndef diagonalBlock : ℕ → Vector ℕ 100\n"
+        + "\n".join(f"  | {index} => {name}" for index, name in enumerate(names[:-1]))
+        + f"\n  | _ => {names[-1]}\n"
+        + "end DistinctCycleLengths.V2.TwoState.Hull.Kernels\n"
     )
 
 

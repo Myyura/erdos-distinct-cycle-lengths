@@ -344,3 +344,7 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14.Ledger.Short.rounded_profit_bound
 #print axioms DistinctCycleLengths.V2K14.Ledger.Short.exact_short_credit
 #print axioms DistinctCycleLengths.V2K14.Ledger.six_credit
+#print axioms DistinctCycleLengths.CurrentPaper.corollary_7_2
+#print axioms DistinctCycleLengths.CurrentPaper.headline_interval
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_diagonal_checks_and_kernel_weights
+#print axioms DistinctCycleLengths.V2.TwoState.Hull.Kernels.diagonalPrefixPaid

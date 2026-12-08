@@ -1,6 +1,8 @@
 module
 public import DistinctCycleLengths.V2ExplicitKernels
-public import DistinctCycleLengths.V2DiagonalDiagrams
+public import DistinctCycleLengths.V2DiagonalPrefix
+public import DistinctCycleLengths.V2DiagonalPaid0201
+public import DistinctCycleLengths.V2DiagonalPaid2877
 
 /-! Section 7.2 with the 36 explicit kernel mixtures discharged. -/
 @[expose] public section
@@ -14,20 +16,56 @@ def explicitKernel (i : Fin 36) : KernelDiagram := (Kernels.explicitRows[i].2).v
 theorem explicitKernel_paid (i : Fin 36) : (explicitKernel i).paid :=
   (Kernels.explicitRows[i].2).property
 
-/-- The remaining catalogue consists of the diagonal rows. On each
-other irreducible simple graph the required input is the CKPT10
-cycle-entropy inequality at 3398/1557. -/
+/-- The bounded-rank prefix and the two otherwise uncovered small wheels. -/
+def verifiedDiagonal (j : Fin 8000) : Prop :=
+  j.val < Kernels.diagonalCheckedCount ∨ j = 194 ∨ j = 2870
+
+theorem verifiedDiagonal_paid {j : Fin 8000} (h : verifiedDiagonal j) :
+    (Kernels.diagonalDiagram j).paid := by
+  rcases h with small | rfl | rfl
+  · exact Kernels.diagonalPrefixPaid j small
+  · exact Kernels.diagonalPaid201
+  · exact Kernels.diagonalPaid2877
+
+/-- The structural input applies to the complement of the concrete
+catalogue of 8,036 graphs, up to edge and vertex relabelling. -/
+def OffCatalogueEntropy : Prop :=
+  ∀ {W : Type} [Fintype W] [DecidableEq W] (H : SimpleGraph W) [DecidableRel H.Adj],
+    VertexConnectivity H 3 → ThreeCut.NoThreeCut H →
+    (∀ i, ¬(explicitKernel i).represents (ends H)) →
+    (∀ j, ¬(Kernels.diagonalDiagram j).represents (ends H)) →
+    (numberedKernel (ends H)).hasEntropyWeights
+
+/-- The remaining catalogue rows have separate metric labels. The
+off-catalogue input is the CKPT10 entropy inequality at 3398/1557. -/
 theorem coefficient_bound_of_diagonal_rows_and_kernel_weights
-    (diagonal_paid : ∀ j, (Kernels.diagonalDiagram j).paid)
-    (outside : ∀ {W : Type} [Fintype W] [DecidableEq W]
-      (H : SimpleGraph W) [DecidableRel H.Adj],
-      VertexConnectivity H 3 → ThreeCut.NoThreeCut H →
-      (∀ i, ¬(explicitKernel i).represents (ends H)) →
-      (∀ j, ¬(Kernels.diagonalDiagram j).represents (ends H)) →
-      (numberedKernel (ends H)).hasEntropyWeights) :
-    sharpCoefficient < 1.57659245849 ∧ sharpCoefficient < 1.5766 :=
-  coefficient_bound_of_catalogue_and_entropy explicitKernel Kernels.diagonalDiagram explicitKernel_paid
-    diagonal_paid outside
+    (diagonal_paid : ∀ j : Fin 8000, ¬verifiedDiagonal j →
+      (Kernels.diagonalDiagram j).paid)
+    (outside : OffCatalogueEntropy) :
+    sharpCoefficient < 1.57659245849 ∧ sharpCoefficient < 1.5766 := by
+  apply coefficient_bound_of_catalogue_and_entropy explicitKernel Kernels.diagonalDiagram
+    explicitKernel_paid _ outside
+  intro j
+  by_cases h : verifiedDiagonal j
+  · exact verifiedDiagonal_paid h
+  · exact diagonal_paid j h
+
+/-- A rational interpolation table on indexed physical cycles. The
+checker validates actual cycle walks, distinct edge sets, both
+unit-load equations, the common slope, and the expected intercept. -/
+def KernelDiagram.hasDiagonalTable (d : KernelDiagram) : Prop :=
+  ∃ (k : ℕ) (palette : ℕ → QR) (rows : Fin k → KRow d.m d.n),
+    (∀ a, Usable (pairOf (palette a))) ∧ diagonalCheck d.graph palette rows = true
+
+theorem coefficient_bound_of_diagonal_checks_and_kernel_weights
+    (tables : ∀ j : Fin 8000, ¬verifiedDiagonal j →
+      (Kernels.diagonalDiagram j).hasDiagonalTable)
+    (outside : OffCatalogueEntropy) :
+    sharpCoefficient < 1.57659245849 ∧ sharpCoefficient < 1.5766 := by
+  apply coefficient_bound_of_diagonal_rows_and_kernel_weights _ outside
+  intro j hj
+  obtain ⟨_,palette,rows,usable,checked⟩ := tables j hj
+  exact diagonalCheck_sound _ palette usable rows checked
 
 end
 end DistinctCycleLengths.V2.TwoState.Hull
