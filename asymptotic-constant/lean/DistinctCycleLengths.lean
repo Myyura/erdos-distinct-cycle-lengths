@@ -73,3 +73,7 @@ public import DistinctCycleLengths.V2C8WheelReduction
 public import DistinctCycleLengths.V2KernelRankNineTransfer
 public import DistinctCycleLengths.CurrentPhysicalCells
 public import DistinctCycleLengths.V2K14PhysicalHead
+public import DistinctCycleLengths.V2KernelCharacterLoads
+public import DistinctCycleLengths.V2BipartiteKernel
+public import DistinctCycleLengths.V2C8BipartiteReduction
+public import DistinctCycleLengths.V2TwoGapRank

@@ -3,18 +3,18 @@
 \usepackage{lmodern,amsmath,amssymb,booktabs,array}
 \usepackage[a4paper,margin=28mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\src}[1]{\nolinkurl{#1}}
-\newcommand{\locator}[1]{\par\medskip\noindent\textit{Sources.} #1\par}
+\providecommand{\verificationlink}[1]{\href{https://github.com/Myyura/erdos-distinct-cycle-lengths/tree/lean/revised-paper/asymptotic-constant/verification}{#1}}
 \newcommand{\Cyc}{\mathcal C}
 \newcommand{\F}{F_\kappa}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdftitle={Cycle weights on irreducible kernels}}
 \title{\bfseries Cycle weights on irreducible kernels}
-\author{Structural source notes accompanying the two-state price bound}
+\author{Appendix C of the supplementary material to\\
+  \emph{The asymptotic constant in Erd\H{o}s's problem on distinct cycle lengths}}
 \date{}
 \begin{document}
 \maketitle
-\section{The kernel statement}
+\section{The kernel statement}\label{kw:statement}
 Let $G$ be a finite simple 3-vertex-connected graph. Call it a
 \emph{kernel} if no three-edge cut has at least two vertices on each
 shore. Equivalently, there is no three-edge cut with a cycle on both
@@ -29,42 +29,44 @@ For $0<w\le1/2$ put $\F(w)=(8/3-\kappa)w-\kappa w\log_2 w$,
 and put $\F(0)=0$. Write $\Cyc(G)$ for the simple cycles of $G$,
 viewed as edge sets.
 
-\paragraph{Structural assertion used in the article.}
+\paragraph{Cycle weights for Corollary 7.2.}
 Except for the finite catalogue specified below, every kernel admits
 weights $w_Q\in[0,1/2]$ on $Q\in\Cyc(G)$ such that
 \[
  \sum_{Q\ni e}w_Q=1\quad(e\in E(G)),\qquad
- \sum_{Q\in\Cyc(G)}\F(w_Q)\ \ge\ sr.                         \tag{1}
+ \sum_{Q\in\Cyc(G)}\F(w_Q)\ \ge\ sr.                         \tag{1}\label{kw:weight-bound}
 \]
-The catalogue consists of all kernels of ranks three through eight, two
-rank-nine graphs with records $(15,77)$ and $(10,12937)$, and the wheels
-$W_{10},W_{11}$. A record gives the number of vertices and the zero-based
-index in the supplied catalogue for that order. In $W_j$ the rim has
-$j$ vertices. These four higher-rank graphs have direct metric labels;
-the induction retains their individual lower estimates when they occur
-as proper constituents.
+The finite catalogue consists of all kernels of ranks three through eight,
+the wheels $W_9,W_{10},W_{11}$ (indexed by rim length), and the
+rank-nine graph $J$ on $\{0,\ldots,14\}$ specified below. The entries
+of each row are the neighbours of $i$ greater than $i$.
+\[
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\ \hline
+ &3,13,14&2,12,14&11,14&10,14&7,9,13&6,9,12\\[2pt]
+ i&6&7&8&9&10&11\\ \hline
+ &8,11&8,10&9&\varnothing&13&12
+\end{array}
+\]
+There are no edges among the last three vertices. The four higher-rank
+members have direct metric labels. As constituents in the induction
+they retain their individual lower bounds.
 
-The original source maintains an additional condition. If $Z$ is the
+We impose one more condition for the induction. If $Z$ is the
 binary cycle space, then for every nonzero linear functional
 $\chi:Z\to\mathbb F_2$ it requires
 $\sum_{Q:\chi(Q)=1}w_Q\ge1$. Write $\Psi(G)$ for the maximum of
 $\sum_Q\F(w_Q)$ under this and the edge and weight conditions. A
 witness with $\Psi(G)\ge sr$ will be called strong. For the final price
 the article uses only (1), multiplying its score by $\beta/\kappa$ to
-obtain $2r$. Appendix B checks metric labels directly on all 8,036
-catalogue graphs.
+obtain $2r$. Appendix B of the supplementary material checks metric
+labels directly on all 8,036 catalogue graphs.
 
-This note sets out the structural assertion and the arguments as
-recorded in the accompanying English research notes. The original
-censuses, reduction lemmas and finite witness checks are identified at
-the point where each is used.
-\locator{\src{scope/independent_full_compose.md},
-items 1 and 2; \src{lemmas/TRIANGLE_HIGH_B8495.md}, opening paragraphs.
-Paths beginning with \src{scope/}, \src{census/} or \src{lemmas/} are
-relative to \src{kernel-notes/} in the two-state certificate.}
+The finite witnesses used in this appendix are available in the
+\verificationlink{computational companion}. We give their mathematical
+conditions and prove that the cases to which they are applied are exhaustive.
 
-\clearpage
-\section{The finite catalogue}
+\section{The finite catalogue}\label{kw:census}
 \begin{center}
 \begin{tabular}{c*{6}{r}}
 \toprule
@@ -73,59 +75,43 @@ Kernels&1&2&8&49&484&7,488\\
 \bottomrule
 \end{tabular}
 \end{center}
-There are 8,032 graphs in these ranks. At rank nine the atlas has
-156,068 kernels. Strong witnesses on 156,066 of them pass by
-same-weight comparison with the earlier coefficient. In applying this
-comparison one keeps the actual cycles and loads fixed. For any
-$\kappa'>0$, $\rho=\kappa'/\kappa$, the exact identity is
+At rank nine, for every kernel other than $J,W_9$, finite weights
+satisfy the load conditions and have score at least
+$18\kappa_0/\beta+17084222678/10^{12}$ at $\kappa_0=849/1000$.
+For fixed weights and any $u,v>0$ one has
 \[
- F_{\kappa'}(w)=\rho F_\kappa(w)-(8/3)(\rho-1)w .
+ F_v(w)=(v/u) F_u(w)-(8/3)(v/u-1)w .
 \]
 In a simple graph of minimum degree three,
-$3\sum_Q w_Q\le\sum_Q |Q|w_Q=|E|\le3(r-1)$. The remaining two
-rank-nine graphs have direct metric witnesses, as do the two higher
-wheels. Among the 8,036 metric inputs the two-state verifier treats
-8,000 by diagonal interpolation and 36 by explicit distributions.
+$3\sum_Q w_Q\le\sum_Q |Q|w_Q=|E|\le3(r-1)$. Taking
+$u=\kappa_0$, $v=\kappa$ shows that the rank-nine excess over $9s$
+is greater than $0.00453$. The exceptional graphs $J,W_9,W_{10},W_{11}$ have the metric labels used
+in Appendix~B.
 
-\paragraph{Why an augmentation covers rank eight.}
-Delete an edge of a rank-eight kernel and suppress its endpoints when
-their degrees become two. Before suppression the graph is
-2-connected, and each suppressed endpoint has two distinct surviving
-neighbours. This gives a loopless parent, possibly with parallel edges.
-A cut of size at most two in this parent lifts through suppression to
-the edge-deleted graph, retaining an unsuppressed vertex on either
-shore. Restoration of the deleted edge would give a cut of size exactly
-three in the kernel. Its acyclic shore is a single cubic vertex. That
-vertex had to be an endpoint of the restored edge and would have been
-suppressed. Thus the parent is 3-edge-connected and occurs among the
-enumerated rank-seven ear parents.
+At fixed rank $r$ a kernel has $n+r-1$ edges and minimum degree three,
+so $4\le n\le2r-2$. This gives a finite enumeration: at every such
+order take one representative of each simple graph with that edge
+count and minimum degree at least three, and retain those that remain connected after
+deleting any two vertices. For the last test write each edge as its
+column in a fundamental-cycle basis over $\mathbb F_2$. A subset of
+edges is a cut exactly when its columns sum to zero, by orthogonality
+of the cycle and cut spaces. The columns of a 3-connected graph are
+distinct and nonzero. Every cubic vertex gives a distinct zero-sum
+triple, so all three-edge cuts are trivial precisely when the number
+of such triples equals the number of cubic vertices. Canonical
+labelling identifies the resulting graphs with the finite witnesses.
+This exhausts all orders in the stated ranks. To test weights on a
+representative, enumerate its binary even edge sets. A nonempty set
+$Q$ is a simple cycle precisely when the subspace of even sets
+supported in $Q$ has dimension one: a nonsimple even set splits
+into at least two edge-disjoint cycles. In cycle-space coordinates
+the character test is the finite inequality
+$\sum_Q w_Q(-1)^{\chi(Q)}\le\sum_Q w_Q-2$ for every $\chi\ne0$.
+Thus the weights can be checked using only edge incidences, binary
+dot products and lower rational bounds for the logarithms in the score.
 
-The search allows both ends of an ear on a single previous edge when
-enumerating multigraphs. It buckets graphs by rooted shell
-fingerprints, then tests actual vertex bijections preserving adjacency
-and multiplicity. At rank eight, a binary cut test rejects zero or
-repeated edge characters in parents and checks that every three-term
-zero sum in a simple child is a cubic star. Vertex separators are
-tested separately. The source reports 7,533 eligible parents and
-293,773 distinct labelled simple children, giving the 7,488
-isomorphism classes in the table.
-
-\paragraph{Rank nine.}
-The rank-nine census starts with all 365 cubic rank-seven graphs, uses
-cubic ear augmentation with both split positions, and applies inverse
-vertex splitting within simple 3-connected graphs to obtain the
-smaller orders. The rank-nine source describes the separate census
-review and the matching of 83 witness packets to canonical atlas rows.
-A row-by-row check tests a given list; completeness uses the generation
-argument as well.
-\locator{\src{census/rank-seven-census.md},
-\src{census/rank-eight-census.md} and \src{census/rank-nine-census.md}.
-The named independent programs include \src{rt_820_rank_shell.py},
-\src{rt_8245_census8.py} and \src{rt_B845_rank9_capsule.py}.}
-
-\clearpage
-\section{Induction and the triangle reduction}
-At rank $r\ge10$ the source takes the following cases in order.
+\section{Induction on rank and order}\label{kw:induction}
+For a kernel of rank $r\ge10$ consider the following cases in order.
 \begin{enumerate}
 \item There is a triangle. Delete one of its three edges.
 \item There is a square with at least two originally cubic corners.
@@ -140,7 +126,7 @@ Thus both operations can be used in a lexicographic induction. The
 comparison on a child includes suppression of newly created
 degree-two vertices and the decomposition at its actual separators.
 
-For an intermediate graph of rank $i$ the accounts use
+For an intermediate graph of rank $i$ put
 \[
  \begin{aligned}
  d&=1097/6000,& \mu&=2+d-s=1343/3114000,\\
@@ -153,139 +139,1003 @@ $D(i)-\Gamma(H)$. Proper two- and three-sums and parallel restorations
 transport $A$ and permit the indicated reserves to be added. The
 rank-three through rank-eight primes supply at least $g(i-2)$, with
 $g=0.046964$; the two exceptional rank-nine primes supply $7g$.
-For $W_{10}$ and $W_{11}$ the cited deficits below $D(j)$ are at most
-$0.006067144039$ and $0.000989478627$. A sole wheel with series or
-parallel attachments is treated by the wheel-rooted fan charts.
+For $W_{10}$ and $W_{11}$ the deficits below $D(j)$ are at most
+$\delta_{10}=0.006067144039$ and $\delta_{11}=0.000989478627$.
+An additional rigid atom contributes at least $g$, exceeding either
+deficit even at $D(9)$. If the sole rigid piece is $W_j$, gluing
+preserves its reserve. Since $D(i)=D(j)-\mu(i-j)$, it suffices for
+$i\ge j+\lceil\delta_j/\mu\rceil$. The remaining triangle parents
+have ranks $11$ through $25$ for $j=10$, and $12$ through $14$ for
+$j=11$. Their single wheel torso has two distinct ports at the root:
+choose both ports, either status of each terminal spoke, and the
+rim length fixed by the parent rank. The finite cycle weights give
+a strong witness on each such kernel except the named $W_{11}$.
 
-For a triangle $xyz$, deletion of $xy$ leaves the route $xzy$.
-In the triangle-deletion lemma a separating pair that splits the two
-endpoint marks must therefore contain $z$. After suppressing any
-formerly cubic endpoints, the separating pairs lie on a path in the
-SPQR decomposition. Its rigid pieces are denoted $R$; the parallel
-pieces $P$ and the series pieces $S$ record actual attachments. Let
-$q$ count the rigid pieces and $p$ count the parallel pieces. Then
+\paragraph{Gluing witnesses with character constraints.}
+Here are the score identities and the character check used in the
+induction. At a two-sum, the cycles using the distinguished edge of
+each factor have total weight $t=1$. Pair these cycles across the
+sum. At a three-edge cut, the cycles through a cubic cap fall into
+three classes according to the pair of ports they use. Their masses
+satisfy $t_1+t_2=t_1+t_3=t_2+t_3=1$, so $t_i=1/2$. Pair cycles
+only within a common class. In a class of mass $t$, give the cycle
+obtained from factors of weights $x,y$ the weight $xy/t$. Splitting a
+crossing cycle at the interface recovers the two factors uniquely.
+The row and column sums are $x$ and $y$, so all edge loads are
+preserved, including those on the three cut edges. Since $y\le t$,
+the new weights satisfy the cap. Write $c=8/3-\kappa$. Summation of
+$\F(xy/t)$ over one class gives the sum of the two class scores minus
+$t(c-\kappa\log_2 t)$. The loss is $c$ at a two-sum and
+$3(c+\kappa)/2=4$ at a three-edge cut. These are exactly
+$A(r_1)+A(r_2)-A(r_1+r_2-\ell)$ for $\ell=1,2$, respectively.
+
+To check characters, identify the cycle space of the sum with the
+pairs of even edge sets on the factors having equal boundary values.
+The boundary value is the bit on the distinguished edge at a two-sum,
+and the even subset of the three ports at a three-edge cut. Restriction
+and gluing are inverse linear maps, including on even edge sets with
+several components. Any character on this subspace extends to the
+direct sum and hence has the form $\chi_1+\chi_2$. Adding the same
+boundary character to both summands preserves the character on the
+sum. If one summand factors through the boundary, use this freedom to
+set it to zero. The other summand then has the full unit of odd weight
+whenever the original character is nonzero, by the marginal sums.
+
+Otherwise every boundary twist of either summand is nonzero.
+In class $j$ draw one cycle from each factor independently with
+probabilities proportional to its weight. Let $d_j$ be the probability
+that their character values differ, and $u_i$ the internal odd mass in
+factor $i$. The joined odd mass is $u_1+u_2+t\sum_j d_j$.
+Fix $j$ and twist the first character by a uniform boundary character
+conditioned to take the value of the second draw on $j$, independently
+of the first draw. At a two-sum this gives $u_1+d_1\ge1$, which suffices since $u_2\ge0$.
+At a three-edge cut the other two port values are each linearly
+independent of $j$ in $\mathbb F_2^2$, so each twisted value there
+is odd with probability $1/2$. Averaging the unit odd-load inequality
+therefore gives $u_1+d_j/2+1/2\ge1$. The same holds for $u_2$.
+Consequently $u_1+u_2+d_j\ge1$ for each of the three port classes. Choose a class of
+least $d_j$. Since $\tfrac12\sum_j d_j\ge\min_j d_j$, the joined
+odd mass is at least one.
+
+Finally, on restoring a second parallel copy of an edge, split each
+weight $w$ using that edge into two weights $w/2$, one for each copy,
+and give the two-edge cycle weight $1/2$. Edge loads and the cap
+are preserved. A nonzero character even on the new two-edge cycle descends
+to a nonzero character on the original cycle space. A character odd there gets $1/2$ on
+that cycle and $1/2$ from the split weights. The score increases by
+$\kappa+\F(1/2)=\kappa+4/3=A(r+1)-A(r)$. Suppressing a
+degree-two vertex simply identifies the cycles and their weights.
+
+The marked separations underlying the first three cases are described
+in Section~\ref{kw:marked-deletion}. Sections~\ref{kw:triangle-branches}
+and~\ref{kw:fan-distributions} settle the triangle case.
+Section~\ref{kw:ring-rows} settles the indicated squares and pentagons.
+
+\section{Separators after a triangle or square edge is deleted}
+\label{kw:marked-deletion}
+A mark records an endpoint of the deleted edge. A retained endpoint is
+a marked vertex. When a cubic endpoint is suppressed, the mark is an
+interior point of the particular edge that replaces its two remaining
+edges. Distinct copies of a parallel edge have distinct identities.
+
+\paragraph{Ownership of the marks.}
+Let $G$ be a kernel of rank at least ten. Delete $xy$ and suppress just the
+endpoints of degree two, obtaining $H$ of rank $i=r(G)-1$. For each vertex
+$v$, $G-v$ is 2-connected, so deleting $xy$ leaves it connected whenever
+$xy$ survives. Thus $G-xy$ is 2-connected, and suppression preserves
+2-connectivity. A cut of at most two edges in $H$ lifts to $G-xy$ by
+placing each suppressed vertex on one of the shores. Restoration of
+$xy$ must give a three-edge cut, since $G$ is 3-edge-connected. Each
+shore contains an unsuppressed vertex. The kernel condition forces one
+shore to consist of a single cubic vertex. This vertex must have been an
+endpoint of $xy$ and would have been suppressed, a contradiction.
+
+Use the normalized SPQR decomposition of $H$, with real edges in their
+owning skeletons and a virtual edge at each end of a tree edge. An $S$
+skeleton is a cycle, a $P$ skeleton is a parallel bond, and an $R$
+skeleton is a simple 3-connected graph. Across a genuine two-vertex cut
+$\{a,b\}$, expand the marked edges when present. Each component off
+the cut must have a mark through which restoring $xy$ connects it to the
+rest, since $G-\{a,b\}$ is connected. Consequently there are two
+components and one mark on each side. A retained mark cannot belong
+to the cut, since the restored edge would then have a deleted endpoint.
+The same argument applies to every tree edge with a private vertex on
+each side. A leaf with no private vertex must be a parallel bond and
+consumes an edge mark, since two original real parallel edges would
+contradict simplicity of $G$. Thus every tree edge separates the two
+mark owners, including a possible parallel leaf. The tree is a path
+when it has more than one node. An $S$ leaf would have a private
+degree-two vertex, contrary to the minimum degree of $H$.
+
+\paragraph{Deletion from a triangle.}
+Suppose $xyz$ is a triangle. The surviving route $xzy$ forces $z$ into
+every genuine separator between the expanded marks. Each new parallel
+pair meets $z$, since a replacement edge joins $z$ to the other
+remaining neighbour of the suppressed endpoint. Two marks in one
+parallel leaf would require both new edges to join $z$ to the same
+vertex $u$. In $G$ the pair $\{z,u\}$ would then separate $x,y$ from
+the rest, unless $G$ has only these four vertices. Both possibilities
+are excluded. Thus all seams have pole pair $\{z,u\}$ for some $u$.
+In an inner $S$ the two virtual edges are distinct spokes at $z$.
+The rest of this cycle is one edge, as a longer real path has a private
+degree-two vertex. An internal $P$ has one real edge and two virtual
+edges. A second real copy would require a mark there. A leaf $P$ has
+two real edges, one original and one marked. In either case $P$ has
+rank two. Every edge of an $R$ away from $z$ survives unchanged in $G$.
+
+Write $p,q$ for the numbers of $P,R$ nodes, and
+$U=\sum_R(r_R-2)$. A 2-sum has rank $r_1+r_2-1$. Counting incidences
+at $z$, with both virtual spokes removed at each seam, gives
 \[
- i=r-1=1+p+q+U,\qquad U=\sum_R(r_R-2).
+ i=1+p+q+U,\qquad
+ d_G(z)=2+p+\sum_R(d_R(z)-2)\ge i+1-U.                 \tag{2}\label{kw:apex-degree}
 \]
-The averages of the three deletion increments exceed 2.1964, 2.2132,
-and 2.2212 for an arbitrary triangle, one with a cubic corner, and one
-with two cubic corners, respectively. They are compared to the sum of
-the three actual child shortfalls.
-\locator{\src{scope/independent_triangle.md} and
-\src{lemmas/TRIANGLE_HIGH_B8495.md}, on the deletion means,
-wheel exceptions and common apex. The latter invokes the earlier B849
-triangle-deletion topology.}
-
-\clearpage
-\section{Closing the triangle induction}
-For parent ranks 10--16 the low-rank argument keeps a set $K$ of
-possible sorted degree triples on its triangles. For a triple in $K$,
-maximize each of the three oriented child shortfalls subject to the
-necessary restrictions on the marked ends, the rigid pieces, the apex
-degree, and the triples in $K$. Independent choices can overestimate
-the sum. If even this upper estimate is below the appropriate
-three-deletion budget, discard the triple. An unpaid parent would have
-kept every one of its triangle triples. The fixed-point calculations
-end with the empty set for each $i=9,\dots,15$. For example the
-successive sizes for $i=10$ are $165,28,19,11,9,1,0$. There the
-nine-triple gate requires direct checks of 1,639 one-piece parents and
-462 and 498 two-piece parents. The exceptional whole wheels still use
-their own labels.
-
-For a parent of rank at least 17 with a deficient child, the reserve
-bound gives $U\le7$. The apex $z$ has degree at least $i+1-U$,
-whereas each other vertex has degree at most $U+3$ by its interval of
-occurrences on the separation path. At $i=16$ there can be a tie; the
-source treats the saturated two-piece configurations and the two
-parents built on a single $W_9$ piece directly. Thereafter the apex is
-unique. If some triangle has three strong deletions, its mean suffices.
-Otherwise every triangle contains this apex, so every $R-z$ is
-triangle-free. The reserve restrictions reduce the number of rigid
-pieces to $q\le3$.
-
-A suitably chosen rim edge opens the fan gap; its deletion preserves
-the same rigid pieces. The two spoke deletions are strong by uniqueness
-of the apex. The remaining shortfall is covered for $q=3$. For $q=2$
-only the pairs $(K_{3,3},K_{3,3})$ up to parent rank 29 and
-$(K_{3,3},W_4)$ up to rank 21 require separate charts. Both a direct
-edge and an identification occur as zero-gap cases. For two short gaps,
-3,938 oriented proposals give 2,634 prime charts. In a selected
-through-run the complete rim path is replaced by one tagged edge, so
-its lifted cycle has the actual interior.
-
-For $q=1$ the source uses even edge sets with fair interior rim bits,
-partitions each selected set into edge-disjoint simple cycles, and
-doubles their occurrence probabilities. The edge loads are then one.
-A coset defined by a nonzero core character distinct from every edge
-character keeps every edge fair and pays all nonzero character
-constraints. For a long gap with $k\ge21$ new vertices, retaining only
-interior runs of lengths at most $k-2$ avoids conditioning on both
-exterior bits. Their summed score exceeds
-$k(4/3+\kappa)-(8/3+3\kappa)$ by $4\kappa2^{-k}$. Bounded
-terminal runs and the positive $\mu k$ close the tails; the remaining
-finite modes have direct cycle weights.
-\locator{\src{lemmas/TRIANGLE_LOW_B8495.md} and
-\src{lemmas/TRIANGLE_HIGH_B8495.md}. The latter's final four cases
-index the finite, zero-gap, positive-gap and two-long-gap notes
-in the same directory.}
-
-\clearpage
-\section{Square and cubic pentagon reductions}
-\paragraph{A square with two cubic corners.}
-In a triangle-free parent contract an edge $uv$ at an original cubic
-vertex $u$, and denote the merged vertex by $M$. Any new separating
-pair contains $M$, since a separator avoiding $M$ would survive
-uncontraction. Each component after deleting $M$ and one further
-vertex has an arm at both $u$ and $v$, by 3-connectivity of the
-parent. The two remaining arms at $u$ force exactly two components,
-one arm in each. Thus the separating pairs form the path between the
-two arm carriers. Its leaves are rigid: a parallel leaf would require
-duplicate edges and a series leaf a private degree-two vertex.
-A middle series piece has one actual joining edge and a parallel
-piece one actual pole edge. A parallel--series--parallel strip
-produces a triangle in the original parent. After normalization this
-leaves the gap words
+Suppression and its reversal preserve the number of edges at $z$,
+and restoration of $xy$ adds none there. A different vertex $v$ occurs
+on a path interval. Every seam in its interval has the same pole pair
+$\{z,v\}$. A simple $R$ or $S$ has at most one edge on this pair,
+so only a $P$ can be interior to that interval, with at most one such
+$P$. An $R$ with an incident seam contributes at most $r_R-1$ real
+edges at $v$, because $R-v$ is 2-connected, so $d_R(v)\le r_R$. An $S$
+endpoint contributes at most one, an internal $P$ one, and a leaf $P$
+at most two. A private retained mark can acquire the restored edge and
+has degree at most $r_R+1$. Suppressed marks had degree three. These
+bounds also cover a private ordinary vertex and give
 \[
- \varnothing,\quad S,\quad P,\quad PS,\quad SP,\quad SPS .
+                         d_G(v)\le U+3\quad (v\ne z).       \tag{3}\label{kw:other-degrees}
 \]
-Restoring one chosen arm from each leaf and testing the parent for the
-specified square, connectivity and triangle conditions gives the
-finite contraction charts. A whole exceptional wheel cannot be the
-contracted child: its triangles would force $M$ to be the hub, and
-alternation of the arms on the rim contradicts parity for $W_{11}$
-and the $2+8$ arm counts for $W_{10}$.
 
-On deleting a square edge there is still a three-edge route between
-its endpoints. This bounds the lengths of the terminal and
-intermediate marked segments of the separation path. The source
-uses the older ownership and separation lemmas for these marks, and
-recomputes the reserves at the present coefficient. The residual
-multiple-rigid-piece profiles number $12,20,15,7$ at child ranks
-$9,10,11,12$; none remain at higher ranks. It reports 773 additional
-deletion charts and 35 additional contraction charts, with the 4,179
-older rows separately revalued at the same weights. The local
-rational inequalities distinguish adjacent from opposite cubic
-corners (23 and 79 terminal cases).
+\paragraph{Deletion from a square.}
+Now assume $G$ has no triangle and $xy$ lies on a square $Q$.
+Unchanged edges of $H$ are simple. If suppressing $x$ duplicates an
+old edge, that edge and the two remaining edges at $x$ form a triangle
+in $G$. If both suppressed endpoints produce the same new edge, a
+common neighbour of $x,y$ forms a triangle with $xy$. It follows that
+$H$ is simple. With more than one node its two leaves must therefore
+be distinct $R$ nodes. Each internal $P$ has exactly one real edge,
+by simplicity and because it has two virtual edges. An internal $S$
+also has exactly one real edge. Removal of any two of its real edges
+would disconnect the expanded cycle and contradict 3-edge-connectivity.
+A consecutive $P,S,P$ would give a triangle from the real edge of the
+$S$ and the real edges that the two $P$ nodes supply along its other
+sides. All three edges are unmarked since the marks belong to the
+leaves. Such a triangle would survive in $G$. Equal adjacent $S$ or
+$P$ types are eliminated by normalization. The possible words between
+successive $R$ nodes are therefore
+\[
+             \varnothing,\quad S,\quad P,\quad PS,\quad SP,\quad SPS .
+\]
+In particular, $p\le q-1$ and $i=1+p+\sum_R(r_R-1)$.
 
-\paragraph{A pentagon with five cubic corners.}
-Deleting a rim edge leaves an actual four-edge route. The marked
-rank-five caps that survive the reserve test have marked distance
-three. Two such caps cannot both occur. Next to a rank-five cap a
-rank-six cap must therefore have distance at most one. The source
-checks their reserves on all 11 and 76 underlying rank-five and
-rank-six 3-connected graphs. A single contraction of a cubic--cubic
-edge gives a smaller prime at the same rank or a child with two caps
-of ranks at least six. The merged vertex has degree four, which
-excludes the exceptional wheels as sole quotients. A weak wheel from
-a deletion still has a surviving triangle after at most two marked
-subdivisions. The other exceptional rank-nine core has a
-surviving triangle or a square with two originally cubic corners.
-These cases have already been removed in the ordered induction.
-\locator{\src{scope/independent_nontriangle.md}, square and pentagon
-reductions; \src{lemmas/04_true_square_branch.md}, especially lines 59--73, and
-\src{lemmas/05_same_price_p5_and_mixed.md}, on marked caps.}
+\paragraph{The length-three test.}
+The remaining three edges of $Q$ give an actual path between the
+expanded marks. In an end $R$, a retained mark has its ordinary
+real-edge distance to the seam pair. For a mark on edge $ab$ and seam
+$uv$, its cost is
+\[
+  1+\operatorname{dist}_{R-\{ab,uv\}}(\{a,b\},\{u,v\}).
+\]
+The first step leaves the original degree-two vertex in the expanded
+graph. For an interior $R$, remove both virtual edges and take the
+distance between their endpoint sets. In measuring a passage across
+a torso, take the last visit to its entering pole pair before the
+first visit to its leaving pole pair. Excursions into the preceding
+or following pieces cannot shorten this segment, since they attach
+only at their respective pole pair. The distance is zero if the
+pairs meet. Contributions from distinct torsos use disjoint physical
+edges. Their sum is at most three, even when some real edges in
+intervening $S$ nodes have been omitted from the count.
 
-\clearpage
+Every triangle in a torso must use a virtual edge or the edge of an
+actual suppressed mark. Other triangles would survive in $G$, even
+if a vertex on them is a retained mark. In an end $K_4$, hitting all
+four triangles with a seam and a mark requires opposite edges, so its
+cost is two. For an interior $K_4$ the two seams must be opposite
+and its cost is one. The same argument distinguishes a cost-one end
+from an end made only of $K_4$ atoms along proper three-edge cuts.
+Each of two leaf atoms of such a nontrivial assembly has three real
+vertices opposite its cap vertex, spanning a surviving triangle.
+The two triangles are vertex-disjoint. One must contain the virtual
+seam and the other the marked edge. The marked edge thus misses both
+seam poles, forcing cost at least two. A retained mark cannot hit the
+second triangle. Thus a cost-one test can require a non-$K_4$ atom
+before using its extra reserve.
+
+
+At the stated price any surviving multiple-torso profile has
+$9\le i\le12$. To expand a profile, label the incoming seam, the outgoing seam and
+the marked edge separately, and identify sockets only by an
+isomorphism preserving these roles. Both bijections between the
+ends of successive virtual edges must be tried. Restoring the
+specified marks and $xy$ then recovers every eligible physical
+parent. For each restoration that is a simple triangle-free kernel with the
+specified square, the finite weights attain the required score.
+For a single rank-nine $R$ which has a proper three-edge cut,
+the ranks $t$ of the terminal atoms satisfy $\sum(t-2)=7$.
+Use the same-price $K_4$ reserve
+$\gamma_3=469645755854/10^{13}$. Two atoms other than $K_4$
+would both have rank at most seven. Each rank-four through rank-seven
+atom has reserve at least $g(t-2)+.024$ by the finite prime table,
+and $7g+2(.024)>D(9)$. Thus an unresolved child has at most one
+atom other than $K_4$. For one such atom of rank $t$ and certified
+reserve $\gamma$, discard it whenever
+$\gamma+(9-t)\gamma_3\ge D(9)$. At $\kappa=1699/2000$ the
+remaining seeds are $K_{3,3}$, $W_4$, the cube, and one atom each
+of ranks seven and eight. At ranks seven and eight the unique atoms satisfying this reserve
+test have respective reserve floors $.262363828743$ and $.302276639047$.
+Starting at the exceptional atom, reverse the successive removals
+of $K_4$ leaves. Each reverse step replaces a cubic vertex by a
+triangle and attaches its three former neighbours to distinct
+triangle vertices. The matchings are equivalent by permuting that
+triangle. Try every cubic vertex and retain isomorphism classes.
+With $9-t$ steps, and with six steps from $K_4$ for the all-$K_4$
+case, this construction exhausts the candidate child types.
+
+The same generation applies to a rank-eight end next to $K_4$ in
+the preceding multiple-$R$ test. The three-edge path allows only
+distance one at that end, and the two-leaf argument above rules out
+the all-$K_4$ case. Start from a remaining seed of rank $t$, use
+$8-t$ expansions, and include the peer $K_4$ reserve when comparing
+with $D(9)$ before testing the mark and the seam.
+
+For each singleton candidate choose two distinct sites,
+each either a vertex or the interior of an edge. Two edge sites
+must be vertex-disjoint, since a shared neighbour of the two
+deleted endpoints would give an original triangle. Each child
+triangle must contain a marked edge. Subdivide each marked edge
+once and join the two sites by the deleted edge $xy$. Keep simple,
+3-connected, triangle-free kernels in which $xy$ belongs to a
+square with two originally cubic corners. Up to isomorphism this
+gives only rank-ten parents with a strong witness.
+If the singleton was itself a rank-nine kernel, the census already
+pays it except for the two specified rank-nine exceptions. Their
+separate unrestricted reconstruction tries all pairs of restoration
+sites and tests every resulting rank-ten kernel. Its sole weak wheel
+$W_{10}$ has a triangle, so every parent retained by the present
+square test is paid.
+
+\paragraph{Contraction at a cubic square corner.}
+Let $u$ be cubic and contract $uv$ to $M$. The quotient $J$ is
+simple since $u,v$ have no common neighbour. It is 2-connected because
+$J-M=G-\{u,v\}$ is connected, and deleting any other vertex
+amounts to projecting a connected original remainder. An edge cut
+lifts with the same size, so $J$ is 3-edge-connected. Contraction
+preserves rank and decreases order. A separating pair must contain
+$M$ by projecting the complement of any two other original vertices.
+For a cut $\{M,w\}$ each component of $G-\{u,v,w\}$ has neighbours
+at both $u$ and $v$ by the connectivities of $G-\{v,w\}$ and
+$G-\{u,w\}$. Only two arms leave $u$ besides $uv$, so there are
+exactly two components, each with one such arm. In particular $uw$
+is absent, and a real $Mw$ must originate at $v$.
+
+Each leaf is an $R$ and its strict interior consumes one of these
+arms. The decomposition is therefore a path. Along a $P,S,P$ the
+two real spokes at separator vertices originate at $v$ and the real
+edge of the $S$ is unchanged. This would give an original triangle.
+Hence the same six gap words apply and $r(J)\le U+2q$. Every triangle
+off $M$ in an $R$ would survive in $G$, which excludes $K_4$. If
+$U\ge8$, the ordinary reserve suffices after accounting separately
+for the two exceptional wheels. For $U=7$ the possible multiple
+torso patterns $(4,7),(5,6),(4,4,5)$ pass the individual reserve
+bounds. For $U=6$ and $q=2$, the patterns $(4,6),(5,5)$ require
+$r=10$ and a $P$ in the gap. For $q=3$ the pattern is $(4,4,4)$.
+If $U\le5$, $q\le2$ and $r\le U+2q\le9$. To recover the parent in
+the two remaining families split $M$, transfer precisely one of the
+two selected real arms from each leaf to the new cubic vertex, and
+restore $uv$. Each remaining parent so obtained has a strong witness. A sole exceptional wheel cannot be the
+quotient. Its hub must be $M$ since all triangles use $M$, and around
+the rim the origins of the spokes must alternate to avoid an original
+triangle. The rim of $W_{11}$ is odd, whereas the required five arms
+on each side for $W_{10}$ contradict the two at $u$.
+
+
+\section{From the three triangle deletions to physical fan graphs}
+\label{kw:triangle-branches}
+Put $d=1097/6000$, $A(i)=2i+(i-2)d$, $\Gamma=\Psi-A$,
+$\mu=2+d-s=1343/3114000$, $D(i)=si-A(i)=2d-\mu i$, and
+$g=46964/10^6$. Write $H_e$ for the compressed child of a triangle
+edge $e$. If $c$ is the number of original cubic corners of that
+triangle, the local three-deletion comparison gives
+\[
+ \Psi(G)>\tfrac13\sum_{e}\Psi(H_e)+M_c,\qquad
+ (M_0,M_1,M_{\ge2})=(2.1964,2.2132,2.2212).
+\]
+Thus a parent with $\Psi(G)<sr$ must satisfy
+\[
+  \sum_{e}\max(0,si-\Psi(H_e))>3(M_c-s),\qquad
+  3(M_c-s)\in
+  \frac{1}{1297500}\{54487,119881,151021\},                \tag{4}\label{kw:triangle-debts}
+\]
+with the entries in the same order as the means. Replacing a negative
+debt by zero is conservative.
+
+\paragraph{The three local means.}
+Label the edges of the true triangle $T$ by $e_0,e_1,e_2$, opposite
+its vertices $v_0,v_1,v_2$. The following comparison uses only the
+parent and its three single-edge deletions. Write $c=8/3-\kappa$,
+$a=\kappa/\ln 2$ and $b=\exp(c/a-1)<13/8$.
+
+First consider the maximum full-character score on the parent.
+The cap is redundant here: for two edges on a cycle their coordinates
+are distinct and nonzero by 3-edge-connectivity, so their sum is a
+nonzero character. Its unit odd load and the two unit edge loads imply
+that the weight of all cycles containing both edges is at most $1/2$.
+There is a feasible point positive on every cycle: partition a uniform
+random even edge set into simple cycles and double their expected
+occurrences. Each given cycle occurs at least when the sample is
+exactly that cycle. The entropy has infinite right derivative at
+zero, so comparison along the segment to this point shows that the
+maximizer is positive on every cycle. The normal-cone formula for a
+polyhedron now gives edge multipliers $\lambda_f\in\mathbb R$ and
+nonnegative multipliers $\gamma_\chi$ of the character lower bounds,
+zero on slack constraints. The edge characters duplicate edge
+equalities; omit them from the inequalities. Stationarity reads
+\[
+ w_P=b\prod_{f\in P} z_f\,h(P),\qquad
+ z_f=\exp(-\lambda_f/a),\qquad
+ h(P)=\exp\!\left(a^{-1}\sum_\chi\gamma_\chi
+                          {\bf1}_{\chi(P)=1}\right).
+\]
+Put $q=w_T$, $L=\ln h(T)$ and $j=\exp(-4L)$.
+
+Let $Z_i$ be the weight of cycles using the two triangle edges
+other than $e_i$. In this definition and below exclude $T$ itself.
+Split those using only $e_i$ into the weight $X_i$ of cycles
+avoiding $v_i$ and the weight $Y_i$ of cycles visiting $v_i$.
+With $M=\sum Z_i$, unit load gives
+$X_i+Y_i=1-q-M+Z_i$. A cycle counted by $X_i$ stays simple when
+$e_i$ is replaced by the other two triangle edges. This injects
+it into the class $Z_i$. For each such switch, the ratio of $h$
+after to before is at least $e^{-L}$, since only characters odd
+on $T$ can change. Multiplying the three inequalities and using
+$q=bz_{e_0}z_{e_1}z_{e_2}e^L$ gives the second inequality below.
+For a cycle counted by $Y_i$, split its exterior path at $v_i$.
+Close each of the two resulting paths with the complementary
+two-edge route in $T$. The resulting simple cycles lie one in
+each of the classes $Z_\ell,Z_t$ with $\{i,\ell,t\}=\{0,1,2\}$.
+Their ordered pair determines the old cycle by its exterior paths.
+The multiset of physical edges in the pair is that in the old
+cycle and $T$ together. For a character even on $T$, the sum of the
+two new odd indicators is at least that of the old pair, by parity.
+For one odd on $T$ the loss is at most two. Thus the product of
+the two new $h$ factors is at least $e^{-2L}$ times the old
+product. Summing this injection and weakening $e^{-2L}$ to $j$
+proves, for every ordering of the indices,
+\[
+        jqY_i\le Z_\ell Z_t,\qquad
+        jq\prod_i X_i\le b\prod_i Z_i .
+\]
+
+For the dual comparison on deleting $e$, the other edge
+multipliers can be replaced by $\lambda_f-a\ln R_f$ with any
+$R_f>0$. All character multipliers restrict to nonzero characters
+on the deletion: the annihilator of its cycle space is spanned
+by the omitted edge character. Add multipliers with equal
+restrictions. The tangent bound
+$\sup_{t\ge0}\{\F(t)-u t\}=ab\exp(-u/a)$ gives a dual upper
+bound on the deletion and equality for the parent multipliers.
+Subtract the two and use $\sum_{P\ni e}w_P=1$ to obtain
+\[
+ \frac{\Psi(G)-\Psi(G-e)}a\ge 1-\ln z_e+\sum_{f\ne e}\ln R_f
+     +\sum_{P:e\notin P}w_P\left(1-\prod_{f\in P}R_f\right).
+\]
+Suppressing a degree-two vertex simply lifts each child cycle
+through both of its edges. Below $\delta$ denotes the average of
+the three score differences in this display. All unmentioned
+factors are one. The finite tests use the following three domains.
+
+\emph{Arbitrary corners.}
+Use the same factor $R$ on the two surviving edges. Their single-edge
+classes have total mass $3(1-q)-2M$ and their double-edge classes
+have mass $M$, summed as classes of the parent. Write
+$V=1-q-M-M^2/(4jq)$ and $d'=1+M/(4jq)$.
+Since $Z_\ell Z_t\le M(M-Z_i)/4$, the two switch inequalities
+give $X_i\ge V+d' Z_i$. When $V>0$, every $Z_i$ is positive.
+Arithmetic--geometric mean, or expansion of
+$\prod_i(d'+V/Z_i)$, gives
+$\prod_i(d'+V/Z_i)\ge(d'+3V/M)^3$. Consequently
+\[
+ [6jq(1-q)-4jqM-M^2]^3\le8b j^2 q^2 M^3\quad(V>0).
+\]
+In the dual bound use
+$\sum_i\ln z_{e_i}=\ln(q/b)-L$. The resulting lower bound for
+$\delta$ is
+\[
+ c/3+a\left[q-\tfrac13-\tfrac13\ln q+L/3+2\ln R+
+ (3-2R)(1-q)+\bigl(-1+(4R-R^2)/3\bigr)M\right].
+\]
+The first box test uses $0\le q\le1/2$, $0\le j\le1$ and
+$R=i/40$ for $41\le i\le100$, using the polynomial to bound
+$M$ from below whenever its positivity test applies.
+
+\emph{One prescribed cubic corner $v_0$.}
+The three turns at $v_0$ have mass $1/2$ each, so
+$H=Z_0=1/2-q$. A cycle using only $e_0$ cannot visit $v_0$:
+it would require two exterior edges there. Set $S=Z_1+Z_2$ and
+$F=1+H/(jq)$. The switch bounds give
+$X_0=1-q-S$ and $X_i\ge1/2-FZ_{3-i}$ for $i=1,2$.
+If $S<1/(2F)$ and $X_0>0$, both latter bounds are positive.
+Multiplying and using $Z_1Z_2\le S^2/4$ yields
+\[
+       (1-q-S)[jq-(jq+H)S]^2\le bHjqS^2.
+\]
+Indeed, after expanding, the constant term
+$jqX_0(1/4-FS/2)>0$ forces the coefficient of $Z_1Z_2$ on
+the right to be positive before making the substitution.
+For deletion of $e_0$ give its two surviving edges factor $R$
+and the outside spoke at $v_0$ factor $V$. For deletion of
+$e_1$ or $e_2$ give the surviving $e_0$ factor $A$ and the other
+triangle edge factor $Z$. In the preceding averaged formula,
+replace the terms starting at $2\ln R$ by
+\[
+ \begin{aligned}
+ &(2\ln R+\ln V+2\ln A+2\ln Z)/3\\
+ &+(1-2A/3)(1-q-S)+(1-(RV+Z)/3)(1-S)\\
+ &+(1-R^2/3)(1/2-q)+(1-AZ/3)S.
+ \end{aligned}
+\]
+The second box test uses the same $(q,j)$ domain, the positive
+factor quadruples in its finite list, and the displayed lower
+restriction on $S$ whenever applicable.
+
+\emph{Two prescribed cubic corners $v_0,v_1$.}
+Now $Z_0=Z_1=H=1/2-q$, $Z_2=w$ and
+$X_0=X_1=1/2-w$. The total single-$e_2$ mass is $q$,
+so $jqX_2\ge jq^2-H^2$. Hence
+\[
+       (1/2-w)^2(jq^2-H^2)\le bH^2 w .
+\]
+On deleting $e_0$ the three classes using the surviving triangle
+edges or the outside spoke at $v_0$ have masses $1/2-w,q,H$.
+Each uses two of those three edges. Adjust their three products
+of factors to give the three tilted masses $1/2$ each; the three
+positive edge factors exist by solving the three pairwise product
+equations. The same holds on deletion of $e_1$. In the deletion
+of $e_2$ give both remaining edges factor $R$. Substitution gives
+\[
+ \frac{3\delta-c}{a}\ \ge\
+ 2-\ln\!\left(8(1/2-w)q^2H\right)-\tfrac14\ln j
+      +2\ln R-R-w\bigl(2+(R-1)^2\bigr).
+\]
+Zero-mass classes are interpreted by limits. The third box test
+uses $0\le q,w\le1/2$, the displayed bound on $j$, and
+$R=i/32$ for $32\le i\le64$. On these three domains the rational interval bounds give, respectively,
+$\delta>2.1964$, $\delta>2.2132$ and $\delta>2.2212$.
+
+\paragraph{Finite elimination for $9\le i\le15$.}
+Start with all sorted triples of admissible original vertex degrees
+on a triangle. At every step let $K$ be the current set. For a
+particular orientation of a triple, bound its possible debt from
+above by maximizing $\max(0,D(i)-\sum_R\Gamma_R)$ over the allowed
+roles of the two marks, the apex, the sockets and the private
+vertices, where $\Gamma_R$ denotes the certified reserve for that
+role. Each physical chart must have all its surviving
+triangle grades in $K$. A completed parent with a directly certified
+score may be omitted from this maximization. If an orientation has
+no weak chart, its bound is zero. Delete a grade if the sum of the
+three upper bounds is strictly below its threshold in \eqref{kw:triangle-debts}.
+Different orientations can realize their individual maxima on
+different graphs. Their sum still bounds any single parent from
+above. Inductively all triangle grades of a counterexample survive
+each elimination. The terminal empty sets therefore suffice.
+
+For $9\le i\le15$ the terminal set is empty. In this elimination
+a bound restricted to a given set of grades is applied only once
+the surviving grades are contained in that set. At
+$i=9$ a singleton rank-nine $R$ can contain both retained ends.
+The direct rank-ten parent catalogue includes this case and the
+zero-length gap. The two rank-nine exceptions and the wheels
+$W_{10},W_{11}$ retain their separately certified scores throughout.
+
+\paragraph{The unique apex for $i\ge16$.}
+After directly treating the exceptional wheel families, reserve
+addition across the physical seams gives $\Gamma(H_e)\ge gU$ for a
+child still below $si$. A proper three-edge split of an $R$ preserves
+the sum of atom ranks minus two, and the small atom bound is
+$g(r_{\rm atom}-2)$. Since $D(16)<8g$ and $D$ decreases, $U\le7$.
+Equations \eqref{kw:apex-degree} and \eqref{kw:other-degrees} give a unique maximum-degree vertex $z$
+when $i\ge17$. At $i=16$ a tie requires $U=7$ and saturation of
+the off-apex degree bound. At most two $R$ nodes meet the saturated
+vertex. All the reserve mass must be in those nodes. Equality
+$d_R(v)=r_R$ forces $R-v$ to be a cycle by its minimum degree and
+edge count. Simplicity and minimum degree three make $R$ a wheel.
+For two $R$ nodes the possible ranks are $(3,8),(4,7),(5,6)$.
+Their pair reserves exceed $D(16)$ by at least
+$32138902353919/1557000000000000$. A sole $R$ must be $W_9$.
+A private old hub then has degree at most nine. To reach ten it must
+be a gap terminal whose spoke is retained. Replacing its torso spoke
+by a rim edge preserves degree, and retaining a real spoke adds one.
+The other port is fixed up to wheel symmetry. Its spoke can be
+present or absent. The resulting two rank-seventeen graphs have directed
+surpluses greater than $0.33$ and $0.39$, respectively. This settles
+the tie by checks on the two parents.
+
+If a parent still fails, each of its triangles has a weak child
+by \eqref{kw:triangle-debts}, so the opposite corner for that deletion must be the
+same unique apex. Hence every physical triangle contains $z$ and
+every $R-z$ is triangle-free. In particular there is no $K_4$
+torso. Each remaining $R$ has rank at least four, so $q\le3$.
+Reading the path in reverse restores the parent from the $R-z$
+pieces and the actual rim gaps. A series triangle adds its real
+rim edge. A parallel node supplies a spoke. At a suppressed mark
+undoing the suppression restores a cubic fan vertex, while a
+retained mark remains an old terminal. Thus each positive stretch
+joins distinct terminals by a rim path with its new internal
+vertices adjacent to $z$. An identification of terminals can carry
+at most one real spoke by simplicity. Direct adjacency and
+identification are distinct possibilities when no new vertex is used.
+
+Let $k$ count the new cubic vertices and $t$ the distinct retained
+terminal spokes. Counting the $P$ contributions and the two opened
+ends gives $k+t=p+2$, with $t\le2q$. For $q=1,2$ one has
+$i+1-U>4q$, hence $k>q$ by the rank identity in \eqref{kw:apex-degree}. Some rim gap
+therefore contains two consecutive new cubic vertices. For $q=3$
+a gap with no edge whose two endpoints both have actual spokes
+contributes at most one to $k+t$. Two new consecutive vertices
+already supply such an edge, one new vertex excludes either
+terminal spoke, and a gap with no new vertex admits at most one
+spoke under this restriction. Yet $p+2=i+1-q-U\ge7$. Thus there
+also exists a genuine triangle on a gap edge in this case.
+
+Deleting its rim edge opens that gap and preserves all the $R$
+pieces. A newly suppressed fan vertex makes a replacement spoke,
+and an old terminal with a retained spoke has degree at least four
+and remains present. Its two spoke-deletion children must be strong
+because their opposite corners differ from the unique apex.
+The rim debt is bounded by $\max(0,D(i)-\sum_R\Gamma_R)$.
+The rank-specific reserves put this below the arbitrary-triangle
+budget for $q=3$, with excess at least $3033446831/77850000000$.
+For $q=2$ the two-cubic budget covers any pair with a rank at least
+five and the pair $W_4,W_4$. For $q=1$ it covers rank at least seven.
+For $q=0$ one obtains a wheel. It remains to construct one-piece
+fans of ranks four through six and two-piece fans with pair
+$K_{3,3},K_{3,3}$ (parent ranks 17--29) or $K_{3,3},W_4$
+(parent ranks 17--21). The prism has two disjoint triangles, and
+deleting a rim vertex of $W_4$ leaves a triangle, so the only
+rank-four root choices are $K_{3,3}$ and the centre of $W_4$.
+
+
+\section{Cycle distributions on the remaining fans}
+\label{kw:fan-distributions}
+Let $Z$ be the binary cycle space of the actual graph. Sample an even
+edge set $X$ uniformly in $Z$. For each sample partition its edges
+into edge-disjoint simple cycles, and set $w_Q=2\Pr(Q\text{ occurs})$.
+Every edge belongs to exactly one cycle of the partition whenever
+it belongs to $X$. Its coordinate is a nonzero linear form on $Z$,
+so its load is one. For each nonzero linear form $\chi$, an odd value
+$\chi(X)=1$ requires at least one constituent with $\chi(Q)=1$. Thus
+\[
+ \sum_{\chi(Q)=1}w_Q\ge 2\Pr(\chi(X)=1)=1.
+\]
+The argument also permits conditioning on $\eta(X)=1$, where $\eta$
+is a nonzero core character distinct from every physical edge
+coordinate. Each edge coordinate and $\eta$ are then independent
+over $\mathbb F_2$. Every nonzero character takes value one with
+probability $1/2$, except $\eta$ itself, for which that probability
+is one. Convex mixtures of these laws preserve the edge and character
+constraints. In the present 3-edge-connected graph the cap also
+follows. For distinct edges $e,f$ of $Q$, the functional
+$\chi_e+\chi_f$ is nonzero: deleting $f$ leaves $e$ on a cycle.
+Its odd load is the total weight of cycles using exactly one of $e,f$.
+The two unit loads give
+\[
+ 1\le 2-2\sum_{P:\,e,f\in P}w_P,\qquad w_Q\le\tfrac12 .
+\]
+The cap therefore applies also to cycles omitted in a lower estimate
+for the score.
+
+\paragraph{Wheels.}
+For $W_n$ take independent fair bits on its $n$ rim edges. The spokes
+are forced by evenness. Each maximal proper run of ones closes through
+the hub and the all-ones rim is a single cycle. A specified run of
+length $1\le l\le n-2$ has doubled probability $2^{-l-1}$. A run of
+length $n-1$ and the full rim each have doubled probability $2^{1-n}$.
+Summing their scores gives
+\[
+ n\sum_{l=1}^{n-2}\F(2^{-l-1})+(n+1)\F(2^{1-n})
+ =n(4/3+\kappa)+2^{1-n}(8/3-\kappa(n+2)).
+\]
+The excess over $sn$ is positive at $n=12$. It increases thereafter:
+$4/3+\kappa-s=\mu>0$, while
+$2^{1-n}(\kappa(n+2)-8/3)$ decreases. Thus every $W_n$ with
+$n\ge12$ is strong.
+
+\paragraph{A long rim path.}
+Suppose a rim path has $k$ new cubic vertices. Give its $k+1$ rim
+edges binary coordinates $r_0,\ldots,r_k$. Evenness fixes the spoke
+at the $j$th new vertex to $r_{j-1}+r_j$ in $\mathbb F_2$.
+The two exterior bits are supplied by the finite core with a tagged
+edge for each port, and the $k-1$ interior bits are freely chosen.
+Every even set has exactly this representation. An internal run of
+$\ell$ selected edges between unselected edges forms a simple cycle
+through its two end spokes and $z$. For $1\le\ell\le k-2$ there are
+$k-\ell$ placements. Each uses at most one exterior bit. That bit
+is fair even under a permitted pure core conditioning and is
+independent of the free interior bits. The doubled weight of each
+such cycle is $2^{-\ell-1}$. Put $\sigma=4/3+\kappa$ and
+$B_0=8/3+3\kappa$. Summing the two finite geometric moments gives
+\[
+ \sum_{\ell=1}^{k-2}(k-\ell)\F(2^{-\ell-1})
+       =k\sigma-B_0+4\kappa\,2^{-k}\qquad(k\ge2).       \tag{5}\label{kw:run-sum}
+\]
+Indeed $\F(2^{-\ell-1})=2^{-\ell-1}(8/3+\kappa\ell)$.
+For $k=2$ the empty sum has the stated value, and the difference at
+successive $k$ is $\sigma-2\kappa\,2^{-k}$, as follows by summing
+$\sum_{\ell=1}^{k-2}\F(2^{-\ell-1})+2\F(2^{-k})$.
+
+After removing the internal cycles, the remaining parts of a
+nonconstant rim sample are disjoint terminal paths to the hub
+when present. An all-selected rim is a through path. It is included
+in the underlying cycle partition, even when its contribution is
+omitted from a lower bound. For $k\ge21$, prescribe length at most ten
+for each terminal path used by a particular core cycle. The two
+prescriptions use at most twenty disjoint fair bits. Their probabilities,
+conditional on the core, are therefore independent of $k$. When no
+end is prescribed, excluding the all-selected event costs at most
+$2^{1-k}$. This loss decreases with $k$. The map from boundary cycles
+to actual edges is obtained by expanding only the ports used by the
+cycle. A boundary cycle uses an old core edge, so it cannot coincide
+with an internal cycle counted in \eqref{kw:run-sum}. With exact prefix and suffix
+lengths its actual edge mask determines these lengths and the old
+edges. These facts permit a finite directed lower bound $S_{\rm end}$
+for the boundary contribution. Monotonicity of $\F$ up to $1/2$ and
+\eqref{kw:run-sum} give, for fixed $c=r-k$,
+\[
+            \Psi(G)-sr\ge S_{\rm end}-B_0-sc+k(\sigma-s).
+\]
+Here $\sigma-s=\mu>0$. A uniform positive bound at $k=21$ extends
+to every larger $k$ in the family. For the remaining finite windows
+the one-piece construction uses actual marginals on finite graphs.
+The finite marginal bounds give a strictly positive excess in the bounded
+cases and at the starting length of each long one-piece fan.
+
+\paragraph{Two rim gaps.}
+Let $h\le k$ be the numbers of new vertices in the two gaps, and let
+$t$ count the distinct retained terminal spokes. Both rigid pieces have
+rank four, so $q=2$, $U=4$ and $r-1=7+p$. The identity
+$h+k+t=p+2$ gives
+\[
+                         r=6+h+k+t.
+\]
+For $K_{3,3}+W_4$ the remaining ranks satisfy $r\le21$, hence
+$h+k\le15$. For $K_{3,3}+K_{3,3}$ we have $r\le29$. If $h>0$,
+the two cores meet only at the hub. The five nonhub vertices of either
+core induce a $K_{2,3}$. If neither of its terminal spokes were
+retained, just three edges would leave this set: the third spoke and
+the two edges entering the gaps. The other core still contains its
+$K_{2,3}$, giving a forbidden three-edge cut. Thus $t\ge2$ and
+$h+k\le21$. In particular $h\le10$ and $k\le20$. If $h=0$, the rank
+identity alone gives $k\le23$, including when two terminals are
+identified. This exhausts both families at bounded gap lengths.
+
+For completeness, the finite comparison gives
+$\sum_Q\F(w_Q)-sr\ge 13/400$ on all these graphs. The parameter
+list is obtained by orienting the shorter gap and trying both
+orders of the cores. The ordered ports of $K_{3,3}$ have one orbit,
+and those of $W_4$ have two, adjacent and opposite. Each admits
+reversal. The finite list allows every terminal-spoke subset. A
+zero gap is either a direct edge or a single identified terminal
+with one possible spoke.
+
+The weights use the even-set distributions described above. On a
+positive gap with $n$ new vertices, condition on the two outer rim
+bits. A nonfull rim has unique left and right runs of ones. Prescribe
+their lengths and the first zero after each run, discard inconsistent
+prescriptions, and count the distinct fixed coordinates, including the
+two outer bits. If there are $j$ fixed coordinates, the multiplicity
+is $2^{n+1-j}$. When both outer bits are one, include the all-ones
+pattern with multiplicity one. For a full rim use a tagged edge
+between the true terminal vertices and lift it back to the entire
+path. Otherwise use tagged hub edges for the terminal runs. This
+also handles two simultaneous through paths. Sum the weights of
+identical lifted cycles before evaluating $\F$. In the one-gap affine
+distributions the conditioning character is chosen outside the span
+of the two outer bits, preserving their joint uniform law. Thus the
+finite comparison uses the actual cycles and supplies the required
+witness on every remaining two-piece fan.
+\section{Local comparisons on a square or a pentagon}
+\label{kw:ring-rows}
+Let $R$ be a square with two specified cubic vertices, or a pentagon
+all of whose vertices are cubic, in a triangle-free kernel. In the
+pentagon case assume also that no square has two cubic corners.
+Index the $l$ rim edges cyclically by $i=0,\ldots,l-1$. In the square
+case choose the two vertices as $0,1$ or $0,2$. The following argument
+proves that the rows of the three finite comparisons apply to these
+physical graphs.
+
+\paragraph{Rim coordinates.}
+The complement of the rim edges is connected. There is no chord,
+since a chord of either rim would form a triangle. Every rim vertex
+has a neighbour off the rim. A component of the complement must meet
+the rim, and if there were two such components, each would contain
+a vertex off the rim. Its rim vertices would separate that vertex
+from the other component. Hence each component would require at
+least three distinct rim vertices, impossible for $l\le5$.
+Consequently restriction of the binary cycle space to the $l$ rim
+edges is onto $\mathbb F_2^l$, since any prescribed subset can have its
+odd endpoints paired in the connected complement. After deleting a
+rim edge the same fact holds on the remaining $l-1$ edges. After
+contracting a rim forest, the cycle space identifies with the
+original one by the unique even lift through the forest.
+
+For every nonempty mask $m\subseteq R$, let $X_m$ be the total
+optimal parent weight of cycles whose rim intersection is $m$.
+Write $q=X_R=w_R$. A nonempty mask $c$ defines the nonzero
+character $[c,m]=|c\cap m|\bmod2$. At a cubic corner its exterior
+spoke is precisely the character of the pair of adjacent rim edges,
+by evenness. Thus
+\[
+ \sum_{[c,m]=1}X_m=1\quad(c\text{ a physical edge or spoke}),\qquad
+ \sum_{[c,m]=1}X_m\ge1\quad(c\ne\varnothing).
+\]
+The physical masks here are the rim singletons and the adjacent pairs
+at the specified cubic corners. Always $0\le X_m\le1$. If $m$
+activates two distinct physical coordinates its mass is at most $1/2$,
+by the odd-load inequality for their sum and their two unit loads.
+The mass using a given pair of arms at a cubic vertex is exactly
+$1/2$, by solving the three physical load equations for its three
+turns. If a proper mask contains both rim edges of such a turn,
+$X_m+q\le1/2$.
+
+\paragraph{Dual comparisons.}
+Write $a=\kappa/\ln2$, $c_0=8/3-\kappa$, $b=\exp(c_0/a-1)$.
+For every nonzero cycle-space character $\chi$ use a multiplier
+$h_\chi\ge1$ and for every edge a factor $z_e>0$. Set
+$h(P)=\prod_{\chi(P)=1}h_\chi$ and $z(P)=\prod_{e\in P}z_e$.
+The scalar inequality
+\[
+ c_0 t-at\ln t+at\ln v \ \le\ abv\qquad(t\ge0,\ v>0)
+\]
+and the load conditions give the source upper bound
+\[
+ a\left(\sum_P bz(P)h(P)-\sum_e\ln z_e-\sum_\chi\ln h_\chi\right).
+\]
+For the optimal parent it is attained with $w_P=bz(P)h(P)$.
+Indeed the full-character constraints imply the cap in a
+3-edge-connected graph, by the two-edge argument of
+Section~\ref{kw:fan-distributions}. A positive feasible point is
+obtained by sampling uniform even sets and partitioning them into
+simple cycles. The outcome consisting of $P$ alone gives $P$ positive
+weight. Strict positivity at an optimum follows from the infinite
+right derivative at zero. The multiplier rule for a finite polyhedron
+then gives the asserted factors and complementary slackness. Multipliers
+of physical characters can be absorbed in their physical factors.
+These observations also justify taking the following dual upper bounds
+on children whose scores have been established by the reductions.
+
+Suppose for a contradiction that $\Psi(G)<sr$. For a child, choose
+positive factors $f_d$ on its indicated physical coordinates and
+factors $f_d\ge1$ on its indicated other nonzero characters. Define
+$V_m=\prod_{[d,m]=1}f_d$ and $L_f=\sum_d\ln f_d$. If a coordinate
+has two representations on the child their factors can be multiplied.
+For deletion of edge $i$, restrict the parent characters to the
+deletion cycle space. Only its physical coordinate can become zero,
+and its multiplier has already been absorbed. The remaining factors
+can be restricted and equal characters combined. Suppressing a
+degree-two vertex just combines the two edge factors on its path.
+Cycles using the deleted edge have weight one in total. Comparing the
+resulting child upper bound with $\Psi(G-i)\ge s(r-1)$ gives
+\[
+ 0< s/a-1+\ln z_i-L_f+
+                    \sum_{i\notin m}(V_m-1)X_m .            \tag{6}\label{kw:delete-row}
+\]
+Here and below a zero mask cancels, since its extra factors are one.
+
+For a single contraction of edge $i$, a simple cycle of the quotient
+has a unique simple lift. If it meets the merged vertex, join its two
+incident arms through the contracted edge exactly when they came from
+different endpoints. The lift is injective, and some parent cycles
+can be omitted. Declare a mask admissible if the rim vertices that
+it certainly visits in a contracted component are joined within that
+component by the contracted edges it uses. A simple quotient cycle visits the merged vertex at most once, which gives this necessary condition. Extra
+visits using only exterior edges at an unspecified high-degree corner
+can be ignored when defining an upper bound. For an interval lower
+endpoint $u_i\le z_i$, give the transported character of the
+contracted edge the additional child factor $z_i/u_i\ge1$. This
+cancels $\ln z_i-\ln u_i$ in the dual constant. It also replaces the
+missing physical factor of a lift using $i$ by the denominator $u_i$.
+Write $d_i(m)=|m\cap\{i\}|$ and let $I_m$ be one for an
+admissible mask and zero otherwise. The strong lower bound at the
+unchanged rank $r$ gives
+\[
+ 0< \ln u_i-L_f+
+ \sum_{m\ne\varnothing}
+  \left( I_m\,\frac{V_m}{u_i^{d_i(m)}}-1\right) X_m .     \tag{7}\label{kw:contract-row}
+\]
+Overcounting admissible lifts increases the upper bound. Each contraction used in the comparison contracts a single edge. In the adjacent
+square it never contracts the sole edge joining two unspecified
+corners. Every contraction used here therefore has the child or direct
+parent certificate established in Section~\ref{kw:marked-deletion}
+and in the pentagon argument below.
+
+\paragraph{Switching a real rim arc.}
+Let $I$ be a proper nonempty rim arc whose interior vertices are
+specified cubic vertices. A cycle using exactly $R\setminus I$ on the
+rim has an exterior path between the endpoints of $I$. This path
+cannot visit an interior vertex of $I$, since that vertex would have
+only one available exterior edge. Replacing $R\setminus I$ by $I$
+therefore gives another simple cycle. This operation is injective on
+the source class. If $D$ is its image and $P$ the initial cycle,
+the mod-two identity $P=D+R$ gives $h(P)\le h(D)h(R)$, while
+$z(R)z(D)=z(I)^2z(P)$. Thus
+\[
+                         qX_I\ge b\,z(I)^2X_{R\setminus I}.  \tag{8}\label{kw:switch-row}
+\]
+The adjacent square, opposite square and pentagon have respectively
+seven, six and twenty such oriented arcs. Also
+$q=bz(R)h(R)\ge bz(R)$. On any interval for $q$, the tangent
+$\ln q\le\ln x+q/x-1$ supplies valid affine upper bounds on
+$\sum_i\ln z_i$. Taking all extra factors equal to one in \eqref{kw:delete-row}
+gives $\ln z_i>1-s/a$ on the squares.
+
+The opposite square uses four additional rows. Denote its cubic
+vertices by $A,C$ and its other vertices by $B,D$ in cyclic order.
+Write $u=BC$, $v=CD$, and $J=B A D$ for the other two-edge arc.
+Consider cycles using $u$ alone on the rim. None can visit $A$ because
+both rim edges there are absent. A cycle avoiding $D$ switches onto
+$J\cup\{v\}$ as in \eqref{kw:switch-row}. For a cycle visiting $D$, its exterior
+path from $B$ to $C$ splits there into paths $P_{BD},P_{DC}$.
+The two simple cycles
+\[
+ P_{BD}\cup\{u,v\},\qquad P_{DC}\cup\{u\}\cup J
+\]
+recover the original cycle, so the ordered-pair map is injective.
+Their symmetric difference is the original cycle plus $R$.
+The edge-factor product is exactly the product for the original
+cycle and $R$. For each character, the character-factor product
+of the latter pair is at most $h_\chi^2$ times that of the image
+pair if $\chi(R)=1$, and is at most that of the image pair otherwise.
+The first image uses the prescribed turn at $C$ and is distinct
+from $R$, so its class has mass at most $1/2-q$. It follows that
+the bad part of $X_{\{u\}}$ is at most
+\[
+          h(R)^2(1/2-q) X_{J\cup\{u\}}/q .
+\]
+The rows use the weaker factor $h(R)^4$, which is valid since
+$h(R)\ge1$. Apply the switch in \eqref{kw:switch-row} to the remaining mass. Interchanging
+$u,v$ and then interchanging the two cubic vertices produces all four
+rows. In replacing variables by endpoints, the checked upper bound
+for $h(R)$ is $q_{\max}/(b_{\min}\prod_i u_i)$.
+
+\paragraph{The additional inequalities at a cubic pentagon edge.}
+For a rim edge $i=xy$ let $O_i$ be the mass of cycles avoiding $i$
+and visiting both $x,y$. At either cubic endpoint, such a cycle
+visits that endpoint exactly when it uses its other rim edge. Among
+cycles avoiding $i$, the mass visiting either specified endpoint is
+$1/2$, so the mass visiting exactly one is $1-2O_i$.
+
+For $Z\ge1$ and $2Z-1\le U\le Z^2$, multiply the two surviving
+rim-edge factors adjacent to $i$ in the deletion by $\sqrt U$ and
+multiply the character of their sum by $Z/\sqrt U\ge1$. The resulting
+factors are $Z$ for a single visit and $U$ for a double visit.
+The sum of the extra logarithms is $\ln Z+\tfrac12\ln U$. Equation
+\eqref{kw:delete-row} now gives
+\[
+ \ln z_i>2-Z+\ln Z+\tfrac12\ln U-s/a-(U-2Z+1)O_i.        \tag{9}\label{kw:visit-lower}
+\]
+Conversely, given $\rho\le z_i$ put $t=1/\rho$ and choose
+$1/2<y\le1$. In the contraction multiply each of the four remaining
+arms of $x,y$ by $\sqrt y$. A lift using $i$ uses one arm on each
+side, of total factor $ty$ with the character adjustment in \eqref{kw:contract-row}.
+A lift missing $i$ and visiting one endpoint uses two arms on that
+side, of total factor $y$. A cycle missing $i$ and visiting both
+endpoints cannot be a simple quotient lift. The right side of \eqref{kw:contract-row},
+using these actual forbidden visits, is therefore at most
+$(1+t)y-2-\ln t-2\ln y-(2y-1)O_i$. This gives
+\[
+ O_i<\frac{(1+t)y-2-\ln t-2\ln y}{2y-1}.                 \tag{10}\label{kw:visit-upper}
+\]
+Begin with $Z=1.707$ and $U=2Z-1$ in \eqref{kw:visit-lower}, which gives
+$z_i>0.58893$. Alternate \eqref{kw:visit-upper} with \eqref{kw:visit-lower} using $U=Z^2$ and
+\[
+ (y,Z)=(.817,1.702),\ (.822,1.731),\ (.824,1.740),\
+          (.825,1.742),\ (.825,1.743).
+\]
+Directed rounding gives the successive lower bounds
+$.607958$, $.613724$, $.615410$, $.615898$ and $.616039$. Taking $y=.825$ in
+\eqref{kw:visit-upper} one last time gives $O_i<.101$. These inequalities justify the
+initial pentagon box and its five double-visit rows.
+
+\paragraph{The remaining pentagon children.}
+For a rim deletion, suppressing its two formerly cubic endpoints
+gives two marked replacement edges. They are disjoint because a
+shared neighbour before deletion would give a triangle. On a
+nontrivial SPQR path the two marks belong to the two end torsos,
+by Section~\ref{kw:marked-deletion}. The remaining four pentagon
+edges bound the sum of their actual distances to the seams by four.
+Here is the finite cap test used with this observation. For an end
+torso, try every virtual edge and every specified subdivision mark
+or retained private vertex. Expand the marked edge if present.
+Reject a chart if an entirely real triangle survives, or if an
+entirely real square has two vertices that must still be cubic in
+the parent. One can treat both poles as high and allow the original
+degree increase at a retained mark. All private unmarked degrees
+are their ordinary torso degrees. On ranks three and four this
+leaves no end. On rank five the six possible charts when a cubic
+pentagon is permitted are marked edges at distance three. Their
+reserve is at least $.1408937296032$. For rank six with marked
+distance at most one the reserve is at least $.2790156802220$.
+Two rank-five ends would require length six. A rank-five end with
+a rank-six end forces the latter to have distance at most one, so
+the two actual reserves apply. With an end of rank at least seven,
+add its reserve of at least $5g$ to the rank-five bound. Two ends
+of rank at least six give $8g$. These give the required bound
+$D(9)$ in all cases, subject to using the individually accounted
+exceptional constituents of the induction. For a singleton torso of rank nine, the exceptional
+15-vertex graph has the triangle $(0,3,14)$, whose vertices $0,3$
+are cubic in the child. The two marked edges are vertex-disjoint,
+so the triangle contains at most one. With no marked edge it
+survives, and with one it becomes a square through the new cubic
+vertex and an old cubic vertex. The exceptional wheels $W_9,W_{10},W_{11}$
+have more than four triangles, while two marked edges hit at most
+four. None of these restorations gives a parent in the pentagon case.
+
+If a rank-nine singleton torso has a proper three-edge split,
+every leaf $K_4$ of the decomposition would expose a triangle on
+three old cubic vertices. The same marking argument excludes such a
+leaf. Thus there are at least two leaf atoms of rank at least four.
+Since the total atom rank minus two per atom is seven, each of these
+leaves has rank at most seven. The rank-four through rank-seven
+finite prime witnesses give each leaf an extra reserve of at least
+$.024$ above $g(r_{\rm atom}-2)$. The rank-specific minima are from
+the finite prime reserves. Since $7g+2(.024)>D(9)$, the reserves suffice. This pays the composite singleton.
+Every other prime singleton of rank nine is strong by the census.
+
+For contraction of a rim edge $uv$, both endpoints are cubic. If its
+quotient is 3-connected then it is a kernel of the same rank and
+smaller order. Indeed an edge cut lifts across the contraction with
+its size and the ranks of its two shores preserved. A singleton
+exceptional wheel could only have all its triangles through the
+merged vertex $M$, whose degree is four. Otherwise each separator
+$\{M,w\}$ splits the four arms into two components, each with one
+arm from $u$ and one from $v$. This follows by deleting either
+$u,w$ or $v,w$ in the parent. In particular there is no edge $Mw$.
+The two end torsos are rigid, and their strict interiors each have
+one arm from either side. An end torso has exactly the two real
+arms at $M$ and the virtual seam $Mw$, so its skeleton degree at
+$M$ is three. A real torso triangle avoiding the seam would either
+survive in the parent or, at $M$, expand to a square through the
+two original cubic vertices $u,v$. A real torso square avoiding $M$
+with two private cubic vertices would survive as a forbidden low
+square. The 1, 3 and 11 simple 3-connected torsos of ranks three,
+four and five, tested on every possible seam with $d(M)=3$, all
+fail these necessary conditions. Thus both ends have rank at least
+six. Their total rank mass is at least eight. This pays the required
+reserve, with any exceptional constituent assigned its individual
+certified reserve. Hence every single contraction called by the
+pentagon rows either gives a smaller prime in the induction or
+has a source supplied by the two ends.
+
+\paragraph{Checking the affine contradictions.}
+In the adjacent square use $b_{\min}=1.62046$ and in the other two
+cases use $b_{\min}=1.6$. These are lower bounds for $b$ at the
+present price. From the inequalities above, $q\in[.06,1/2]$ and
+$z_i\in[.455,4]$ suffice for either square, and $q\in[.14,1/2]$,
+$z_i\in[.616,4]$ for the pentagon. The upper bound on each $z_i$
+uses $q\ge b\prod_jz_j$ and the lower bounds on the other factors.
+Set $Y_i=\ln z_i$, so $-1\le Y_i\le2$. On each subbox use interval
+endpoints in \eqref{kw:delete-row}--\eqref{kw:switch-row}, the opposite-square partial-arc rows and
+the tangent bound, in the direction that enlarges the feasible set.
+For example the coefficients in the row for an arc are
+$q_{\max}X_I-b_{\min}(\prod_{i\in I}u_i)^2X_{R\setminus I}\ge0$.
+In the partial-arc row the same lower coefficient can be used in
+front of the difference of the good and bad bounds. When this
+difference is negative the row follows already from nonnegativity.
+
+Each resulting row is of the form $B_j(X,Y)\ge0$. For a proposed
+coordinate lower bound or contradiction with objective $T$, supply
+nonnegative rational multipliers $\lambda_j$. Minimize the affine
+form $T-\sum_j\lambda_j B_j$ over $0\le X_m\le1$ and
+$-1\le Y_i\le2$ by choosing the endpoint dictated by each
+coefficient sign. This certifies a lower bound for $T$ on the
+smaller feasible region. A strictly positive result with $T=0$
+closes that subbox. Refinements of a coordinate use the same rule
+before splitting its interval into two closed intervals whose union
+is the original. On each of the three resulting covers the rational multipliers give
+a strictly positive lower bound for the zero objective in every leaf.
+Thus the hypothesized parent with
+$\Psi(G)<sr$ belongs to no leaf.
+
 \section{The mixed degree case}
 Assume that the parent has no triangle, no square with at least two
 original cubic vertices, and no all-cubic pentagon. There is no upper
@@ -306,41 +1156,53 @@ such vertices of $Q$. Two centres cannot share two such neighbours:
 they would give a square with two cubic corners. The omitted third
 edge of a two-arm centre can only relax the forbidden-cycle test.
 
-The resulting rim degree words have letters $3,4,H$ of capacities
-$1,2,3$. Charge each selected chord or exterior centre to its incident
-ports. The port inequalities settle the strong estimate for lengths
-at least 33 and the weak estimate for lengths at least 16. For
-shorter lengths the source takes words up to rotation and reflection,
-and lists all possible chords and all two- or three-arm centres on
-eligible neighbours. It adds them in increasing index order. Each
-admissible set has a unique such enumeration; creating a forbidden
-short cycle or exceeding a port capacity permanently rules out that
-extension. Pruning by an upper bound on additional charges allows the
-endpoints to choose independently, which only increases that bound.
+The sampled rim has letters $3,4,H$ and capacities $1,2,3$. Write
+$\widehat\Phi$ for its total vertex allowance less the charges for its
+chords and centres, with the allowances $\beta_d$, charges $g_{de},E_{ij}$
+and pentagon correction $\Delta I_5$ defined in Section~\ref{kw:mixed-estimate}.
+If $\ell_d$ counts the letters, the two finite comparisons give
+\[
+ \widehat\Phi+\Delta I_5+(11/250)\ell_3+(33/1000)\ell_4\ge1,
+ \qquad \widehat\Phi+\Delta I_5\ge1
+\]
+where the second inequality requires the attachment tests below at every
+stage of the construction. For the long rims assign port prices
+$(p_3,p_4,p_H)=(17/125,147/1000,1/200)$. Direct substitution gives
+$g_{de}\le p_d+p_e$ and $E_{ij}\le ip_3+jp_4$. Thus each vertex
+retains at least $\beta_d-\operatorname{cap}_d p_d$. Multiplying the
+smallest retained amount by $33$ gives more than one. With the stated
+cubic and quartic corrections the corresponding bound already exceeds one
+at length $16$.
 
-The strong search uses an additional condition on every prefix of a
-hypothetical deficient configuration. When its complement contains at
-least two vertices, 3-connectivity forces three different attachment
-vertices in the prefix. If the rim has no $H$ vertex, a cyclic
-complement has at least four outgoing edges; a forest complement of
-$v\ge2$ vertices and $c\ge1$ components has at least $v+2c\ge4$.
-A degree-$H$ vertex is allowed to attach to the complement even when
-its three sampled ports have been used. The finite search has 216
-strong and 193 weak rim degree words, and visits respectively
-16,614 and 4,625 nodes when testing the chord and exterior-centre
-choices. A five-cycle with four cubic vertices and one quartic
+For each shorter rim word up to rotation and reflection, consider all
+chords and all two- or three-arm centres on eligible neighbours. In a
+fixed ordering each subset has a unique increasing sequence. Exceeding
+a capacity or creating a forbidden short cycle persists under extension.
+An upper bound for further charges is obtained by dividing each
+candidate charge equally among its incident ports and allowing each
+vertex to choose its largest remaining shares independently.
+
+For the second inequality, at each stage take the rim and the centres
+chosen so far. If at least two vertices of the physical graph lie
+outside this set, three distinct vertices inside must attach to its
+complement by 3-connectivity. If the rim has no $H$ vertex, there must
+also be at least four outgoing edges: a cyclic complement gives a
+proper cut, and a forest of $v\ge2$ vertices and $c\ge1$ components
+has at least $v+2c\ge4$ outgoing edges. Available attachment vertices
+are rim vertices with spare capacity, high rim vertices, and centres
+with just two selected arms. A degree-$H$ vertex is allowed to attach to the complement even when
+its three sampled ports have been used. A five-cycle with four cubic vertices and one quartic
 vertex receives a correction. It uses two cubic--quartic rim edges,
 so its total weighted correction can be charged once by unit edge
 loads.
-\locator{\src{lemmas/mixed-degree-source.md}, original CKPT05
-technical appendix, \S\S\,1--2 (the geometry and enumeration are in \S\,2).}
 
-\clearpage
-\section{The mixed estimate and its source parameters}
-Let $S(w)=\sum_Q\F(w_Q)$. Each actual edge deletion has a witness
-$w^e$ with full edge loads and character constraints.
-View it on the parent by assigning zero to cycles that use $e$.
-Then $w=(m-1)^{-1}\sum_e w^e$ has unit load on each edge. The cap
+\section{The entropy estimate for the mixed degree case}\label{kw:mixed-estimate}
+Let $n=|V(G)|$, $m=|E(G)|$, $N=m-1$ and $S(w)=\sum_Q\F(w_Q)$.
+Each actual edge deletion has a witness $w^e$ with full edge loads
+and character constraints. Lift cycles through any suppressed
+degree-two vertices and put $w_Q^e=0$ for cycles using $e$.
+Define $w_Q=N^{-1}\sum_e w_Q^e$. Each edge receives unit load in the
+$N$ deletions that retain it, hence also in $w$. The cap
 also holds: a cycle of length at least three occurs in at most
 $m-3$ deletions. For a nonzero character its restriction can vanish
 on at most one deletion cycle space: the annihilator of that
@@ -350,27 +1212,181 @@ and distinct edges have distinct nonzero characters in a
 one. These facts allow the logarithmic comparison to be made on
 actual parent cycles.
 
-Write $a=\kappa/\ln2$. The source assigns positive reference
-weights to the pairs $(Q,e)$ with $e\notin Q$, including terms for
-actual chords and exterior cubic neighbours. Applying the log-sum
-inequality to the deleted weights and separating the linear part of
-$\F$ gives the averaged gain. With $n$ parent vertices, the cited
-local inequalities give
+\paragraph{The entropy inequality.}
+Write $a=\kappa/\ln 2$. For each $e\notin Q$ choose a reference
+weight $r_Q(e)>0$. Set $Z_Q=\sum_{e\notin Q}r_Q(e)$ and
+$L_e=\sum_{Q:e\notin Q}w_Q^e\ln r_Q(e)$.
+For $u\ge0$, $w>0$, $R>0$, the inequality $x\ln x\ge x-1$
+at $x=u/(wR)$ gives
 \[
- (m-1)S(w)-\sum_e S(w^e)>sn-aD,                                \tag{2}
+                u\ln(u/w)\ge u\ln R+u-wR .
 \]
-where $D$ is the total positive shortfall of the sampled cycle
-charges, weighted by $w_Q$. For $n\le20$, the weak per-cycle bound
-and $\sum_{Q\ni v}w_Q=\deg(v)/2$ give
-$D\le(33/500)(n_3+n_4)\le33/25$. For $n\ge21$ a deficient
-sample must cover all vertices or leave at most one exterior
-degree-three vertex. A deficient sample with a high vertex is excluded by the
-port charge at this order. In the remaining case the graph has
-maximum degree four, and every exterior centre uses at least two
-active ports. Hence each potentially deficient cycle has length at
-least $(n-1)/2$. Its total possible weight, summed over such cycles,
-is at most $2m/(n-1)\le 4n/(n-1)\le21/5$.
-With the per-cycle charge in \S\,4 of the mixed source this gives $D\le93867414669/125000000000<33/25$.
+Apply this with $(u,w,R)=(w_Q^e,w_Q,r_Q(e))$ and sum.
+Since $\sum_e w_Q^e=Nw_Q$, the linear terms of $\F$ cancel, and
+cycles with $w_Q=0$ contribute zero. Thus
+\[
+ \frac{NS(w)-\sum_e S(w^e)}a
+ \ge \sum_e L_e+\sum_Q w_Q(N-Z_Q).
+\]
+
+\paragraph{Reference weights and their total.}
+All degrees refer to $G$. Use the exact decimals
+$u_3=.702666$, $u_4=.462475$, $u_d=3/[10(d-2)]$ for $d\ge5$,
+$t_3=.060023$ and $t_4=.041009$. For $k=3,4$ write
+$U_k=1+2t_k$, $V_k=1+t_k$, $I_k=1+t_k/(11/10)$, and set
+\[
+ \begin{aligned}
+ A_{ij}&=(U_3^iU_4^j-1)/2,\\
+ X_{ij}&=10^{-12}\left\lceil10^{12}(1+u_3)
+                       \bigl(\sqrt{U_3^iU_4^j}-1\bigr)\right\rceil,\\
+ Y_{ij}&=(1+u_4)(V_3^iV_4^j-1) \qquad(i+j\le2).
+ \end{aligned}
+\]
+For $e=xy\notin Q$ start $r_Q(e)$ at the product of
+$1+u_{\deg v}{\bf1}_{v\in Q}$ over $v=x,y$. For each exterior
+cubic endpoint $z$ let $i,j$ count its cubic and quartic neighbours
+on $Q$. Add $X_{i-1,j}$ if the other end of $e$ is a cubic vertex of
+$Q$, $Y_{i,j-1}$ if it is a quartic vertex of $Q$, and $A_{ij}$
+otherwise. Both exterior cubic endpoints may contribute on the same
+edge. All references are at least one.
+
+Put $b_k=2t_k$ and write $K_k(Q)$ for the number of edges from
+exterior cubic vertices to degree-$k$ vertices of $Q$.
+The excess contribution of an exterior cubic centre of type $(i,j)$ is
+\[
+ E_{ij}=iX_{i-1,j}+jY_{i,j-1}+(3-i-j)A_{ij}-i b_3-j b_4,
+\]
+omitting zero-coefficient terms. It vanishes for $i+j\le1$.
+Expanding the endpoint products and then summing the centre
+contributions gives
+\[
+ \begin{aligned}
+ Z_Q={}&m-|Q|+\sum_{v\in Q}(d_v-2)u_{d_v}
+       +\sum_{xy\ {\rm chord}}u_{d_x}u_{d_y}\\
+      &+b_3K_3(Q)+b_4K_4(Q)+\sum_{\rm centres}E_{ij},
+ \end{aligned}
+\]
+where $d_v=\deg v$. Let $m_{ij}$ count edges of type $ij$ and
+$J_{ij}$ count chords of that type with weight $w_Q$.
+Unit edge loads give $\sum_{Q\ni v}w_Q=d_v/2$.
+On a $33$ edge, sum the two endpoint indicators and subtract twice
+the rim-edge and chord indicators. On a $34$ edge use the quartic
+endpoint and subtract the rim-edge and chord indicators once.
+Consequently $\sum_Q w_Q K_3(Q)=m_{33}-2J_{33}$ and
+$\sum_Q w_Q K_4(Q)=m_{34}-J_{34}$.
+The effective chord charges are therefore $g_{33}=u_3^2-2b_3$,
+$g_{34}=u_3u_4-b_4$, and $g_{ij}=u_i u_j$ otherwise.
+
+Set $\beta_3=.167884$, $\beta_4=.325067$, and
+$\beta_d=\beta_H=1-4\beta_3$ for $d\ge5$. Write
+$\Delta=\beta_H-\beta_4$ and $\eta_d=1-(d-2)u_d-\beta_d$.
+For the port sample described above let $\widehat\Phi_Q$ be the sum
+of $\beta_{d_v}$ on the rim less the sampled chord and centre
+charges. A retained high port uses $1/10$ in its chord charge.
+The expected charge is the original one, by the port selection
+probabilities. Let $I_5(Q)$ indicate a pentagon with four cubic
+vertices and one quartic vertex, and define
+\[
+ D=\sum_Q w_Q\,{\mathbb E}
+       \bigl[(1-\widehat\Phi_Q-\Delta I_5(Q))_+\bigr].
+\]
+Thus $\sum_Q w_Q({\mathbb E}\widehat\Phi_Q-1)
+\ge-D-\Delta\sum_Qw_Q I_5(Q)$. Each indicated pentagon contains
+two $34$ rim edges, so $2\sum_Qw_Q I_5(Q)\le m_{34}$. Substituting
+in the expansion of $Z_Q$ yields
+\[
+ \sum_Q w_Q(N-Z_Q)\ge
+ \sum_v(d_v/2)\eta_{d_v}-b_3m_{33}-(b_4+\Delta/2)m_{34}-D.
+\]
+
+\paragraph{Local logarithmic budgets.}
+For an edge $e=xy$ define
+\[
+ B_e=L_e+\tfrac12(\eta_{d_x}+\eta_{d_y})
+      -b_3{\bf1}_{33}(e)-(b_4+\Delta/2){\bf1}_{34}(e).
+\]
+Here are the local checks used to obtain $\sum_e B_e>sn/a$.
+Write $a_0=\beta/\ln2$. For $k=3,4$ put
+$h_k(3)=\frac12\ln U_k$, $h_k(4)=\ln V_k$, and
+$h_k(d)=\ln I_k$ for $d\ge5$. If a cubic endpoint $x$ of $e$ has
+$c_3,c_4$ other neighbours of degree three and four, its contribution
+beyond the endpoint logarithms is at least
+$c_3 h_3(d_y)/2+c_4 h_4(d_y)$. More explicitly,
+\[
+ L_e\ \ge\ \sum_{v\in e}\frac{d_v-1}{2}\ln(1+u_{d_v})
+   +\sum_{\substack{x\in e\\d_x=3}}
+       \bigl(c_3 h_3(d_y)/2+c_4 h_4(d_y)\bigr),
+       \qquad \{y\}=e\setminus\{x\}.
+\]
+Indeed the endpoint incidence in $G-e$ has weight $(d_v-1)/2$.
+When its cubic endpoint $x$ lies on a cycle, both surviving arms
+must be used. For each cubic or quartic neighbour the mass of cycles
+containing the neighbour but missing $x$ is respectively $1/2$ or $1$,
+by subtracting the incidence mass of $x$. A high neighbour contributes
+zero when tested by incidence of its arm. The reference factors for
+these increments are checked on the two residual arms at each cubic
+end: for a $33$ edge there are seven states per end (on the cycle,
+or exterior with $i+j\le2$). For a $34$ or $3d$ edge there are six
+exterior counts and two states of the other end. For $d\ge5$ the
+inequality $1+u_d+A_{ij}\ge(1+u_d)I_3^iI_4^j$ is weakest at
+$u_d=1/10$. When neither end is cubic the displayed bound is exact.
+
+To sum these bounds, subtract $(2/d_x+2/d_y)/a_0$ from each
+$B_e$. A high endpoint has its smallest lower bound at degree five:
+with $z=d-2\ge3$ and $h=3/10$, the degree-dependent part is
+$(z+1)\ln(1+h/z)/2-2/[a_0(z+2)]$. Its derivative is at least
+$2/[a_0(z+2)^2]-h/[2z(z+h)]>0$, using $a_0<6/5$.
+Allocate each $33$ edge's base bound equally to its two cubic ends,
+and each $34$ or $3d$ base bound to its cubic end. The neighbour
+increments stay at the end that generated them. The ten triples
+$(c_3,c_4,c_H)$ of neighbour counts at a cubic vertex, now summing
+to three, have total lower bound $>2147371539/10^{14}$ each;
+each remaining edge type $44,4H,HH$ contributes
+$>223017629/(2\cdot10^{13})$. These finite comparisons use the
+above constants and the first 24 terms of
+$\ln x=2\sum_{j\ge0} ((x-1)/(x+1))^{2j+1}/(2j+1)$ with its
+geometric tail bound. Since
+$\sum_{xy\in E}(2/d_x+2/d_y)=2n$ and $2/a_0=s/a$, summation gives
+$a\sum_e B_e>sn$. Combining this local estimate with the two
+preceding inequalities proves
+\[
+ NS(w)-\sum_e S(w^e) \ \ge\ a\left(\sum_e B_e-D\right)
+       \ >\ sn-aD.                                               \tag{11}\label{kw:mixed-gain}
+\]
+\paragraph{The total geometric deficit.}
+Write $\ell_j(Q)$ and $n_j$ for the numbers of degree-$j$ vertices
+on $Q$ and in $G$, respectively. The weak port bound gives a deficit
+of at most $(11/250)\ell_3+(33/1000)\ell_4$ per sample. Since
+$\sum_{Q\ni v}w_Q=d_v/2$, this gives
+$D\le(33/500)(n_3+n_4)\le33/25$ for $n\le20$.
+
+For $n\ge21$ let $F$ consist of the rim and the exterior centres
+retained in a sample with positive deficit. The attachment tests
+in the preceding section give $|F|\ge n-1$. With a high rim vertex,
+even one exterior vertex would satisfy the three-attachment test;
+hence $|F|=n$ in that case. Without a high rim vertex, a single
+exterior vertex of degree at least four would also satisfy the
+four-edge test. Thus a single exterior vertex must be cubic.
+To bound the deficit, assign prices $p_3=g_{33}/2$,
+$p_4=g_{34}-p_3$, $p_H=1/200$ to the sampled ports. Every chord
+charge is covered by its two prices. Each rim vertex retains
+$\beta_d-\operatorname{cap}_d p_d$, with capacities $1,2,3$;
+each centre retains $i p_3+j p_4-E_{ij}$. The minimum of these
+three vertex and seven centre values is
+$A_*=\beta_3-p_3=20530123111/500000000000$, and the high vertex
+value exceeds $313/1000$. A high rim vertex would therefore give
+$\widehat\Phi_Q\ge(n-1)A_*+313/1000>1$.
+
+In the remaining case $G$ has maximum degree four and
+$\widehat\Phi_Q\ge(n-1)A_*$. Each exterior centre uses at least
+two rim ports and each rim vertex has at most two, so
+$2|Q|\ge |F|\ge n-1$. As $\sum_Q w_Q |Q|=m$, the total weight of
+potentially deficient cycles is at most
+$2m/(n-1)\le4n/(n-1)\le21/5$. Taking the largest bound on a single
+positive deficit, at $n=21$, gives
+\[
+ D\le (21/5)(1-20 A_*)=93867414669/125000000000<33/25 .
+\]
 
 At the parameters of the present assertion the cap and deletion
 analysis gives $S(w^e)\ge s(r-1)$ for every edge in this mixed
@@ -378,70 +1394,23 @@ case, including child rank nine. In the two-cap comparison the
 mixed rank-five end has $\Gamma\ge0.1824934567346$, with deletion
 surplus exceeding $0.003201749692$. The marked wheel and other
 rank-nine exceptions have the forbidden triangle or square described
-in the preceding pentagon reduction. It is these exclusions and the
+in the preceding pentagon reduction. For a composite singleton of
+rank nine, the two-leaf argument in Section~\ref{kw:ring-rows}
+applies under the same forbidden triangle and low-square hypotheses.
+It is these exclusions and the
 cap estimates that establish the deletion premise in this case.
-Since $r=m-n+1$, (2) yields
+Since $r=m-n+1$, \eqref{kw:mixed-gain} yields
 \[
  (m-1)\bigl(\Psi(G)-sr\bigr)> s-aD
  \ \ge\frac{3398}{1557}-\frac{1699}{2000\ln2}\frac{33}{25}
  \ >0.564650398083 .
 \]
-The mixed source first used $\kappa=0.845$. Its port geometry is independent of the structural coefficient, and
-the normalized local comparisons use $s/a=2\ln2/\beta$,
-which has the same value here. The later nontriangle note records the
-revaluation of the unscaled deletion bounds at $\kappa=0.8495$.
-The child scores in (2) use this latter coefficient.
-\locator{\src{lemmas/mixed-degree-source.md}, \S\S\,3--5, from the
-\href{https://docs.google.com/document/d/1SPIWSE3bMjo24Qod8B1yFoVukceaDAL6/edit}{original CKPT05 technical appendix};
-\src{lemmas/05_same_price_p5_and_mixed.md}, on full-strength deletions, the marked cap estimates and the rank-nine exceptions;
-\src{scope/independent_nontriangle.md}, final mixed and pentagon estimates.}
-
-\clearpage
-\section{Reading the source and replaying its finite checks}
-The three synthesis notes in \src{scope/} give the dependency list,
-the triangle argument, and the nontriangle argument. Their original
-working status is preserved in the archive. The seven detailed
-triangle notes in \src{lemmas/} give the low-rank degree elimination,
-the high-rank fans and the two-gap estimates. The excerpts in
-\src{census/} identify the earlier construction of the graph lists.
-For the mixed case, the original geometric section and its entropy
-calculation appear together in \src{lemmas/mixed-degree-source.md}.
-
-\begin{center}
-\begin{tabular}{@{}p{.23\linewidth}p{.69\linewidth}@{}}
-\toprule
-Replay entries & Structural data checked\\
-\midrule
-2--9, 23 & Low-rank labels and reserves, rank-nine same-weight
-transfer, named exceptions and exceptional wheel restorations.\\[3pt]
-10--16, 24--29 & Adjacent and opposite cubic square corners, marked
-deletions, contractions and the remaining small profiles.\\[3pt]
-17--19, 30--31 & Pentagon comparisons, marked caps in the pentagon
-and mixed cases, and the mixed chart computation.\\[3pt]
-20--21, 32--45 & Short- and zero-gap tails, three triangle means,
-apex ties, wheels, one-piece fans and two-gap partition.\\[3pt]
-46--57 & Weak-piece lists, low-rank restored parents, exceptional
-degree triples, bounded two-gap cases and the degree elimination.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-From the extracted two-state certificate directory, the first command
-below prints the 57 entry names with their exact scopes. The second
-runs the upstream checks serially. The last checks the article's
-two-state labels on the 8,036 catalogue graphs and the integral bound.
-\begin{verbatim}
-python3 -I -S -B kernel-replay.pyz --manifest
-python3 -I -S -B kernel-replay.pyz --jobs 1
-python3 -I -S -B verify.py
-\end{verbatim}
-
-The numerical replay assumes the supplied graph catalogues. Exhaustion
-of isomorphism classes comes from the census construction in \S\,2.
-Application of the finite inequalities to arbitrary kernels uses the
-separation, restoration and geometric coverage arguments in \S\S\,3--7.
-In particular, the earlier triangle-deletion and marked-square lemmas
-enter at the steps cited there. This companion provides a readable
-account of those dependencies and the recorded checks. The proofs of the earlier structural lemmas are used as cited.
+This completes the induction for \eqref{kw:weight-bound}. Section~2
+supplies the rank-nine base outside the two named exceptions.
+At each subsequent rank, the triangle, square and pentagon reductions
+apply in that order, and \eqref{kw:mixed-gain} treats every remaining
+kernel. Deletions lower the rank and contractions at fixed rank lower
+the number of vertices. The two exceptional wheels use the direct
+labels of Appendix~B when applying the price to the whole graph.
 
 \end{document}

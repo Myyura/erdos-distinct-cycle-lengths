@@ -2,30 +2,84 @@
 
 This directory accompanies the revised article *The asymptotic constant in Erdős’s problem on distinct cycle lengths*, by Zhe Zhang, Zekun Wang and Renwen Tian. The [theorem index](../lean/REVISED.md) uses the numbering of the manuscript with the prescribed-order big-O bound. It lists the hypotheses of the two numerical deductions in Section 7. [Lean sources](../lean/DistinctCycleLengths/) · [Axiom audit](../lean/Audit.lean)
 
-## Reproducing the results
+The [Appendix C offprint](kernel-weights.pdf) and its [standalone TeX source](kernel-weights.tex) give the structural proof used in Corollary 7.2. The identical text is part of Appendix C in the accompanying supplementary material.
 
-Reference [15] links to a fixed revision on the `lean/revised-paper` branch. To obtain the sources, clone that branch, then check out the revision printed in [15].
+## Reproducing the finite computations
 
-```sh
-git clone --branch lean/revised-paper https://github.com/Myyura/erdos-distinct-cycle-lengths.git
-cd erdos-distinct-cycle-lengths
-```
-
-From `asymptotic-constant/verification/`, with Python 3.10 or later, run
+Use the repository revision printed in reference [15]. Run the commands below from `asymptotic-constant/verification/` with Python 3.10 or later. The graph tables, rational parameters and witness distributions are included. [Repository branch archive](https://github.com/Myyura/erdos-distinct-cycle-lengths/archive/refs/heads/lean/revised-paper.zip) · [All inputs](inputs/)
 
 ```sh
 python3 -I -S -B verify_numerics.py
+python3 -I -S -B verify_two_gap_fans.py
 ```
 
-The script reads the printed nine-row table, then checks the lower and upper certificates in separate temporary directories. The graph data, exact parameters, source notes, and upstream replay are in [inputs/](inputs/). The entry point checks the archive digests and compares the readable Python sources below against the copies that run.
+The first command checks the five-graph table and both numerical bounds in Section 7. It checks both ZIP digests, extracts each archive to a separate temporary directory and compares the Python files it runs against the published sources. The second command replays the revised two-gap calculation of Appendix C. [Section 6 and Section 7 output](results/revised-numerics.txt) · [Two-gap output](results/revised-two-gap-fans.txt)
 
-| Result | Reproduction and scope |
+| Article location | Download and source | What is checked |
+|---|---|---|
+| §6, five graphs | [Printed table](inputs/five-graph-table.tex) · [Verifier](verify_five_graphs.py) | Edge subsets forming cycles, the nine scaling intervals, their superposed densities and exact profit. |
+| Proposition 7.1 and Appendix A | [Packing archive](inputs/packing-certificate.zip) · [Readable Python sources](certificates/packing/) | Physical graph laws, the upper cycle density and the rational bounds for capacity, demand, supply and profit. |
+| Corollary 7.2 and Appendix B | [Two-state archive](inputs/two-state-certificate.zip) · [Readable Python sources](certificates/two-state/) | Unit expected edge loads, mean intercepts, products of the two-state labels and an upper bound on the price integral. |
+| Appendix C, finite kernel catalogue | [Independent census archive](inputs/kernel-census.zip) | Equality of the generated and certified sets of graph isomorphism classes, at each rank and order. |
+| Appendix C, two rigid pieces | [Two-gap verifier](verify_two_gap_fans.py) · [Two-state input](inputs/two-state-certificate.zip) | Feasible weights on actual cycles of each prime fan in the required rank and gap ranges. |
+
+The first two certificate archives can also be run independently. Extract the chosen ZIP, change to its `packing-certificate/` or `two-state-certificate/` directory, and run `python3 -I -S -B verify.py`. Each contains its own data and entry point.
+
+### Five graphs and the packing lower bound
+
+For the five-graph example, the verifier sums the jumps at all 25 distinct endpoints. The 24 bounded intervals have maximum density one. The first two attain one and the remaining intervals have density at most 1144/1149. The density vanishes above 81/25. The rank and cost give the exact profit 70379887/28725000. [Five-graph verifier](verify_five_graphs.py)
+
+For Appendix A, `fixed.py` reconstructs 969 fixed graph laws. The joint edge lengths determine each cycle marginal, including multiplicities. The quadratic envelopes give 49,052 integration breakpoints and 15,365 capacity cells. The 3,150 additional laws account for 937,833 cycle occurrences. With contributions rounded up to multiples of 10⁻²³, all cells satisfy capacity and the minimum remaining capacity is 19685128160025/10²³. Profit and freed demand are rounded down, and occupation of the supply interval is rounded up. The resulting lower bound is **C > 1.575237708669818346654938**. [Fixed layer](certificates/packing/fixed.py) · [Moving layer](certificates/packing/moving.py) · [Complete packing archive](inputs/packing-certificate.zip)
+
+### Two-state upper bound
+
+The finite metric catalogue contains the 8,032 kernels at ranks three through eight and four exceptions. The verifier uses diagonal interpolation on 8,000 entries and explicit distributions on actual cycles for 36. The area calculation retains 805 products, including the empty product, and 72 points on the upper hull. It sums the area between each exposed line and the common exponential, adding an upper bound on the discarded small-slope contribution. The resulting bound **∫ q ≤ 2.4856437801652563 < (1.57659245849)²** gives the stated upper bound when combined with the gluing and irreducible-kernel proofs in Appendices B and C of the supplementary material. [Diagonal witnesses](certificates/two-state/diagonal.py) · [Two-state checks](certificates/two-state/two_state.py) · [Directed integration](certificates/two-state/integration.py) · [Parameters](inputs/two-state-parameters.json)
+
+### Independent kernel census
+
+The census requires a C++17 compiler and the nauty programs `geng` and `labelg`. With them on the search path, run
+
+```sh
+unzip -q inputs/kernel-census.zip
+python3 -I -S -B kernel-census/verify-census.py inputs/two-state-certificate.zip
+```
+
+Alternatively, pass `--nauty-dir /path/to/nauty2_9_3`. For every admissible order the program generates simple biconnected graphs, tests deletion of every vertex pair and excludes nontrivial three-edge cuts. Canonical labelling compares the survivors with the graphs read from the actual certificate rows, including all 83 rank-nine packets. Both sets were duplicate-free and identical at every order. The totals by rank 3 through 9 were 1, 2, 8, 49, 484, 7,488 and 156,068, or **164,100 classes** in all. The archive includes the per-order receipt, two earlier ear-augmentation checks and their input graphs. [Census archive](inputs/kernel-census.zip) · [nauty](https://pallini.di.uniroma1.it/)
+
+For the rank-nine score, entry 5 of the upstream archive reconstructs the cycle weights for each graph from the 83 compressed witness packets. It tests simplicity of each support, all edge loads, the cap and all 511 nontrivial character inequalities. Its lower score surplus on the 156,066 ordinary graphs at coefficient 849/1000 is at least 17084222678/10¹². At 1699/2000 the same weights give surplus greater than 0.00453 by the coefficient identity in Appendix C, Section 2. [Replay receipt](results/revised-kernel-replay.json)
+
+### Two-gap fans and the upstream checks
+
+In the high-rank triangle case the remaining core pairs are two copies of K₃,₃ at ranks 17–29, or K₃,₃ and W₄ at ranks 17–21. The supplementary material proves the rank identity r = 6 + h + k + t for the two gap lengths h ≤ k and the number t of retained terminal spokes. It reduces the extension beyond the original finite list to a zero gap and a second gap of length 21, 22 or 23. The verifier reads five SHA-256-pinned inputs from the two-state archive and reconstructs the physical edge loads and rational cycle weights with the original finite algorithm. [Two-gap verifier](verify_two_gap_fans.py)
+
+| Finite comparison | Oriented proposals | Prime charts | Minimum directed surplus, in units of 10⁻¹⁵ |
+|---|---:|---:|---:|
+| Original bounded range | 3,938 | 2,634 | 32,533,578,794,561 |
+| Additional zero-gap cases | 29 | 16 | 40,280,945,781,917 |
+| Complete two-piece family | 3,967 | 2,650 | 32,533,578,794,561 |
+
+The additional prime charts comprise four with a direct edge and twelve with an identified terminal. To run just this extension, use `python3 -I -S -B verify_two_gap_fans.py --long-only`. The complete run appears in the [two-gap output](results/revised-two-gap-fans.txt).
+
+The underlying two-state archive also contains the original 57 independent and author-supplied commands. Run `python3 -I -S -B verify_numerics.py --kernel-replay` to execute them serially. In the extracted two-state directory, `python3 -I -S -B kernel-replay.pyz --manifest` prints each command and its precise scope. The older long-gap comparisons remain available there. The current two-piece proof uses the bounded ranges above. The mathematical reductions from arbitrary kernels to these finite tests are in Appendix C. [Original 57-command receipt and scope of each test](results/revised-kernel-replay.json)
+
+| Upstream entries | Subject |
 |---|---|
-| §6, five graphs | [Verifier](verify_five_graphs.py) and [article table](inputs/five-graph-table.tex). All 24 length intervals satisfy capacity, and the rational profit is 70379887/28725000. |
-| Proposition 7.1 | [Packing scripts](certificates/packing/). Reconstruct the metric edge laws, their cycle densities and the integration ledger. The 969 fixed laws and 3,150 further laws give the strict lower bound 1.575237708669818346654938. |
-| Corollary 7.2 | [Two-state scripts](certificates/two-state/). Check 8,036 catalogue entries and the upper area bound 2.4856437801652563. The passage to every irreducible kernel uses the classification and induction described in [Cycle weights on irreducible kernels (PDF)](kernel-weights.pdf). The [source](kernel-weights.tex) and the original case analyses in the two-state archive identify the supporting mathematical arguments. |
+| 1, 22 | Upstream single-state envelope and area. Appendix B uses the separate two-state calculation. |
+| 2–9, 23 | Low-rank labels, rank-nine transfers, exception graphs and wheel restorations. |
+| 10–16, 24–29 | Square deletion and contraction, actual restorations and the remaining profiles. |
+| 17–19, 30–31 | Cubic pentagons, marked caps, and the mixed-degree inequalities. |
+| 20–21, 32–45 | Earlier long-gap estimates, triangle means, apex ties, wheels and fan reductions. |
+| 46–57 | Weak pieces, finite restored parents, exceptional degree triples, bounded fans and degree elimination. |
 
-To run the 57 upstream finite checks as well, use `python3 -I -S -B verify_numerics.py --kernel-replay`. They run serially. The [manuscript numerical replay](results/revised-numerics.txt) records the two bounds. The [upstream replay receipt](results/revised-kernel-replay.json) records each of the 57 exit codes and the upstream scope statement. The [Lean data generators](.) produce the finite witnesses consumed by the kernel. The Python results and the hypotheses of the corresponding Lean declarations are reported separately in the theorem index.
+Several local comparisons in Appendix C can be located directly in the JSON receipt by entry number.
+
+| Appendix C comparison | Entries | Recorded finite calculation |
+|---|---:|---|
+| Adjacent and opposite sides of a square | 10–11 | The two partitions have 23 and 79 leaves. The certified minimum margins are respectively 68,537,819 and 9,640,850 in units of 10⁻¹². |
+| Restoring square parents | 12–14, 24–29 | The verifier revalues 4,179 earlier vectors and checks 773 additional deletion parents and 35 contraction parents. At ranks 9–12 the residual deletion lists contain 12, 20, 15 and 7 profiles. Entry 29 reconstructs the 29 oriented deletion types from the singleton rank-nine case. |
+| Cubic pentagon | 17, 30 | The three leaves give a lower bound of 361,893,839 × 10⁻¹² on the local contradiction margin. |
+| Mixed degrees | 19 | The strong and weak comparisons examine 216 and 193 cyclic degree words, respectively, with 16,614 and 4,625 search nodes. The analytic tail bounds start at lengths 33 and 16. |
+| Triangle mean increment | 32–34 | The three directed partitions have 1,714, 287 and 1,742 terminal boxes, respectively. They establish increments greater than 2.1964, 2.2132 and 2.2212 for the unrestricted, one-cubic-corner and two-cubic-corner hypotheses. |
 
 ## Rebuilding the Lean proofs
 
@@ -38,6 +92,6 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 359 audited declarations and identifies the exact proof-source revision.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 383 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

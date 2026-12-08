@@ -1,17 +1,18 @@
 Lean kernel audit for the revised manuscript
-Proof-source revision: 4750886c88e9deb2ab6d0b5ca5374217b147f7a9
+Proof-source SHA-256: d08d3e49905d436571cbbc5912a96c3d508cf4cc128d49fb502a04acb0794be1
+Source-hash input: for each public Lean source in path order, relative UTF-8 path, NUL, raw SHA-256 of its contents.
 Toolchain: leanprover/lean4:v4.34.1
 mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Project Lean sources, including the import root and audit: 1844
-Public declarations in the axiom audit: 359
+Project Lean sources, including the import root and audit: 1848
+Public declarations in the axiom audit: 383
 Transitive axioms: Classical.choice, Quot.sound, propext
-Compiler RSS during the combined axiom audit: 1837.2 MiB
+checked Audit.lean (1830 MiB sampled RSS)
 
-The following output was obtained by compiling Audit.lean against the
-kernel-checked modules with the pinned toolchain. The project verifier
-checked the names and the axiom sets against the release audit manifest.
-The hypotheses in the numerical implications appear in the Lean theorem
-types. Run verification/verify.sh to reproduce the proofs from source.
+The four Appendix C modules, the public import root and Audit.lean were
+recompiled serially against the existing kernel-checked dependencies.
+The verifier checked the declaration names and their transitive axiom sets.
+The remaining computational and structural hypotheses are listed in lean/REVISED.md.
+Run verification/verify.sh for a clean proof-source build.
 
 'DistinctCycleLengths.extremal_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistinctCycleLengths.rank_le_twice_sqrt_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -446,3 +447,47 @@ types. Run verification/verify.sh to reproduce the proofs from source.
  Quot.sound]
 'DistinctCycleLengths.V2K14.physical_supply_equals_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistinctCycleLengths.V2K14.physical_reservoir_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.joint_load_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.KernelDiagram.entropyWeights_of_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.numberedKernel_meets_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.numberedKernel_entropyWeights_of_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.twoSum_character_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_character_load' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_one_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_one_boundary_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_distinct_boundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.threeSum_equal_boundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.portClass_odd_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.portClass_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Bipartite.quadrangle_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.Bipartite.complete_bipartite_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.largeBiclique_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_remaining_nonbiclique_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.scaled_constants' does not depend on any axioms
+'DistinctCycleLengths.V2.TwoGapRank.debtUncovered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.rank_eq' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.two_spokes_of_cut_counts' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.mem_checkedPairs_iff' depends on axioms: [propext, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.mem_checked_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.checker_loop_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCycleLengths.V2.TwoGapRank.checked_pair_counts' does not depend on any axioms
