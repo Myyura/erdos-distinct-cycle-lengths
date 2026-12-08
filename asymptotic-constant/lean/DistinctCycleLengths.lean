@@ -56,3 +56,5 @@ public import DistinctCycleLengths.CurrentCutoffMatching
 public import DistinctCycleLengths.CurrentCompletion
 public import DistinctCycleLengths.V2C8Upper
 public import DistinctCycleLengths.V2KernelGibbs
+public import DistinctCycleLengths.CurrentNumericalConsequences
+public import DistinctCycleLengths.V2K14MovingReservoir

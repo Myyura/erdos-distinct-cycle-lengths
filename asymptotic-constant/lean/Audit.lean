@@ -321,3 +321,6 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.explicitKernel_paid
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.coefficient_bound_of_diagonal_rows_and_kernel_weights
 #print axioms DistinctCycleLengths.V2.TwoState.Hull.mixed_reference_score
+#print axioms DistinctCycleLengths.CurrentPaper.prescribed_order_of_coefficient_bounds
+#print axioms DistinctCycleLengths.CurrentPaper.numerical_prescribed_order
+#print axioms DistinctCycleLengths.V2K14Moving.Spectra.physical_ledger
