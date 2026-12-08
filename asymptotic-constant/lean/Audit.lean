@@ -328,3 +328,7 @@ import DistinctCycleLengths
 #print axioms DistinctCycleLengths.V2K14.Ledger.ledgerEnvelope_reservoir
 #print axioms DistinctCycleLengths.V2K14.Ledger.capped_supply
 #print axioms DistinctCycleLengths.V2K14.Ledger.proposition_7_1_of_capped_sweep
+#print axioms DistinctCycleLengths.V2Completion.QuadPiece.mass_exact
+#print axioms DistinctCycleLengths.V2Completion.QuadPiece.credit_exact
+#print axioms DistinctCycleLengths.V2Completion.QuadPiece.demand_exact
+#print axioms DistinctCycleLengths.V2Completion.QuadPiece.directed
