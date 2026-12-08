@@ -81,6 +81,8 @@ Several local comparisons in Appendix C can be located directly in the JSON rece
 | Mixed degrees | 19 | The strong and weak comparisons examine 216 and 193 cyclic degree words, respectively, with 16,614 and 4,625 search nodes. The analytic tail bounds start at lengths 33 and 16. |
 | Triangle mean increment | 32–34 | The three directed partitions have 1,714, 287 and 1,742 terminal boxes, respectively. They establish increments greater than 2.1964, 2.2132 and 2.2212 for the unrestricted, one-cubic-corner and two-cubic-corner hypotheses. |
 
+The full-precision residual witness can be regenerated with `python3 -B generate_residual_packing.py` from this directory. Its 49,280 pieces use integer Bernstein controls on a rational mesh. Lean checks the order of the intervals and evaluates the credit, long-chain demand and available supply of the resulting measure. The theorem index records the remaining comparison with the physical cycle laws. [Residual witness](../lean/DistinctCycleLengths/CurrentResidualPacking.lean) · [Theorem index](../lean/REVISED.md)
+
 ## Rebuilding the Lean proofs
 
 Use the Lean toolchain and mathlib revision pinned in the [Lean project](../lean/). On macOS or Linux, starting in that directory, run
@@ -92,6 +94,6 @@ lake exe cache get $(python3 ../verification/check_lean.py --imports)
 
 The second command replays the numerical certificates, compiles the Lean modules in dependency order in a fresh temporary directory, and checks the dependencies printed by `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are admitted. Any mathematical hypothesis of a numerical implication also appears in its theorem type. The compiler runs in a single process with a single thread and an RSS guard.
 
-The [revised Lean audit](results/revised-lean-audit.txt) lists all 383 audited declarations and gives the SHA-256 digest of the public proof sources.
+The [revised Lean audit](results/revised-lean-audit.txt) lists all 413 audited declarations and gives the SHA-256 digest of the public proof sources.
 
 The [original theorem index](../lean/README.md) and [earlier replay](results/lean-audit.txt) refer to arXiv v1.

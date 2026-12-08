@@ -5,7 +5,7 @@
   "triangle_numeric_replay": "PASSED_ALL_MANIFEST_COMMANDS",
   "mathematical_proof_and_independent_signoff": "detached, required",
   "universal_result": false,
-  "elapsed_sec": 1025.62,
+  "elapsed_sec": 903.003,
   "gates": 57,
   "contract": {
     "area_hi_strict": "2485866675754033/10^15",
@@ -34,8 +34,8 @@
       "scope": "Exact directed real envelope integral, 20 supports, three physical primitive histograms. Shape only.",
       "party": "Root",
       "exit": 0,
-      "seconds": 0.382,
-      "stdout_sha256": "67f1aafcfa68834a1bdd9a4f19b23d96086a2138d1f2c164ce98349911aa5b8a",
+      "seconds": 0.391,
+      "stdout_sha256": "42cebf1a4d25d44086494d0df1303a56e6159fd64c16d196843168ed1e400858",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "active_affine_cells": 16,
@@ -224,7 +224,7 @@
           }
         },
         "relay_ingest": false,
-        "runtime_report_seconds": 0.347,
+        "runtime_report_seconds": 0.354,
         "scope": "fixed area and physical product closure only",
         "status": "pending"
       }
@@ -235,8 +235,8 @@
       "scope": "All 8032 genuine prime blocks through rank 8, plus Theta3; actual full unit physical loads.",
       "party": "W1",
       "exit": 0,
-      "seconds": 3.901,
-      "stdout_sha256": "16e23a6b4f1da5200edd6d96f25210f37863805e3ed29979e6c5a5267762e040",
+      "seconds": 3.968,
+      "stdout_sha256": "26b195e4800df198be8f9de011a192e577984bb760923569a12a4347ce688e36",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -271,7 +271,7 @@
           ]
         },
         "scope": "all true rigid ranks <=8, physical strictly composed labels only",
-        "elapsed_sec": 3.732
+        "elapsed_sec": 3.8
       }
     },
     {
@@ -280,8 +280,8 @@
       "scope": "All characters and actual positive cycle witnesses: all 8032 low prime bare reserve.",
       "party": "W1",
       "exit": 0,
-      "seconds": 5.106,
-      "stdout_sha256": "dc69ac873d636a3f81c0f2d40a2fbe2eb48d8f1c5d74bb1a24b0dca7ea202864",
+      "seconds": 5.291,
+      "stdout_sha256": "7a366724e299c0d2831503a6f685fd9a3852a315b23d2cbb68bdba36a85de675",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -315,7 +315,7 @@
         "largest_global_gamma_slope_certified_as_floor_1e6": 46964,
         "scope": "all connected simple 3vc cyclic4 prime skeletons, r=3..8 by the accepted hash-bound census; weights and all characters independently reconstructed",
         "exact_graphs_sha256": "c8798bb3830c0532bfbba51b343921a6fa6553b969e96f76d6470562e59f7dd9",
-        "verification_seconds": 4.701823949813843
+        "verification_seconds": 4.859076738357544
       }
     },
     {
@@ -324,8 +324,8 @@
       "scope": "All actual simple 3VC through rank 8, including cyclic3-reducible ones and weak literal atom chart.",
       "party": "W1",
       "exit": 0,
-      "seconds": 8.9,
-      "stdout_sha256": "3336dbe5230eb9114c4aadf61c48340d2a80ac80ea5919181565d80aec0f29ef",
+      "seconds": 9.071,
+      "stdout_sha256": "5c4aa5039dfaf45a0b218412ea1b17be26d9a1c502fabee66aae52bd554336b8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -680,7 +680,7 @@
             }
           }
         },
-        "elapsed_sec": 8.843
+        "elapsed_sec": 9.015
       }
     },
     {
@@ -689,7 +689,7 @@
       "scope": "All old immutable 83 CP09 witness packets are re-attested; exact per-weight 1699/1698 transfer and ≤8 mass certify 156066 ordinary genuine R9 at new source.",
       "party": "OPS",
       "exit": 0,
-      "seconds": 113.79,
+      "seconds": 105.792,
       "stdout_sha256": "f472e30d8c17c276f79c1c6a5cf43c3b1a6379fe2b94040a94c585a740471a37",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -721,8 +721,8 @@
       "scope": "Actual possible weak R9 atom expansion overcover and independent transfer arithmetic; negative bare exceptions are separately metric-paid.",
       "party": "W1",
       "exit": 0,
-      "seconds": 3.085,
-      "stdout_sha256": "a213eff1a64e57ff313eb37af18754e53bd0a74a3470529451b0d990800cae99",
+      "seconds": 3.056,
+      "stdout_sha256": "11312cf63ba03c7017b01a9e7b13aee379def2fbdd8b541dbdc871c9383074c1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "ordinary_r9_bare_strong_count": 156066,
@@ -738,8 +738,8 @@
       "scope": "Fresh exact same-price composable physical witnesses for both named E9 exceptions.",
       "party": "W1",
       "exit": 0,
-      "seconds": 0.625,
-      "stdout_sha256": "c2420e27e973f56502b56a41779c4e59fb93c9bb4c52163aeb28df65cd40aea7",
+      "seconds": 0.638,
+      "stdout_sha256": "fce2856e4d19ae6e480ef796c11dafa21c653e5cb169ebcc8966e802f3f72363",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -765,7 +765,7 @@
             "fresh_bare_source_defect_lower_1e12": -14772249291
           }
         },
-        "elapsed_sec": 0.588
+        "elapsed_sec": 0.598
       }
     },
     {
@@ -774,8 +774,8 @@
       "scope": "Direct W10/W11 actual SG20 payment, separate exact naked intervals, and all ordinary W_n≥12 naked-strong.",
       "party": "W1",
       "exit": 0,
-      "seconds": 0.167,
-      "stdout_sha256": "299bafbc50acd16a1920c48c1f60111fa25d5f6e6914af6b1b1971a5db0a9840",
+      "seconds": 0.173,
+      "stdout_sha256": "7364c0c0cbda19279f8e98fc07104a8ad0ae194fc7e6e29e4784dcff2232b377",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -808,7 +808,7 @@
         "all_wheels_ge12_bare_strong": true,
         "geometric_normalized_W12_margin": "2137383/3479552000",
         "geometric_normalized_per_rank_ge13_margin": "17238631/90468352000",
-        "elapsed_sec": 0.131
+        "elapsed_sec": 0.135
       }
     },
     {
@@ -817,8 +817,8 @@
       "scope": "Literal reconstructed 164/24/26 real parent witness families; naked source deficits only named wheels, which have same-price physical labels.",
       "party": "W1",
       "exit": 0,
-      "seconds": 0.849,
-      "stdout_sha256": "10e659d729090f9c37709ddc0e20a3dc5a9ecd6d2ce488dce58e5dd4bd5108ce",
+      "seconds": 0.867,
+      "stdout_sha256": "d760ec040eb890e145fd096f83d35585fdf4ff8d7cf37a367592c6b09ae28220",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -855,7 +855,7 @@
             "actual_wheel_misses": []
           }
         },
-        "elapsed_sec": 0.803
+        "elapsed_sec": 0.825
       }
     },
     {
@@ -864,8 +864,8 @@
       "scope": "23 actual elementary lex-adjacent forest leaves at new κ, positive exact bound.",
       "party": "Root/W2",
       "exit": 0,
-      "seconds": 1.027,
-      "stdout_sha256": "45e7f7b161553558e07f4d0c1d11c52fd40baea3dc9de71b94ff61489727b978",
+      "seconds": 1.065,
+      "stdout_sha256": "dc456a2409a22484210ee085eda395161137c58ad7f458131d0462b0712c2b4f",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -875,7 +875,7 @@
         "split_count": 22,
         "bound_shortenings": 1110,
         "min_strict_floor_1e12": 68537819,
-        "time_ms": 991
+        "time_ms": 1024
       }
     },
     {
@@ -884,8 +884,8 @@
       "scope": "Replay 79 original opposite forest witnesses against new κ; no old numeric objective imported.",
       "party": "Root/W2",
       "exit": 0,
-      "seconds": 9.46,
-      "stdout_sha256": "a07207096184a268d2f03e87cd0c1a1a5bcf300765431c9d8328452402ca08f9",
+      "seconds": 9.664,
+      "stdout_sha256": "0203a1f833b753363f2beebe36f6f96792414ca7984f502b074ab592ea2f6881",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -895,7 +895,7 @@
         "split_count": 78,
         "bound_shortenings": 2279,
         "min_strict_floor_1e12": 9640850,
-        "time_ms": 9418
+        "time_ms": 9615
       }
     },
     {
@@ -904,8 +904,8 @@
       "scope": "All 4179 immutable genuine restored source vectors directly scored and rationally transported with actual mass, under new κ.",
       "party": "OPS",
       "exit": 0,
-      "seconds": 39.219,
-      "stdout_sha256": "1f58d53fd093c89729e8bbc737613f488d73cc7db70f254dafedb99f56944a5d",
+      "seconds": 37.253,
+      "stdout_sha256": "fd6c7d7f3d9f6214a7358237f5b31d4098e1004fde561d3e896a91b818895a1a",
       "stderr_sha256": "c559345a77335b6081913971e894e26237fd9871e353e501a877eeaa67677dab",
       "result": {
         "all_true_load_and_character_constraints_replayed": true,
@@ -916,7 +916,7 @@
             "ranks": {
               "10": 673
             },
-            "seconds": 3.44
+            "seconds": 3.378
           },
           "delete_10": {
             "graphs": 1231,
@@ -924,7 +924,7 @@
             "ranks": {
               "11": 1231
             },
-            "seconds": 14.47
+            "seconds": 13.783
           },
           "delete_11": {
             "graphs": 277,
@@ -932,7 +932,7 @@
             "ranks": {
               "12": 277
             },
-            "seconds": 6.299
+            "seconds": 5.579
           },
           "delete_12": {
             "graphs": 90,
@@ -940,7 +940,7 @@
             "ranks": {
               "13": 90
             },
-            "seconds": 3.608
+            "seconds": 3.405
           },
           "delete_9": {
             "graphs": 1891,
@@ -948,7 +948,7 @@
             "ranks": {
               "10": 1891
             },
-            "seconds": 11.178
+            "seconds": 10.902
           },
           "delete_one9": {
             "graphs": 17,
@@ -956,7 +956,7 @@
             "ranks": {
               "10": 17
             },
-            "seconds": 0.123
+            "seconds": 0.118
           }
         },
         "formula": "S_new=(1699/1698)S_old-(8/3)(1/1698)M",
@@ -972,7 +972,7 @@
       "scope": "773 new exact source-restored actual deletion parent witnesses, with new κ objective.",
       "party": "Root",
       "exit": 0,
-      "seconds": 17.016,
+      "seconds": 11.21,
       "stdout_sha256": "dcc0885c70a5304666b804608e9c963bca5867e9a778ae2dd473b9232f5464b1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -993,7 +993,7 @@
       "scope": "Root actual reconstruct and reverify 35 coded true cubic-touch square contractions and exact current source.",
       "party": "Root",
       "exit": 0,
-      "seconds": 0.534,
+      "seconds": 0.552,
       "stdout_sha256": "26460b3d2b154884a782585b4c4a5b9cf76fbec1a0d3eab211faf5132eb3556a",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -1008,8 +1008,8 @@
       "scope": "Independently generate true 35 physical current-contraction parent atlas, 11/15/9 by rank.",
       "party": "RT",
       "exit": 0,
-      "seconds": 0.219,
-      "stdout_sha256": "08c814fb27db09f704292eb6573b325413c835067be5b50a4eeb35e8cd2b9b40",
+      "seconds": 0.226,
+      "stdout_sha256": "de59e54736123137750b75bf01d7147d0ab4a0c5e97417066ccc0a84be1b2d8a",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "all_active_gap_lengths": {
@@ -1060,7 +1060,7 @@
         "labeled": 2700,
         "mid": 3,
         "scope": "independent prospective B8495 C4 three exact R4 contraction parent atlases",
-        "seconds": 0.177,
+        "seconds": 0.179,
         "status": "pending",
         "target_sha": "c9ed98940779431d103a0e472d37ef123c2f2af6894d69cc6376031d272f1a56"
       }
@@ -1071,7 +1071,7 @@
       "scope": "Actual short profile budget at current κ; diagnostics to stderr can use float for display, all acceptance arithmetic Fraction. Not independent coverage of restoration atlas.",
       "party": "Root",
       "exit": 0,
-      "seconds": 1.088,
+      "seconds": 1.164,
       "stdout_sha256": "d07c09113f4cf816ce22e5105a295f956de25d292fba2c1e8f4725fd675356ad",
       "stderr_sha256": "0908629d1df4ea4c5cef2ef14aee62e9062b1145626008b6a07a73e085bbe725",
       "result": {
@@ -1921,7 +1921,7 @@
       "scope": "Three genuine lexicographic all-original-cubic pentagon leaves with exact new κ.",
       "party": "W3",
       "exit": 0,
-      "seconds": 0.126,
+      "seconds": 0.124,
       "stdout_sha256": "bd71b7fa8ecebe69ad7e646ebea9f68a253d777ea55e769f95dea5392d77ec03",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -1943,7 +1943,7 @@
       "scope": "Actual caps and marked E9/W10/W11 true restoration exclusions at active κ.",
       "party": "W3",
       "exit": 0,
-      "seconds": 0.087,
+      "seconds": 0.089,
       "stdout_sha256": "fe044ad63553559b3c4b157e6e2f289b85bb365b745b24bb82568e2721d055ec",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -2001,7 +2001,7 @@
       "scope": "True mixed typed necklace finite base and analytic tails; current κ exact transfer.",
       "party": "W3",
       "exit": 0,
-      "seconds": 0.57,
+      "seconds": 0.582,
       "stdout_sha256": "846fecf4b4fc90b6c33d67fa7df43c3087f2ff4ff3c04dcb03cf1fa3d5feb1e7",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -2129,8 +2129,8 @@
       "scope": "193 real true long-gap prime charts, second gap zero only, retained true circuit support, no claim entire triangle branch.",
       "party": "W3",
       "exit": 0,
-      "seconds": 11.489,
-      "stdout_sha256": "7cba7c2ba03bafb17904e0245be9ae0a9c1179e4fd855ebf2462afe7e0218acf",
+      "seconds": 6.161,
+      "stdout_sha256": "a381de3255b05484293f23c9d27372ae711b1ae08bd96da69ce7167395fdeb13",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "negative": [],
@@ -2139,7 +2139,7 @@
           8170312588292,
           "KKJ000"
         ],
-        "elapsed": 11.417175054550171
+        "elapsed": 6.124007940292358
       }
     },
     {
@@ -2148,12 +2148,12 @@
       "scope": "1,210 actual long-gap prime charts, second gap 1..10 only. Larger or double-long separated.",
       "party": "W3",
       "exit": 0,
-      "seconds": 30.227,
-      "stdout_sha256": "277f21d1eb5c8d691b32332d5491a3eba93123d0bf2216626231d0d3d10ce358",
+      "seconds": 23.687,
+      "stdout_sha256": "a56e183461275750b5ad473ae6fc58c813507f38023036bcb12dab0cae9e3dad",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "shapes": 1210,
-        "elapsed_s": 30.16589879989624,
+        "elapsed_s": 23.64248013496399,
         "lower_all_1e15": 14347438525981
       }
     },
@@ -2163,8 +2163,8 @@
       "scope": "Independent zero-float exp/affine envelope, rigorous q15 area endpoints and exact squared slack. Shape only.",
       "party": "RT",
       "exit": 0,
-      "seconds": 0.367,
-      "stdout_sha256": "1d6f85aab76e74bf685e1cc23e0a57be85b3bba7ebc75be2864611d019eb76be",
+      "seconds": 0.457,
+      "stdout_sha256": "bbc726c6122afd2c65e1401265abe69f210bee9cc8889e8086eb9ef78d878e98",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "area_ceil_q15": 2485866675754033,
@@ -2198,7 +2198,7 @@
         "scope": "fixed B8495-SG20 area and physical 20-point product closure; no full proof",
         "shape_sqrt_strict_upper": "1.576663155",
         "status": "pending",
-        "wall_seconds": 0.333
+        "wall_seconds": 0.412
       }
     },
     {
@@ -2207,8 +2207,8 @@
       "scope": "Independent genuine cycle and actual 20-point hull; rank3–8 all physical unit load, 8032 genuine primes.",
       "party": "RT",
       "exit": 0,
-      "seconds": 6.2,
-      "stdout_sha256": "f462d2c92db20f11b49700bad0a4a31c30993037739fa5296d65f5bae87fee52",
+      "seconds": 5.74,
+      "stdout_sha256": "04ee97516b4ba136995afb10ffc138ac97ee561364d27e7e606b6d2c7cda29b3",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "actual_raw_sha256": "c2835627efc9b80337f6b84dc45a4d78567a98a9e5a94459e52aa401d26d77f6",
@@ -2257,7 +2257,7 @@
         "relay_ingest": false,
         "scope": "actual price physical label ranks3..8, no bare-source or wider scope",
         "status": "pending",
-        "wall_seconds": 5.942
+        "wall_seconds": 5.5
       }
     },
     {
@@ -2266,7 +2266,7 @@
       "scope": "Actual true caps and all 861 literal R3–7 source rows reevaluated at κ=.8495 then exact profile coverage and i≥13.",
       "party": "RT",
       "exit": 0,
-      "seconds": 8.632,
+      "seconds": 4.948,
       "stdout_sha256": "014c4bbc72fd0178898e63588395627715444386d90f318207d9f89bb9d0ce33",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3160,7 +3160,7 @@
       "scope": "Canonically reconstruct actual oriented deletion isotypes under new price and check exact equality of new and prior packet union.",
       "party": "RT",
       "exit": 0,
-      "seconds": 14.287,
+      "seconds": 13.435,
       "stdout_sha256": "e2898b7d8c4d30fcc3b1f4eaf6b996e03e8e7502c267dc994bac7d8ab79f3da8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3185,7 +3185,7 @@
       "scope": "Canonically reconstruct actual oriented deletion isotypes under new price and check exact equality of new and prior packet union.",
       "party": "RT",
       "exit": 0,
-      "seconds": 16.639,
+      "seconds": 16.333,
       "stdout_sha256": "9733e8aae059971490954b2b54091b6ff54e7e1b04da000217f1f778909973a3",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3210,7 +3210,7 @@
       "scope": "Canonically reconstruct actual oriented deletion isotypes under new price and check exact equality of new and prior packet union.",
       "party": "RT",
       "exit": 0,
-      "seconds": 14.141,
+      "seconds": 13.173,
       "stdout_sha256": "49d4258c91bb333440554854b06aaf463836076ba4a8afbd7fb710c7040b7e2a",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3235,7 +3235,7 @@
       "scope": "Canonically reconstruct actual oriented deletion isotypes under new price and check exact equality of new and prior packet union.",
       "party": "RT",
       "exit": 0,
-      "seconds": 12.884,
+      "seconds": 12.172,
       "stdout_sha256": "3dd1e48adf88230d47bbfd23ef19a0c74b68e267bfb224512609e207e65972e8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3260,7 +3260,7 @@
       "scope": "Canonically reconstruct actual oriented deletion isotypes under new price and check exact equality of new and prior packet union.",
       "party": "RT",
       "exit": 0,
-      "seconds": 7.26,
+      "seconds": 7.181,
       "stdout_sha256": "a8ab87cecb58476c307be9694055ada238e80976544dd129c1d12d309f5942d8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3285,7 +3285,7 @@
       "scope": "Exact actual C5 lexicographic proof forest, re-evaluated κ=.8495.",
       "party": "RT",
       "exit": 0,
-      "seconds": 0.119,
+      "seconds": 0.124,
       "stdout_sha256": "e6a2fee2e7a85430a4e558d30290c1f1842c344a580f78801e0c5b63cf222eb8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3305,7 +3305,7 @@
       "scope": "Genuine independent coordinate and source budget for true P5/mixed caps under exactly .8495.",
       "party": "RT",
       "exit": 0,
-      "seconds": 0.606,
+      "seconds": 0.617,
       "stdout_sha256": "ba35de8890dfd84608d430fc77bc5f68fb53c48aeee4f35999951c5d9b9f5d4c",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3335,7 +3335,7 @@
       "scope": "Untouched exact original author command 1 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 1.223,
+      "seconds": 1.174,
       "stdout_sha256": "c1b5c2bd3c36140a1535a7645fca04f4a27e5dfddac4009965b27fa3f361b7a2",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3355,7 +3355,7 @@
       "scope": "Untouched exact original author command 2 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.219,
+      "seconds": 0.195,
       "stdout_sha256": "e54761b90afb108f7dd2326711083c5481c9cc3271c80e8da025717c9adc1311",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3375,7 +3375,7 @@
       "scope": "Untouched exact original author command 3 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.653,
+      "seconds": 0.628,
       "stdout_sha256": "0aa694975af0252152019d872f3026ee15e4195d6d1e7af526d78e702107e99e",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
@@ -3388,7 +3388,7 @@
       "scope": "Untouched exact original author command 4 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 1.334,
+      "seconds": 1.285,
       "stdout_sha256": "9a377a7ec285bbb9640cb5a1c7116040c9e08d53e348804a0c4b0f29aa269ad4",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -3423,7 +3423,7 @@
       "scope": "Untouched exact original author command 5 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.143,
+      "seconds": 0.111,
       "stdout_sha256": "9ed8b55bb87c917a5cfcc8fd769ed168573c3d0f8d8acae151123e4ee656ad14",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
@@ -3437,24 +3437,24 @@
       "scope": "Untouched exact original author command 6 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 14.135,
-      "stdout_sha256": "4e59cbe44e77b98173ed68a7140b14933eb16b6b1db6b8aae6050d772a90a8ce",
+      "seconds": 13.793,
+      "stdout_sha256": "c7b30f44364708526e091be00391980ffef0ad10c188a7b5168e3a298e259a69",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
-        "10 14 rows 20 strict min1e12 244915085632 elapsed 0.722",
-        "10 15 rows 20 strict min1e12 288678097125 elapsed 1.045",
-        "10 16 rows 20 strict min1e12 316995143086 elapsed 1.557",
-        "10 17 rows 20 strict min1e12 334579820511 elapsed 2.142",
-        "10 18 rows 20 strict min1e12 345219536078 elapsed 2.889",
-        "10 19 rows 20 strict min1e12 351577700434 elapsed 3.75",
-        "10 20 rows 20 strict min1e12 355385478155 elapsed 4.771",
-        "10 21 rows 20 strict min1e12 357711967932 elapsed 5.986",
-        "10 22 rows 20 strict min1e12 359194441571 elapsed 7.41",
-        "10 23 rows 20 strict min1e12 360203139532 elapsed 9.103",
-        "10 24 rows 20 strict min1e12 360949045419 elapsed 11.002",
-        "10 25 rows 20 strict min1e12 361550598043 elapsed 13.144",
-        "11 13 rows 19 strict min1e12 100765693553 elapsed 13.717",
-        "11 14 rows 20 strict min1e12 182851694200 elapsed 14.039"
+        "10 14 rows 20 strict min1e12 244915085632 elapsed 0.697",
+        "10 15 rows 20 strict min1e12 288678097125 elapsed 1.001",
+        "10 16 rows 20 strict min1e12 316995143086 elapsed 1.419",
+        "10 17 rows 20 strict min1e12 334579820511 elapsed 1.971",
+        "10 18 rows 20 strict min1e12 345219536078 elapsed 2.656",
+        "10 19 rows 20 strict min1e12 351577700434 elapsed 3.504",
+        "10 20 rows 20 strict min1e12 355385478155 elapsed 4.529",
+        "10 21 rows 20 strict min1e12 357711967932 elapsed 5.754",
+        "10 22 rows 20 strict min1e12 359194441571 elapsed 7.237",
+        "10 23 rows 20 strict min1e12 360203139532 elapsed 8.857",
+        "10 24 rows 20 strict min1e12 360949045419 elapsed 10.715",
+        "10 25 rows 20 strict min1e12 361550598043 elapsed 12.816",
+        "11 13 rows 19 strict min1e12 100765693553 elapsed 13.404",
+        "11 14 rows 20 strict min1e12 182851694200 elapsed 13.722"
       ]
     },
     {
@@ -3463,23 +3463,23 @@
       "scope": "Untouched exact original author command 7 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 48.272,
-      "stdout_sha256": "b62b42444726290500b7e331d54a6b63cbe2e47a64eb16b2c4c4975f00e7c703",
+      "seconds": 47.563,
+      "stdout_sha256": "61dc707ba5ac125c20c6b21a0f8369d07cf340d8d24f52e091cc8177a042bc33",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
-        "rank 5 30 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 254, (5, 'uniform'): 31} miss 0 wall 5.904334783554077",
-        "rank 5 40 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 309, (5, 'uniform'): 41} miss 0 wall 7.0017359256744385",
-        "rank 5 50 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 371, (5, 'uniform'): 51, (5, 'fresh_coset'): 4} miss 0 wall 9.314230918884277",
-        "rank 6 0 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 6, (6, 'fresh_coset'): 3, (6, 'uniform'): 1} miss 0 wall 10.91731882095337",
-        "rank 6 10 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 63} miss 0 wall 14.351621866226196",
-        "rank 6 20 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 73} miss 0 wall 15.54796290397644",
-        "rank 6 30 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 83} miss 0 wall 16.463990926742554",
-        "rank 6 40 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 20, (6, 'fresh_coset'): 27, (6, 'uniform'): 19, (6, 'deterministic'): 105} miss 0 wall 22.06523895263672",
-        "rank 6 50 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 21, (6, 'fresh_coset'): 36, (6, 'uniform'): 29, (6, 'deterministic'): 116} miss 0 wall 25.82695984840393",
-        "rank 6 60 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 21, (6, 'fresh_coset'): 36, (6, 'uniform'): 39, (6, 'deterministic'): 137} miss 0 wall 28.0660400390625",
-        "rank 6 70 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 43, (6, 'uniform'): 49, (6, 'deterministic'): 137} miss 0 wall 34.621466875076294",
-        "rank 6 80 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 43, (6, 'uniform'): 59, (6, 'deterministic'): 168} miss 0 wall 37.022051095962524",
-        "rank 6 90 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 63, (6, 'uniform'): 68, (6, 'deterministic'): 221} miss 0 wall 43.53339695930481",
+        "rank 5 30 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 254, (5, 'uniform'): 31} miss 0 wall 5.592457056045532",
+        "rank 5 40 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 309, (5, 'uniform'): 41} miss 0 wall 6.699198961257935",
+        "rank 5 50 54 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 371, (5, 'uniform'): 51, (5, 'fresh_coset'): 4} miss 0 wall 9.00432276725769",
+        "rank 6 0 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 6, (6, 'fresh_coset'): 3, (6, 'uniform'): 1} miss 0 wall 10.566174983978271",
+        "rank 6 10 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 63} miss 0 wall 13.982248067855835",
+        "rank 6 20 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 73} miss 0 wall 15.147481918334961",
+        "rank 6 30 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 18, (6, 'fresh_coset'): 9, (6, 'uniform'): 9, (6, 'deterministic'): 83} miss 0 wall 16.080577850341797",
+        "rank 6 40 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 20, (6, 'fresh_coset'): 27, (6, 'uniform'): 19, (6, 'deterministic'): 105} miss 0 wall 21.55554699897766",
+        "rank 6 50 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 21, (6, 'fresh_coset'): 36, (6, 'uniform'): 29, (6, 'deterministic'): 116} miss 0 wall 25.343726873397827",
+        "rank 6 60 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 21, (6, 'fresh_coset'): 36, (6, 'uniform'): 39, (6, 'deterministic'): 137} miss 0 wall 27.5591938495636",
+        "rank 6 70 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 43, (6, 'uniform'): 49, (6, 'deterministic'): 137} miss 0 wall 34.10053205490112",
+        "rank 6 80 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 43, (6, 'uniform'): 59, (6, 'deterministic'): 168} miss 0 wall 36.47966289520264",
+        "rank 6 90 100 counts {(4, 'deterministic'): 65, (4, 'uniform'): 9, (5, 'deterministic'): 390, (5, 'uniform'): 54, (5, 'fresh_coset'): 4, (6, 'rebound_old_coset'): 35, (6, 'fresh_coset'): 63, (6, 'uniform'): 68, (6, 'deterministic'): 221} miss 0 wall 42.85606098175049",
         "min finite margins x1e12 {4: 64985960637, 5: 69959580, 6: 502639345} counts Counter({(5, 'deterministic'): 390, (6, 'deterministic'): 232, (6, 'uniform'): 75, (6, 'fresh_coset'): 73, (4, 'deterministic'): 65, (5, 'uniform'): 54, (6, 'rebound_old_coset'): 35, (4, 'uniform'): 9, (5, 'fresh_coset'): 4}) miss 0"
       ]
     },
@@ -3489,8 +3489,8 @@
       "scope": "Untouched exact original author command 8 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 35.263,
-      "stdout_sha256": "9164c60f7fceff9d1ae1191121fd709b7d0ec71185298d4cf4dd8da70abd0856",
+      "seconds": 34.618,
+      "stdout_sha256": "9487ce4204cff7f2c1f8cff0bb4ff891b68d205fe7235bc15567dca9c6f125b5",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
         "   631,",
@@ -3505,7 +3505,7 @@
         "   \"1923755764073/7785000000000000\"",
         "  ]",
         " },",
-        " \"seconds\": 33.735044956207275",
+        " \"seconds\": 33.13681387901306",
         "}"
       ]
     },
@@ -3515,8 +3515,8 @@
       "scope": "Untouched exact original author command 9 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 1.368,
-      "stdout_sha256": "3d42dcefbc0aac08e1edae6c8bf7b455f43a4f78fca3f038a903307a7bd826b0",
+      "seconds": 1.276,
+      "stdout_sha256": "a332b2dfb7c922e00e6771db479d596c52cba5a22853f188bef6ede6a8a49e40",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3549,7 +3549,7 @@
           "15": 482530159751,
           "16": 483315299399
         },
-        "elapsed_sec": 1.312
+        "elapsed_sec": 1.23
       }
     },
     {
@@ -3558,8 +3558,8 @@
       "scope": "Untouched exact original author command 10 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.387,
-      "stdout_sha256": "404e84f554c7e0321c73d47fa14c7aaf77db6ff0022f1f2e02b60ed8100f0781",
+      "seconds": 0.352,
+      "stdout_sha256": "a2e0b831fc147343ab7303fea23d0c0abf4bfc2d8ee24982b541483bb8a9cf56",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3588,7 +3588,7 @@
             395103517760
           ]
         },
-        "elapsed_sec": 0.331
+        "elapsed_sec": 0.311
       }
     },
     {
@@ -3597,8 +3597,8 @@
       "scope": "Untouched exact original author command 11 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.56,
-      "stdout_sha256": "4d8c7d455bf0acc6ac50474ced98140159fc32e0c4963dfbff2c1da23b79904f",
+      "seconds": 0.477,
+      "stdout_sha256": "4469cca8016eb2903c049665e19deebef561a15147d430d1ebd417c7ae24021c",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3627,7 +3627,7 @@
             434622497878
           ]
         },
-        "elapsed_sec": 0.47
+        "elapsed_sec": 0.433
       }
     },
     {
@@ -3636,8 +3636,8 @@
       "scope": "Untouched exact original author command 12 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 1.991,
-      "stdout_sha256": "15a2fbfee003552b8c67dca3adefd71d2249a3f09dab7df7c345bc800f55efe2",
+      "seconds": 1.776,
+      "stdout_sha256": "f364b6b5058bde9a6a03211c0183582cb641e105dc9867570a832c15dfa854af",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3666,7 +3666,7 @@
             470547317761
           ]
         },
-        "elapsed_sec": 1.928
+        "elapsed_sec": 1.73
       }
     },
     {
@@ -3675,8 +3675,8 @@
       "scope": "Untouched exact original author command 13 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 26.971,
-      "stdout_sha256": "2cc51b7f1a21b380e7773a3a99d7caf14dd48aa626a38c3bab95e373769384c7",
+      "seconds": 25.151,
+      "stdout_sha256": "ff62136538e5716c7f545f93f8f113792ed9c9c0f4f68d4815d32195d2555e36",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3705,7 +3705,7 @@
             500241829827
           ]
         },
-        "elapsed_sec": 26.859
+        "elapsed_sec": 25.07
       }
     },
     {
@@ -3714,7 +3714,7 @@
       "scope": "Untouched exact original author command 14 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.182,
+      "seconds": 0.167,
       "stdout_sha256": "e72d00c2f0dd263db397e9ded62d6bfa6d130409aeb84c3aab2eb827a55a73b7",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
@@ -3727,7 +3727,7 @@
       "scope": "Untouched exact original author command 15 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 13.329,
+      "seconds": 12.239,
       "stdout_sha256": "963db8ac231fc34786d629683e1a08e6da7cdc9c6df214d86c4ad41fd5adaf62",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
@@ -3740,8 +3740,8 @@
       "scope": "Untouched exact original author command 16 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 36.597,
-      "stdout_sha256": "82acf6b56c01658a93ceeff289c501c9ad196d1ac089a576d0c58a21b3284cef",
+      "seconds": 33.525,
+      "stdout_sha256": "777cd3b21f272d5df9ef638b4b7f9b964cfa4b5c84277ccce84ada36108615fa",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "parent_rank": 10,
@@ -3752,7 +3752,7 @@
         "naked_strong_excess_min_1e12": 101208521262,
         "sha256_graphs": "1fc6981c870e367ca19483ba3180889c1295c12edf057b46093f57ed7ae6cd0a",
         "sha256_witnesses": "32347c4be44f280dc52ea08a933b2b47ddcb11743ba8973067c8c0b769d4c650",
-        "elapsed_sec": 36.466
+        "elapsed_sec": 33.414
       }
     },
     {
@@ -3761,8 +3761,8 @@
       "scope": "Untouched exact original author command 17 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 71.954,
-      "stdout_sha256": "00c7615ef2f373f19233a1c8a25d2d478594dee2ec022117dc3516d49ef5906e",
+      "seconds": 63.476,
+      "stdout_sha256": "67f2c4f963e3ad40958df3911b434c5a89cac093645a1295a5e2eba25468313c",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "parent_rank": 10,
@@ -3773,7 +3773,7 @@
         "naked_strong_excess_min_1e12": 57436005878,
         "sha256_graphs": "98db6c02700359e3f0f097bbf0aeeea03c739ccf8d45206fa766ca732eab6bdf",
         "sha256_witnesses": "adc946adb80ac0abd5628978f2b4f844d184c0ccb41192423241ffdb569b07a4",
-        "elapsed_sec": 71.858
+        "elapsed_sec": 63.379
       }
     },
     {
@@ -3782,8 +3782,8 @@
       "scope": "Untouched exact original author command 18 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 49.455,
-      "stdout_sha256": "28c738a49011d6b09afe85a6d827962bc38d0b8437ff88d2caeb1f6a9b92d8be",
+      "seconds": 49.394,
+      "stdout_sha256": "7adcb270009d1a65c8169d45ceceda9162773fe9f4b3a56e2365d66e4075ad24",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "parent_rank": 10,
@@ -3796,7 +3796,7 @@
         "naked_strong_excess_min_1e12": 24157741765,
         "sha256_graphs": "008d8a07f5e207bf29274e9c3cb968f1b880e066953a016dee128357bf12c860",
         "sha256_witnesses": "bd514bf3bfe71dd884e8457e1ac71ff6cff47f15f4b689b68937e37caa5576d9",
-        "elapsed_sec": 49.37
+        "elapsed_sec": 49.305
       }
     },
     {
@@ -3805,8 +3805,8 @@
       "scope": "Untouched exact original author command 19 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 8.974,
-      "stdout_sha256": "7a7933f72099c9f7135004355ba9e4c747b28d6c7b6effabc533bfe51989193f",
+      "seconds": 8.841,
+      "stdout_sha256": "1c510ccfc7cfde16012276ecb9ef485c0155868feec66618121da5048019a56f",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "parent_rank": 11,
@@ -3817,7 +3817,7 @@
         "naked_strong_excess_min_1e12": 203116994335,
         "sha256_graphs": "c19c1c38253adaf5781c7240ceed4a3ccfc1366b6a94d983de1fed942729c15a",
         "sha256_witnesses": "ad88e32cfc753ace634d2a8eed411cae77ab7f33139003e7a0233749e880fbc6",
-        "elapsed_sec": 8.875
+        "elapsed_sec": 8.749
       }
     },
     {
@@ -3826,8 +3826,8 @@
       "scope": "Untouched exact original author command 20 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 2.987,
-      "stdout_sha256": "e694cf72a50f9f828b072c44e0a4de60708c1408c4a16cfa834ea1fa1f836c9c",
+      "seconds": 2.973,
+      "stdout_sha256": "09782f89eaf9c1213ef35c9a1cfcedf65c3d229ae6e8578f5229bcc8089fe4af",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3865,7 +3865,7 @@
             520301439535
           ]
         },
-        "elapsed_sec": 2.933
+        "elapsed_sec": 2.907
       }
     },
     {
@@ -3874,8 +3874,8 @@
       "scope": "Untouched exact original author command 21 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 93.588,
-      "stdout_sha256": "e2baa939799e18fd969021aceabe1c21d4c17fd0ba69597cca64303dbcdfea2f",
+      "seconds": 75.937,
+      "stdout_sha256": "8e7f173265cb60be01917ecf176efdf90839e71b82e254a73c288a2b25e4438d",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -3925,7 +3925,7 @@
             306850769422
           ]
         },
-        "elapsed_sec": 93.399
+        "elapsed_sec": 75.792
       }
     },
     {
@@ -3934,7 +3934,7 @@
       "scope": "Untouched exact original author command 22 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 0.059,
+      "seconds": 0.042,
       "stdout_sha256": "7ca5949c0960a4b5f185c9f9cf6c53556ea2534877835245bff386d82d792b00",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
@@ -4092,9 +4092,9 @@
       "scope": "Untouched exact original author command 23 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 39.018,
-      "stdout_sha256": "08c4372e6c4376131d4550a3bd4d4c07f26a4d477845f9c91cffa94c38c68eef",
-      "stderr_sha256": "64ec69614e03203fc6bdc56eba1901486ac27a67b5e01eca94cd2b997f1e31a4",
+      "seconds": 36.764,
+      "stdout_sha256": "5144b25005be12453ee8b3619ad42f6bc65ccb7d3cfd6ec453b6adc43005873c",
+      "stderr_sha256": "07418873119589e81e278924d0c668fbfdf5ec1dee245bbd4f00249024edc680",
       "result": {
         "status": "pending",
         "relay_ingest": false,
@@ -4106,10 +4106,10 @@
             "spectrum": null,
             "min_Gamma_1e12": 414802546725,
             "min_strong_margin_floor_1e12": 53448661047,
-            "elapsed_s": 38.79088562494144
+            "elapsed_s": 36.564827541820705
           }
         },
-        "run_elapsed_s": 38.790933665819466
+        "run_elapsed_s": 36.56487549981102
       }
     },
     {
@@ -4118,9 +4118,9 @@
       "scope": "Untouched exact original author command 24 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 13.59,
-      "stdout_sha256": "9c8d41bee427fb49ed691aeed96227ac8f1a3c2c411f9fa4fbf856b7867e9545",
-      "stderr_sha256": "a6edc31480958c9b356897657ad2b0b4d173a0d33748936676d87bb6fedd8549",
+      "seconds": 13.427,
+      "stdout_sha256": "94f6b442df13fbe3f91ce6de2d54051f17be9067a744417cac18450d07260040",
+      "stderr_sha256": "b7f589fba60e513c5b56a33f959e36964fc6d9023c4e433cf07023b32520d49b",
       "result": {
         "status": "pending",
         "relay_ingest": false,
@@ -4178,7 +4178,7 @@
             ],
             "min_Gamma_1e12": 644116813044,
             "min_strong_margin_floor_1e12": 283194205465,
-            "elapsed_s": 4.920248999726027
+            "elapsed_s": 4.7156659588217735
           },
           "45r11sp9": {
             "proposed": 67392,
@@ -4232,7 +4232,7 @@
             ],
             "min_Gamma_1e12": 595880394464,
             "min_strong_margin_floor_1e12": 234957786885,
-            "elapsed_s": 8.060776457656175
+            "elapsed_s": 7.825766083784401
           },
           "36r13sp": {
             "proposed": 184032,
@@ -4256,10 +4256,10 @@
             ],
             "min_Gamma_1e12": null,
             "min_strong_margin_floor_1e12": null,
-            "elapsed_s": 12.987653957679868
+            "elapsed_s": 12.837094041984528
           }
         },
-        "run_elapsed_s": 12.987689499743283
+        "run_elapsed_s": 12.83714604191482
       }
     },
     {
@@ -4268,8 +4268,8 @@
       "scope": "Untouched exact original author command 27 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 65.995,
-      "stdout_sha256": "1ffbf3cebdf97e9e74bfaaca624b352e85ccb50c9f9bf0770e79625ff3574ade",
+      "seconds": 44.778,
+      "stdout_sha256": "df2c272c7f0646bddfbe2f3a29d26c6cdfd0dbe5d271f1d25005f33d2f3d9cd7",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": {
         "status": "pending",
@@ -4444,7 +4444,7 @@
             "nonpositive": []
           }
         },
-        "elapsed_s": 65.79036674974486
+        "elapsed_s": 44.693508374970406
       }
     },
     {
@@ -4453,8 +4453,8 @@
       "scope": "Untouched exact original author command 28 in its own isolated working tree.",
       "party": "W2/W1/W3",
       "exit": 0,
-      "seconds": 167.907,
-      "stdout_sha256": "1cdb9ec969d3a3430f44975584fe0dd19394decac3cd1c381c99a47d35013ad3",
+      "seconds": 137.493,
+      "stdout_sha256": "51362d6cc0c477eec2fbcc0b4f3db8776c45f3ebf76e57ce4784ccdaff5398db",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "result": [
         "triangle child 11 surviving degree triple counts [220, 26, 12, 5, 4, 3, 1, 0, 0] closed",
@@ -4470,7 +4470,7 @@
         "at depth 3 K= []",
         "limiting []",
         "triangle child 15 surviving degree triple counts [560, 31, 5, 0, 0] closed",
-        "B8495-SG20: all tested literal degree tables closed after registered actual source charts. Seconds 166.6394"
+        "B8495-SG20: all tested literal degree tables closed after registered actual source charts. Seconds 136.2417"
       ]
     }
   ]

@@ -72,15 +72,14 @@ theorem cap_relabelling (u : Fin 3 → ↥S) (inj : Function.Injective u)
 
 def NoThreeCut := ∀ S : Finset V, 2≤S.card → 2≤Sᶜ.card → (crossEdges G S Sᶜ).card≠3
 
-/-- A cut lists the actual crossing edges of the original simple graph,
-with their physical endpoints, each exactly once. -/
-theorem simple_step (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1)
-    (A : (Fin 2 → Label) → Prop)
-    (stable : ∀ x y, A x → A y → A (fun s => join 2 (16/3) (x s) (y s)))
-    (rigid : VertexConnectivity G 3) (inside : 2≤S.card)
-    (outside : 2≤Sᶜ.card) (three : (crossEdges G S Sᶜ).card=3)
-    (left : Coverage (ends (capped G S)) μ A)
-    (right : Coverage (ends (capped G Sᶜ)) μ A) : Coverage (ends G) μ A := by
+/-- The three actual crossing edges identify the two capped shore
+presentations and the joined presentation with their original simple graphs. -/
+theorem cut_presentations (rigid : VertexConnectivity G 3) (inside : 2≤S.card)
+    (outside : 2≤Sᶜ.card) (three : (crossEdges G S Sᶜ).card=3) :
+    ∃ (u : Fin 3 → ↥S) (v : Fin 3 → ↥(Sᶜ)),
+      Nonempty (Relabelling (cap (ends (sideGraph G S)) u) (ends (capped G S))) ∧
+      Nonempty (Relabelling (cap (ends (sideGraph G Sᶜ)) v) (ends (capped G Sᶜ))) ∧
+      Nonempty (Relabelling (joined (ends (sideGraph G S)) (ends (sideGraph G Sᶜ)) u v) (ends G)) := by
   let sel := (Fintype.equivFinOfCardEq (show Fintype.card ↥(crossEdges G S Sᶜ)=3 by
     simpa only [Fintype.card_coe] using three)).symm
   let u (i : Fin 3) := inShore G S (sel i)
@@ -112,7 +111,6 @@ theorem simple_step (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1)
         ((cross_mem G).mp (sel i).property).2.2.symm⟩
   obtain ⟨l⟩ := cap_relabelling G S u injL ontoL
   obtain ⟨r⟩ := cap_relabelling G Sᶜ v injR ontoR
-  have glued := coverage μ prob A stable (l.symm.coverage left) (r.symm.coverage right)
   let edge := ((Equiv.refl _).sumCongr sel).trans (cutEquiv G S)
   let vert : (↥S ⊕ ↥(Sᶜ)) ≃ V := Equiv.ofBijective (shoreVertex S) ⟨(shoreVertex S).injective,by
     intro x;by_cases hx : x∈S
@@ -127,7 +125,19 @@ theorem simple_step (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1)
       · exact congrArg (Sym2.map (Subtype.val : ↥S → V)) e.val.out_eq
       · exact congrArg (Sym2.map (Subtype.val : ↥(Sᶜ) → V)) e.val.out_eq
       · rfl⟩
-  exact iso.coverage glued
+  exact ⟨u,v,⟨l⟩,⟨r⟩,⟨iso⟩⟩
+
+/-- A cut lists the actual crossing edges of the original simple graph,
+with their physical endpoints, each exactly once. -/
+theorem simple_step (μ : Fin 2 → ℝ) (prob : ∑ s, μ s=1)
+    (A : (Fin 2 → Label) → Prop)
+    (stable : ∀ x y, A x → A y → A (fun s => join 2 (16/3) (x s) (y s)))
+    (rigid : VertexConnectivity G 3) (inside : 2≤S.card)
+    (outside : 2≤Sᶜ.card) (three : (crossEdges G S Sᶜ).card=3)
+    (left : Coverage (ends (capped G S)) μ A)
+    (right : Coverage (ends (capped G Sᶜ)) μ A) : Coverage (ends G) μ A := by
+  obtain ⟨_,_,⟨l⟩,⟨r⟩,⟨iso⟩⟩ := cut_presentations G S rigid inside outside three
+  exact iso.coverage (coverage μ prob A stable (l.symm.coverage left) (r.symm.coverage right))
 
 /-- Induction is strictly on the number of vertices. The only leaf hypothesis
 concerns actual simple 3-connected graphs without a nontrivial 3-edge cut. -/
